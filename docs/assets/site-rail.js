@@ -29,9 +29,9 @@
     {
       page: 'webgl-scenes',
       href: './webgl-scenes.html',
-      label: 'WebGL 场景',
-      sub: '3D',
-      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 4.5 7.2v8.6L12 20l7.5-4.2V7.2z"/><path d="M12 11.5 4.7 7.4M12 11.5l7.3-4.1M12 11.5V20"/><path d="m8.2 5.1 7.6 4.2"/></svg>'
+      label: '一树四季',
+      sub: 'WebGL',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16a5 5 0 0 1-1.5-9.8 5.7 5.7 0 0 1 11 0A5 5 0 0 1 16 16M12 21V10m0 5-4-4m4 2 3-3M8 21h8"/></svg>'
     },
     {
       page: 'particle-lab',
