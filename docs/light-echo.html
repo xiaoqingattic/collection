@@ -74,10 +74,10 @@
 
   <main class="le-scroll-track" aria-label="滚动流变轨道"></main>
 
-  <script src="./assets/light-echo.js?v=20261216-cycle-1"></script>
+  <script src="./assets/light-echo.js?v=20261216-breath-1"></script>
   <script>
     (function () {
-      const { CHAPTERS, STORY_END, TAIL_SWEEP, BLOOM_DURATION, PROMPT, create, sampleChapterState } = window.LightEchoEngine;
+      const { CHAPTERS, STORY_END, FOLLOW_THROUGH, BLOOM_DURATION, bloomProgress, PROMPT, create, sampleChapterState } = window.LightEchoEngine;
       const viewport = document.getElementById('le-viewport');
       const canvas = document.getElementById('le-canvas');
       const halo = document.getElementById('le-halo');
@@ -149,7 +149,7 @@
       }
 
       // Story position, seconds to linger, seconds to reach the next pose.
-      // Release the flower on the stroke itself. The last dive ends in a wave.
+      // Follow the whale back toward the light. The last dive ends in a wave.
       const route = [
         [0, 2.5, 8], [1, 0, BLOOM_DURATION], [2, 3.5, 5.8],
         [2.55, 0, 1.05], [2.70, 0, 3.6], [3.10, 1.2, 7.4], [STORY_END, 0, 6.4]
@@ -165,8 +165,8 @@
         const whalePass = at === 1 && story <= 1.14;
         return {
           start: story, end, closing,
-          waitForSwim: whalePass ? TAIL_SWEEP : 0,
-          folding: at === 2, falling: at === 2.55,
+          waitForSwim: whalePass ? FOLLOW_THROUGH : 0,
+          blooming: whalePass, folding: at === 2, falling: at === 2.55,
           elapsed: Math.abs(story-at) < 0.001 ? -hold : 0,
           duration: Math.max(0.6, seconds*remaining)
         };
@@ -183,7 +183,7 @@
         const t = Math.min(1, leg.elapsed / leg.duration);
         // Carry the petal into a quadratic fall. Ease the final curl to rest
         // so the wave keeps its own speed across the loop boundary.
-        const ease = leg.falling ? t : t*t*(leg.folding ? 2-t : 3-2*t);
+        const ease = leg.blooming ? bloomProgress(t) : leg.falling ? t : t*t*(leg.folding ? 2-t : 3-2*t);
         const wrap = leg.closing && t === 1;
         const story = wrap ? 0 : leg.start + (leg.end-leg.start)*ease;
         const p = story/STORY_END;

@@ -7,7 +7,7 @@
     has(name) { return this._entries.has(name); }
   };
 
-  const PROMPT_TEXT = '靛蓝的浪脊沉入水下，化成一头鲸。视点停在水中，像一个悬浮的潜水者。鲸从右向左游，顺着前进的方向缓缓侧翻一整圈。用五秒让人看清它的全身。肩部先倾，两侧胸鳍交替划过光束，银蓝的腹纹翻向水面，背脊的金线重新迎光，最后尾鳍才翻正。鲸保持游速，沿一道宽弧转向我们，微微抬头，游过头顶。镜头保持焦距，原地缓缓仰起。下颌最先遮住光束，长长的胸鳍从两旁掠过，腹纹一条条滑出视野。尾鳍沿着刚才的弧线从右下向左上扫过。水流推得视野轻轻一晃，银蓝和暖金的光点扑面散开。尾鳍划出画面，鲸就此游过。留在尾流里的光点渐渐减速，沿几道弧线向中央聚拢。水面的蓝光渐暗，碎光由银蓝转为暖金，勾出一枚花苞。光点沿着花脉从花心流向瓣尖，外层花瓣先松开，内层再徐徐舒展。花瓣从尖端散作点点余光，最后一瓣沿金色的脉络收成一滴水。水滴直直落下，触水处漾开金色的涟漪。波纹越扩越远，倒影从暖金渐渐转为银蓝。水面升过头顶，远处的鲸影从右下方缓缓游过。鲸背上的亮线顺势抬起，卷成开场的浪峰。停留时四幕缓慢循环，滚动随时接手。';
+  const PROMPT_TEXT = '靛蓝的浪峰压成一头鲸的背脊。银蓝的光丝从下颌一路延伸到尾鳍，水面漏下几束窄窄的光。鲸向左游，肩先侧过来，胸鳍一前一后划过光束。用五秒让它翻完一圈，背脊的金线重新亮起来，尾鳍最后翻正。鲸沿一道宽弧游近。视点留在水中，缓缓抬头，下颌、胸鳍和一条条腹纹从头顶掠过。尾鳍扫过，水流推得视野轻轻一晃，几颗亮晶晶的气泡擦过镜头。顺着尾鳍转身，跟上同一头游远的鲸。它在斜照的金光下浮起，呼出一缕银蓝的细雾。水珠向上飞，顶端先染上金色，沿着弧线卷成花苞。薄雾的最后一缕离开鲸背，最外层的花瓣舒展，金光顺着花脉跑向瓣尖。让刚开的花和缓缓下潜的鲸在画面里多停留两秒。鲸游向左下方，花渐渐占满视野，内层花瓣依次打开。花瓣从尖端散成余光，最后一瓣收成金色的水滴。水滴落下，涟漪把倒影切成碎金，暖光渐渐转为银蓝。水面升过头顶，远处的鲸影从右下方游过，鲸背的一线光卷成开场的浪峰。停留时四幕缓慢循环，滚动随时接手。';
 
   const CHAPTERS = [
     { index: '01', at: 0, start: 0, id: 'river-in', title: '初潮', en: 'First tide', accent: '#efb799',
@@ -37,8 +37,8 @@
   const TAIL_SWEEP = OVERHEAD + 1.60/SWIM_SPEED;
   const WAKE_START = TAIL_SWEEP - 0.29;
   const WAKE_END = TAIL_SWEEP + 1.70;
-  const FLUKES_CLEAR = TAIL_SWEEP + 2.25;
-  const BLOOM_DURATION = 6.8;
+  const FOLLOW_THROUGH = TAIL_SWEEP + 2.8;
+  const BLOOM_DURATION = 11.4;
 
   // The tail stroke pulls the water in, then pushes the viewer back and
   // sideways. Sample the same damped motion on pause, resume and slow frames.
@@ -55,13 +55,20 @@
     const jolt = decay*Math.exp(-4.2*push)*Math.sin(26*push);
     return {
       age, spray: age > -0.06,
-      x: -0.136*sway+0.024*jolt,
-      y: 0.214*lift+0.045*jolt,
-      roll: 0.086*sway+0.012*lift
+      x: -0.083*sway+0.012*jolt,
+      y: 0.125*lift+0.022*jolt,
+      roll: 0.048*sway+0.009*lift
     };
   }
 
   const ramp = (a,b,t) => smooth(clamp((t-a)/(b-a),0,1));
+
+  // Ease through the plume, then linger on the first petals above the whale.
+  // All three ramps have zero velocity at their ends, including at the joins.
+  function bloomProgress(t) {
+    return smooth(t + 0.12*ramp(0,0.49,t) - 0.185*ramp(0.386,0.83,t)
+      + 0.065*ramp(0.76,1,t));
+  }
 
   // A fixed observer turns and looks up. Use the signed chord from the eye
   // to the whale, then rotate the whole scene around the eye, never the tail.
@@ -69,15 +76,18 @@
     const arc = (OVERHEAD-t)*SWIM_SPEED/ORBIT_RADIUS;
     const chord = 2*ORBIT_RADIUS*Math.sin(arc/2);
     const cross = ramp(0.2,7.8,t);
-    const bearing = 0.22-0.382*cross+0.26*ramp(7.8,13.2,t);
+    // Turn under the passing tail, then level the gaze on the far side.
+    const turn = ramp(TAIL_SWEEP-0.4,16.9,t);
+    const bearing = 0.22-0.382*cross+0.26*ramp(7.8,13.2,t)
+      - (Math.PI-0.085)*turn - 0.09*ramp(16.9,20,t);
     const heading = Math.PI/2 - arc/2 - bearing;
     const yaw = Math.atan2(Math.sin(heading),Math.cos(heading));
     const climb = clamp((t-4.5)/7.3,0,1);
     const altitude = 0.62 + 1.10*smooth(climb);
     const slope = 6.60*climb*(1-climb)/7.3;
     const pitch = Math.atan(slope/SWIM_SPEED);
-    const tilt = 0.10+0.21*ramp(3.4,8.2,t)+0.91*ramp(7.45,13.9,t)
-      - 1.12*ramp(14.45,18.7,t);
+    const tilt = 0.10+0.21*ramp(3.4,8.2,t)+1.08*ramp(7.45,14.2,t)
+      - 0.96*ramp(14.56,16.96,t) - 0.18*ramp(16.96,20,t);
     const pan = arc/2-bearing;
     const depth = chord*Math.cos(bearing)-0.17*Math.sin(pan);
     const x = chord*Math.sin(bearing)-0.17*Math.cos(pan);
@@ -88,33 +98,27 @@
 
   // A single focal length from the full-body roll through the overhead pass.
   function trackingLens(aspect, embedded) {
-    return Math.min(embedded ? 1.64 : 2.08,1.30*aspect);
+    return Math.min(embedded ? 1.64 : 2.08,1.18*aspect);
   }
 
   function swimClock() {
-    let elapsed = 0, lastTime = 0, inShot = false, phase = 0, retreat = 0;
+    let elapsed = 0, lastTime = 0, inShot = false, phase = 0;
     return (s, time) => {
-      const active = s > 0.68 && s < 1.36;
+      const active = s > 0.68 && s < 1.28;
       const dt = time-lastTime;
-      // A backwards scrub through the wake restores the incoming silhouette.
-      retreat = Math.min(ramp(0.68,0.95,s),Math.max(0,retreat-1.6*dt));
-      if (active && elapsed >= WAKE_START && s < 0.95) {
-        retreat = ramp(0.68,0.95,s);
-        elapsed = 0;
-      }
-      if (!active) { elapsed = 0; retreat = 0; }
-      else if (inShot && ((s >= 0.95 && s <= 1.14) || elapsed >= WAKE_START)) {
+      if (!active) elapsed = 0;
+      else if (inShot && s >= 0.95 && (s <= 1.14 || elapsed >= WAKE_START)) {
         if (!elapsed) {
           const delta = (dt-TAIL_SWEEP-time)*1.38+3.72;
           phase = Math.atan2(Math.sin(delta),Math.cos(delta));
         }
-        elapsed = Math.min(elapsed+dt,FLUKES_CLEAR);
+        elapsed = Math.min(elapsed+dt,FOLLOW_THROUGH+4);
       }
       inShot = active;
       lastTime = time;
       const t = elapsed;
-      // Fade at the current perspective even if the viewer skips to chapter 03.
-      const weight = active ? ramp(0.68,0.95,s)*(t > 0 ? 1 : 1-ramp(1.14,1.36,s)) : 0;
+      // Blend back to a broadside pose even when a scroll skips the pass.
+      const weight = ramp(0.68,0.95,s)*(1-ramp(1.015,1.28,s));
       const [x,y,z,yaw,pitch,lookUp] = trackWhale(t);
       const approach = weight*ramp(0,ROLL_START,t);
       const roll = ramp(ROLL_START,ROLL_END,t);
@@ -126,22 +130,31 @@
       const stroke = time*1.38;
       // Allow a whole stroke to synchronise the flukes with the crossing.
       // Compressing this into the opening dissolve can reverse their motion.
-      const sync = weight*ramp(0,4.25,t);
+      const sync = weight*ramp(0,4.25,t)*(1-ramp(TAIL_SWEEP,19.3,t));
       const beat = stroke+lerp(0.22*Math.sin(stroke),phase,sync);
-      // Scrubbing past the flukes must also release the flower's particles.
-      const scatter = s < 2 ? Math.max(t-TAIL_SWEEP, 1.7*retreat, 1.7*ramp(1.14,1.28,s)) : 0;
+      // The wide shot is a function of story position so a scroll in either
+      // direction always puts the blowhole at the source of the plume.
+      const rise = ramp(1.0,1.29,s);
+      const exhale = ramp(1.28,1.54,s);
+      const leave = ramp(1.47,1.94,s);
+      const surface = rise*(1-ramp(1.94,2.0,s));
+      const wideX = surface*(0.37-0.36*exhale-1.17*leave);
+      const wideY = surface*(0.03-0.53*exhale-1.01*leave);
+      const wideZ = surface*(0.21-0.39*exhale-1.59*leave);
       return {
-        x:x*weight, y:y*weight, z:z*weight, yaw:yaw*weight,
+        x:x*weight+wideX, y:y*weight+wideY, z:z*weight+wideZ,
+        yaw:yaw*weight+surface*(-0.14+0.32*leave),
         lookUp:lookUp*weight, approach, beat, t,
         roll: lerp(bank,2*Math.PI*turns-0.18*glide,approach),
-        pitch: lerp(0.19+0.066*Math.sin(beat-0.6)+0.08*Math.sin(time*0.44),pitch,weight),
+        pitch: lerp(lerp(0.19+0.066*Math.sin(beat-0.6)+0.08*Math.sin(time*0.44),
+          0.13-0.185*exhale-0.17*leave,surface),pitch,weight),
         bend: -weight/ORBIT_RADIUS,
         twist: 2*Math.PI*(tailRoll-roll)*approach,
         wake: tailWake(t,approach),
-        pan: ramp(0,10.2,t)-0.5,
-        scatter, visibility: (1-retreat)*(1-ramp(1.14,1.36,s)),
-        passing: approach > 0.60 || (scatter > 0 && s < 1.86),
-        overhead: approach*ramp(0.10,1.22,lookUp)*(1-ramp(1.09,1.36,s))
+        pan: ramp(0,10.2,t)-0.5-0.75*ramp(13.6,17.8,t),
+        visibility: (1-0.23*exhale)*(1-ramp(1.59,1.916,s)),
+        passing: approach > 0.60,
+        overhead: approach*ramp(0.10,1.25,lookUp)
       };
     };
   }
@@ -207,7 +220,7 @@
     attribute vec4 aSample; // longitudinal position, transverse position, patch, light seed
     uniform float uTime, uScroll, uAspect, uDpr, uMotes, uGallery, uLayer, uFirstRipple, uReprise;
     uniform vec4 uCruise, uPass, uWake;
-    uniform float uScatter, uDive;
+    uniform float uDive;
     uniform vec3 uStroke;
     uniform vec3 uFlex;
     uniform vec2 uLens;
@@ -274,10 +287,12 @@
       } else {
         float side = patch < 23.0 ? -1.0 : 1.0;
         float hinge = beat-3.65;
-        float chord = (v-0.5)*(0.53+0.36*sin(PI*u))*(1.0-u*u);
-        float sweep = 0.68*u*u-0.095*sin(PI*u)+0.10*exp(-14.0*u);
-        float camber = 0.09*sin(PI*v)*(1.0-smoothstep(0.62,1.0,u));
-        vec2 blade = rot2(0.64*cos(hinge-0.55*u)-0.12) * vec2(sweep+chord,camber);
+        // The leading edge meets the spine, while the rear edge
+        // sweeps into a shallow notch between the two flukes.
+        float lead = 0.68*u*u-0.30*sin(PI*u)-0.066*(1.0-u)*(1.0-u);
+        float aft = 0.44+0.24*u*u-0.089*sin(PI*u)-0.10*exp(-17.0*u);
+        float camber = 0.09*sin(PI*v)*smoothstep(0.0,0.24,u)*(1.0-smoothstep(0.62,1.0,u));
+        vec2 blade = rot2(0.64*cos(hinge-0.55*u)-0.12) * vec2(mix(lead,aft,v),camber);
         p = vec3(1.59-0.13*pow(abs(sin(hinge)),2.0)+blade.x,
           spine(1.0,beat)+blade.y+u*u*(0.13-0.23*cos(hinge)),side*u*1.06);
       }
@@ -413,7 +428,7 @@ vec3 storyWater(float u, float v, float patch, float t) {
                   girth*sin(lane*TAU));
     }
 
-    // Both the fast streaks and the slower petal particles start on the flukes.
+    // Short streaks follow the sweep of the flukes.
     void wakeFlow(out vec2 arc, out vec2 flow, out vec2 curl, out float speed, out float delay) {
       float wing = 2.0*aSample.x-1.0;
       float seed = aSample.w;
@@ -457,34 +472,42 @@ vec3 storyWater(float u, float v, float patch, float t) {
       vLight = blur;
     }
 
-    // Keep a stable petal, vein and distance along the vein for each fleck.
-    // The water slows the spray, then folds it into the projected bud.
-    void gather(inout vec2 pos, inout float size, out float intensity) {
-      vec2 arc,flow,curl;
-      float speed,delay;
-      wakeFlow(arc,flow,curl,speed,delay);
-      float age = clamp((uScatter-max(0.0,delay))/(0.93+0.52*speed),0.0,1.0);
-      float flight = age*(2.0-age);
-      float depth = 1.0-flight*(0.34+0.34*speed);
-      vec2 ray = (arc+flight*(flow+(1.0-flight)*curl))/depth;
-      ray = rot2(uWake.z)*ray+uWake.xy*(0.7+0.30/depth);
-      float seed = aSample.w;
-      float lag = 0.20*speed+0.10*seed;
-      float settle = smoothstep(1.025+lag*0.42,1.49+lag,uScroll);
-      float turn = 0.37*flight + (0.93+1.17*seed)*settle+0.42*smoothstep(1.01,1.41,uScroll);
-      ray = rot2(-turn)*ray*min(1.0,uAspect);
-      ray += flight*vec2(0.048*sin(uTime*0.88+seed*31.0),0.046*cos(uTime+seed*37.0));
-      // Gather some of the current along a handful of curling petal edges.
-      float stream = floor(aSample.z/4.0);
-      float radius = length(ray)*(1.0-settle);
-      float angle = stream*TAU/6.0 - 2.3*radius + 0.14*uTime + 0.3*sin(stream*1.8);
-      float pull = smoothstep(0.05,0.52,settle)*smoothstep(0.31,0.69,seed);
-      ray = mix(ray,vec2(cos(angle),sin(angle))*length(ray),0.96*pull);
-      pos = mix(ray,pos,settle);
-      float gain = pow(fract(seed*137.31),4.0);
-      float bright = 0.50+0.50*sin(uTime*1.86+seed*46.0);
-      size = mix(uDpr*(1.45+3.6*gain+bright)/depth,size,settle*settle);
-      intensity = smoothstep(0.0,0.38,age)*(0.21+0.67*gain+0.17*bright)*(1.0+0.68*pull);
+    // One curling plume per petal. The source is a point on the animated
+    // dorsal surface, with the same pose and projection as the animal.
+    vec3 breathBloom(float u, float v, float patch, float seed) {
+      float s = uScroll;
+      vec3 petal = flower(u,v,patch,uTime);
+      if (s >= 1.93) return petal;
+      float grow = smoothstep(1.51,1.93,s);
+      float portrait = 1.0-smoothstep(0.62,1.27,uAspect);
+      float lift = 0.86+0.46*portrait;
+      petal = petal*mix(0.46,1.0,grow)+vec3(-0.04,lift,0.0)*(1.0-grow);
+      if (s >= 1.78) return petal;
+
+      vec3 vent = whale(0.263,0.20,1.0,uTime);
+      float jet = smoothstep(1.225,1.467,s);
+      float drift = smoothstep(1.36,1.62,s);
+      float slip = smoothstep(1.47,1.65,s);
+      float mist = max(0.0,seed);
+      float phi = patch*2.399963 + 0.26*(v-0.5) + 0.17*uTime;
+      float curl = sin(4.2*u+phi*2.0-uTime*1.32);
+      float reach = u*(1.41+0.26*cos(3.0*phi)+0.15*mist);
+      float wind = 0.36+0.52*drift;
+      float fan = u*u*(0.58+0.25*curl)*(0.64+0.33*v+0.46*mist);
+      float flow = phi+0.61*curl*u+0.58*u+mist*0.65;
+      vec3 plume = vec3(fan*cos(flow)+wind*u*u+0.08*curl*u,
+                        reach*(1.0+0.13*drift)-0.26*fan*fan, fan*sin(flow));
+      plume.y *= 1.0+0.29*portrait;
+      plume = vent + jet*plume;
+      // The high droplets catch the gold first. The last thread detaches
+      // from the back while the tips are already finding their petal veins.
+      float tier = patch < 6.0 ? 2.0 : (patch < 14.0 ? 1.0 : 0.0);
+      float loosen = smoothstep(1.403+0.083*(1.0-u),1.710+0.026*tier,s);
+      plume += slip*vec3(0.68-0.27*u,1.18*(1.0-u),0.0);
+      // A widening spiral in the mist untwists into the petal ribs.
+      float spiral = (0.46+0.33*mist)*sin(PI*loosen)*u;
+      plume.xz += spiral*vec2(cos(flow+2.1*loosen),sin(flow+2.1*loosen));
+      return mix(plume,petal,loosen);
     }
 
     void main() {
@@ -533,7 +556,7 @@ vec3 storyWater(float u, float v, float patch, float t) {
       } else if (uLayer == 0.0) {
         p = whale(u,v,patch,uTime);
       } else if (uLayer == 1.0) {
-        p = uScroll < 2.0 ? flower(u,v,patch,uTime) : petalToDrop(u,v,patch,uTime,uScroll);
+        p = uScroll < 2.0 ? breathBloom(u,v,patch,seed) : petalToDrop(u,v,patch,uTime,uScroll);
       } else if (uLayer == 2.0) {
         p = storyWater(u,v,patch,uTime);
       } else {
@@ -545,7 +568,7 @@ vec3 storyWater(float u, float v, float patch, float t) {
         orbit *= mix(1.0,0.08 + 0.68*exp(-pow(abs(u-0.48)*8.0,2.0)),tide);
         if (uLayer == 1.0) {
           orbit *= mix(1.0,0.065,dusk);
-          orbit *= mix(0.025,1.0,smoothstep(1.48,1.87,uScroll))*(1.0-smoothstep(2.03,2.28,uScroll));
+          orbit *= mix(0.18*u,1.0,smoothstep(1.38,1.85,uScroll))*(1.0-smoothstep(2.03,2.28,uScroll));
         }
         float phase = aSample.x*113.7 + patch*5.47 + seed*17.9 + uTime*0.16;
         p += orbit * vec3(cos(phase), sin(phase*1.13), cos(phase*0.81));
@@ -571,7 +594,8 @@ vec3 storyWater(float u, float v, float patch, float t) {
       float portrait = 1.0-smoothstep(0.62,1.27,uAspect);
       // Level the blossom before the drop separates, including on tall screens.
       float sway = 1.0-smoothstep(2.0,2.45,uScroll)*(1.0-uReprise);
-      p.xy = rot2((1.0-pass)*(-portrait*mix(0.71,0.18,tide)+0.043*sin(uTime*0.19))*sway) * p.xy;
+      float surface = smoothstep(1.04,1.28,uScroll)*(1.0-smoothstep(1.64,1.96,uScroll));
+      p.xy = rot2((1.0-pass)*(-portrait*mix(0.71-0.56*surface,0.18,tide)+0.043*sin(uTime*0.19))*sway) * p.xy;
       p.xz = rot2((1.0-pass)*(0.10*sin(uTime*0.21)*sway + 0.095*uTrail[0].x*uTrail[0].z)) * p.xz;
       p.yz = rot2((1.0-pass)*(0.06*cos(uTime*0.17)*sway - 0.085*uTrail[0].y*uTrail[0].z)) * p.yz;
       // The centre is already in view space. Tilt the local offsets with it.
@@ -592,6 +616,9 @@ vec3 storyWater(float u, float v, float patch, float t) {
         smoothstep(0.48,0.95,uScroll)*(1.0-smoothstep(1.44,1.96,uScroll));
       float swimFit = min(heightFit-0.024,uAspect*mix(0.275,0.315,portrait));
       scale = mix(scale,swimFit,framing);
+      // Offset the entire pose, including the vent, on narrower viewports.
+      p.y += portrait*surface*(0.06-0.28*smoothstep(1.36,1.72,uScroll));
+      if (uLayer < 2.0) p.x -= portrait*(0.32*surface+0.56*framing*(1.0-surface));
       float aim = -0.06 + 0.13*smoothstep(1.65,2.13,uAspect);
       if (uLayer == 3.0) aim += 0.10*(1.0-portrait);
       offset = mix(offset,uGallery*vec2(aim,0.10),framing);
@@ -605,7 +632,10 @@ vec3 storyWater(float u, float v, float patch, float t) {
       vec2 pos = p.xy * (focal/distanceToEye) + offset*metric*(1.0-pass);
       pos.y += uLens.y*pass;
       // Leave room below the flower for the embedded preview controls.
-      if (uLayer == 1.0) pos.y += uLens.y*(1.0-smoothstep(2.0,2.48,uScroll));
+      if (uLayer == 1.0 || uLayer == 0.0) {
+        float wide = smoothstep(1.0,1.21,uScroll)*(1.0-smoothstep(2.0,2.48,uScroll));
+        pos.y += uLens.y*wide*(1.0-pass + 0.48*surface);
+      }
       float glow = 0.0;
       if (uTrail[0].z > 0.002) {
         for (int i=0; i<6; i++) {
@@ -629,11 +659,9 @@ vec3 storyWater(float u, float v, float patch, float t) {
       vSilk = vec4(u, lane, patch + v, glow);
       vLight = seed;
       gl_PointSize = clamp(uDpr*(0.82 + 1.32*seed + 3.0*pow(max(seed,0.0),18.0))*(1.0+glow*0.23),1.0,15.0);
-      if (uLayer == 1.0 && uMotes > 0.5 && uScroll < 1.92) {
-        float intensity;
-        gather(pos,gl_PointSize,intensity);
-        gl_Position = vec4(pos/metric,0.0,1.0);
-        vSilk.w = mix(intensity,glow,smoothstep(1.72,1.92,uScroll));
+      if (uLayer == 1.0 && uMotes > 0.5 && uScroll < 1.82) {
+        float dew = smoothstep(1.25,1.45,uScroll)*(1.0-smoothstep(1.55,1.78,uScroll));
+        gl_PointSize *= mix(0.73+dew*0.48*seed,1.0,smoothstep(1.63,1.82,uScroll));
       } else if (seed > 0.82 && seed < 0.94 && swimming > 0.0) {
         gl_PointSize *= 1.0+uPass.w*(0.52+1.17*pow(v,4.0));
       }
@@ -765,15 +793,22 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
     vec3 storyLight(vec3 light) {
       if (uLayer == 0.0) return light*uWhaleVisibility;
       if (uLayer == 1.0 && uScroll < 2.0) {
+        float u = vSilk.x;
+        float jet = smoothstep(1.24,1.39,uScroll);
+        float gold = smoothstep(0.62,1.02,u+0.59*smoothstep(1.42,1.61,uScroll));
+        vec3 dew = mix(vec3(0.26,0.81,1.0),vec3(1.0,0.70,0.29),gold);
         if (uMotes > 0.5) {
-          vec3 cool = mix(vec3(0.32,0.80,1.0),vec3(1.0,0.78,0.41),smoothstep(0.70,0.93,vLight));
-          vec3 warm = mix(vec3(1.0,0.44,0.41),vec3(1.0,0.85,0.54),vLight);
-          vec3 fleck = mix(cool,warm,smoothstep(1.20,1.61,uScroll))*vSilk.w;
-          return mix(fleck,light,smoothstep(1.46,1.82,uScroll));
+          float glint = pow(0.5+0.5*sin(vLight*74.0-uTime*3.9),4.0);
+          float dust = jet*smoothstep(0.0,0.39,u)*(0.052+0.82*glint+0.23*vLight);
+          return mix(dew*dust,light,smoothstep(1.49,1.78,uScroll));
         }
-        // Gold traces the veins from the gathered centre to the petal tips.
-        float reveal = smoothstep(1.41,1.68,uScroll-0.13*vSilk.x);
-        return light*reveal + vec3(0.98,0.60,0.24)*0.12*reveal*(1.0-reveal);
+        float reveal = smoothstep(1.449,1.643,uScroll-0.08*u);
+        float strand = 0.003+0.107*pow(abs(2.0*fract(vSilk.z)-1.0),11.0);
+        float edge = smoothstep(0.0,0.09,u)*(1.0-smoothstep(0.60,1.0,u));
+        vec3 vapor = dew*strand*edge*jet*(0.32+0.29*sin(15.0*u+vSilk.z-uTime*2.1));
+        float vein = exp(-pow(abs((u-7.6*(uScroll-1.54))*4.2),2.0));
+        float pulse = (0.12+0.47*vein)*reveal*(1.0-reveal);
+        return mix(vapor,light,reveal)+vec3(1.0,0.62,0.23)*pulse;
       }
       if (uLayer == 1.0) return petalLight(vSilk.x,vSilk.z,uTime,uScroll,light);
       return returnWhaleLight(vSilk.x,vSilk.z,uTime,light);
@@ -844,17 +879,18 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
         float grazing = 0.32;
         float sheen = bank*0.56;
       #endif
-      float flower = 1.0-smoothstep(0.0,1.0,abs(uScroll-2.0));
+      float flower = uLayer == 1.0 ? 1.0-smoothstep(0.0,1.0,abs(uScroll-2.0)) : 0.0;
       float phase = vSilk.z*mix(2.75,14.0,flower) + 0.09*sin(u*18.0 + lane*9.0);
       phase += tide*(0.53*sin(8.0*u+5.0*lane-uTime*0.44)+0.21*sin(19.0*u-8.0*lane+uTime*0.28));
       float warp = thread(phase, 0.072);
-      if (uPass.x > 0.0 && (uLayer == 0.0 || uLayer == 3.0)) {
+      if (uLayer == 0.0 || uLayer == 3.0) {
         // Throat pleats converge towards the chin. Both flukes fan out
         // from the notch, with finer threads visible at close range.
         float pleats = (vSilk.z-8.0)*(2.8+0.94*smoothstep(0.0,0.24,u));
         float fan = (vSilk.z-22.0)*12.0+0.45*sin(5.7*u);
         float detail = thread(vSilk.z<16.0 ? pleats : (vSilk.z<22.0 ? phase : fan),0.072);
-        warp = mix(warp,detail,uPass.x);
+        float fin = step(22.0,vSilk.z)*smoothstep(0.66,1.0,uScroll)*(1.0-uReprise);
+        warp = mix(warp,detail,max(uPass.x,0.71*fin));
       }
       float selvedge = pow(abs(2.0*lane-1.0),16.0);
       float rim = grazing*grazing;
@@ -868,6 +904,7 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       float cetacean = uLayer == 3.0 ? 1.0-uReprise : (uLayer == 0.0 ? smoothstep(0.68,1.0,uScroll) : 0.0);
       float opacity = smoothstep(0.0,0.042,u)*(1.0-smoothstep(0.955,1.0,u));
       if (vSilk.z>=22.0) opacity = mix(opacity,1.0-smoothstep(0.97,1.0,u),cetacean);
+      if (vSilk.z<16.0) opacity += cetacean*smoothstep(0.955,1.0,u)*(1.0-smoothstep(0.985,1.0,u));
       float caustic = pow(0.5+0.5*cos(16.0*u-9.0*lane+2.4*sin(6.0*lane+4.0*u)-uTime*0.46),5.0);
       col += tide*vec3(0.02,0.22,0.24)*caustic;
       float crest = exp(-pow(abs(u-0.436)*11.0,2.0));
@@ -916,6 +953,17 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
           // looking straight into the jaw, retaining a faint translucent rim.
           if (gl_FrontFacing) skin *= 0.055;
           silk = mix(silk,skin*(1.0+vSilk.w)*(1.0-smoothstep(0.98,1.0,u)),uPass.x);
+        }
+        if (uLayer == 0.0 && uScroll > 1.0 && band < 16.0) {
+          float rise = smoothstep(1.0,1.29,uScroll);
+          float arc = exp(-pow(abs((u-0.24)*3.3),2.0));
+          float seam = exp(-pow(abs((band-1.22-0.17*sin(7.6*u))*4.3),2.0));
+          float highlight = 0.38*arc + 0.62*seam + 0.13*caustic;
+          float blow = smoothstep(1.23,1.39,uScroll)*(1.0-smoothstep(1.46,1.56,uScroll));
+          float vent = exp(-pow(abs((u-0.263)*38.0),2.0)-pow(abs((band-1.2)*2.3),2.0));
+          silk += vec3(0.38,0.89,1.0)*vent*blow;
+          silk += rise*opacity*highlight*(light*vec3(1.13,1.0,0.89)
+              + vec3(1.0,0.70,0.30)*seam*(0.32+glint));
         }
         light = mix(light,silk,cetacean);
       }
@@ -967,7 +1015,7 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
     uniform sampler2D uBloomWide;
     uniform vec3  uBgTint;
     uniform vec4 uWake;
-    uniform float uScrollVel, uDive, uTime, uPelagic, uOverhead, uAspect, uPan;
+    uniform float uScrollVel, uDive, uTime, uPelagic, uOverhead, uAspect, uPan, uBreath;
     varying vec2 vUv;
 
     vec3 acesFilm(vec3 x) {
@@ -995,6 +1043,13 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
         rays += 0.23*pow(0.5+0.5*cos(117.0*x+2.7*ripple+uTime*0.14),5.0);
         float cone = exp(-5.8*x*x-3.3*h);
         bg += (uDive+0.73*uPelagic)*(1.0-0.64*uOverhead)*cone*(vec3(0.023,0.091,0.125)+rays*vec3(0.048,0.083,0.093));
+        // Raking light briefly catches the sunlit droplets above the back.
+        if (uBreath > 0.0) {
+          float line = (sky.x-0.65+0.45*h)/(0.39+0.94*h);
+          float beam = exp(-20.0*line*line-2.72*h);
+          float caustic = pow(0.5+0.5*cos(41.0*line+1.27*ripple+0.2*uTime),3.0);
+          bg += uBreath*beam*vec3(0.23,0.126,0.048)*(0.42+0.58*caustic);
+        }
         if (uOverhead > 0.0) {
           vec2 q = (sky-vec2(0.56,1.11-0.49*uOverhead))*metric;
           float r = length(q);
@@ -1184,11 +1239,13 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
         y=spine(.333)-.29-.73*u+.29*u*fan+(.14-.25*u)*chord*(1-u)+.53*approach*u;
         z=side*(.44+u*(1.04+.13*fan+.34*approach));
       } else {
-        const side=lane<23/24?-1:1, chord=((lane*24)%1-.5)*(.53+.36*Math.sin(pi*u))*(1-u*u);
+        const side=lane<23/24?-1:1;
         const hinge=beat-3.65,bend=.64*Math.cos(hinge-.55*u)-.12;
-        const sweep=.68*u*u-.095*Math.sin(pi*u)+.10*Math.exp(-14*u);
-        x=1.59-.13*Math.sin(hinge)**2+(sweep+chord)*Math.cos(bend);
-        y=spine(1)-(sweep+chord)*Math.sin(bend)+u*u*(.13-.23*Math.cos(hinge));
+        const lead=.68*u*u-.30*Math.sin(pi*u)-.066*(1-u)**2;
+        const aft=.44+.24*u*u-.089*Math.sin(pi*u)-.10*Math.exp(-17*u);
+        const chord=lerp(lead,aft,(lane*24)%1);
+        x=1.59-.13*Math.sin(hinge)**2+chord*Math.cos(bend);
+        y=spine(1)-chord*Math.sin(bend)+u*u*(.13-.23*Math.cos(hinge));
         z=side*u*1.06;
       }
       const bank=roll+cruise.twist*ramp(-1,1.85,x),bend=cruise.bend*x;
@@ -1259,45 +1316,51 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       const y=len*Math.sin(el)+Math.sin(u*pi*.82)*(.64-.18*tier)-.16*u**2.6*(.4+.3*tier)+Math.abs(side)**1.85*.15*w-.34;
       const view=-.62+.05*Math.sin(time*.3);
       const k=1-.36*folded,py=(k*y-.30*folded)*Math.cos(view)+k*z*Math.sin(view);
-      return [1.29*(k*x*Math.cos(-.08)+py*Math.sin(-.08)),1.29*(py*Math.cos(-.08)-k*x*Math.sin(-.08)+.06)];
+      const bud=1-ramp(1.51,1.93,s),scale=1.29*(1-.54*bud);
+      return [scale*(k*x*Math.cos(-.08)+py*Math.sin(-.08))-.04*bud,
+        scale*(py*Math.cos(-.08)-k*x*Math.sin(-.08)+.06)+.85*bud];
     }
 
-    function wakeParticle([x,y,speed,seed],seconds,slow) {
+    function wakeParticle([x,y,speed,seed],seconds) {
       const wing=x*2-1, delay=-.055+.096*Math.abs(wing)+.47*seed**4;
-      const age=slow?clamp((seconds-Math.max(0,delay))/(.93+.52*speed),0,1):(seconds-delay)/(.39+.73*speed);
-      const flight=slow?age*(2-age):age;
-      const depth=1-(slow?.34+.34*speed:.95)*flight, eddy=seed*37;
-      const dx=.26*Math.sin(eddy)-.07-.42*wing*(1-flight);
-      const dy=.52*Math.cos(eddy)+.20+(.8*Math.abs(wing)-.19)*(1-flight);
-      return {age,flight,depth,x:(.85*wing+flight*dx)/depth,
-        y:(-.06-.34*Math.abs(wing)+.12*wing+(y-.5)*(.29+.86*speed)+flight*dy)/depth};
+      const age=(seconds-delay)/(.39+.73*speed);
+      const depth=1-.95*age, eddy=seed*37;
+      const dx=.26*Math.sin(eddy)-.07-.42*wing*(1-age);
+      const dy=.52*Math.cos(eddy)+.20+(.8*Math.abs(wing)-.19)*(1-age);
+      return {age,depth,x:(.85*wing+age*dx)/depth,
+        y:(-.06-.34*Math.abs(wing)+.12*wing+(y-.5)*(.29+.86*speed)+age*dy)/depth};
     }
 
-    function drawGather(s,span) {
-      const warmth=ramp(1.2,1.61,s);
-      for(const particle of particles){
-        const [u,v,speed,seed]=particle;
-        const {x,y,age,flight,depth}=wakeParticle(particle,cruise.scatter,true);
-        const lag=.20*speed+.10*seed,settle=ramp(1.025+.42*lag,1.49+lag,s);
-        const turn=.37*flight+(.93+1.17*seed)*settle+.42*ramp(1.01,1.41,s);
-        const slot=Math.floor(speed*24),target=petalPoint(u,2*v-1,slot,s);
-        const px=(x*Math.cos(turn)-y*Math.sin(turn))*span;
-        const py=(y*Math.cos(turn)+x*Math.sin(turn))*span;
-        ctx.fillStyle=seed>.74?'#ffe4b4':'rgb('+[137+118*warmth,226-89*warmth,255-137*warmth].map(Math.round).join(',')+')';
-        ctx.globalAlpha=ramp(0,.38,age)*(1-ramp(1.5,1.82,s))*(.42+.51*seed);
+    // Project the plume from the same animated point as the dorsal threads.
+    function drawBreath(s,vent) {
+      const jet=ramp(1.225,1.467,s),drift=ramp(1.36,1.62,s);
+      const slip=ramp(1.47,1.65,s);
+      for (const [origin,v,speed,seed] of particles) {
+        const u=(origin+time*(.014+.009*seed))%1;
+        const phi=speed*tau+.17*time,curl=Math.sin(4.2*u+2*phi-1.32*time);
+        const spread=u*u*(.58+.25*curl)*(.64+.33*v+.46*seed);
+        const angle=phi+.61*u*curl+.58*u+.65*seed;
+        const level=u*(1.41+.26*Math.cos(3*phi)+.15*seed)*(1+.13*drift);
+        const x=vent[0]+jet*(spread*Math.cos(angle)+(.36+.52*drift)*u*u+.08*curl*u)+slip*(.68-.27*u);
+        const y=vent[1]+jet*(level-.26*spread*spread)+slip*1.18*(1-u);
+        const settle=ramp(1.403+.083*(1-u),1.736,s);
+        const target=petalPoint(u,2*v-1,Math.floor(speed*24),s);
+        ctx.fillStyle=u+.66*drift>.69?'#ffda92':'#a9edf8';
+        ctx.globalAlpha=jet*ramp(0,.36,u)*(1-ramp(1.55,1.79,s))*(.33+.58*seed);
         ctx.beginPath();
-        ctx.arc(lerp(px,target[0],settle),lerp(py,target[1],settle),(.46+seed*.83)/(size*depth),0,tau);
+        ctx.arc(lerp(x,target[0],settle),lerp(y,target[1],settle),(.54+1.11*seed)/size,0,tau);
         ctx.fill();
       }
     }
 
-    function drawBloom(s,span) {
-      if(cruise.scatter>0 && s<1.82) drawGather(s,span);
-      const bloom=ramp(1.41,1.74,s),collect=ramp(2.31,2.55,s);
-      if(bloom<=0 || s>=2.77) return;
+    function drawBloom(s) {
+      if(s<=1.225 || s>=2.77) return;
+      ctx.save();
+      if(s<1.79) drawBreath(s,whale(.263,1.2/24));
+      const bloom=ramp(1.48,1.73,s),collect=ramp(2.31,2.55,s);
+      if(bloom<=0) {ctx.restore();return;}
       const detached=ramp(2.03,2.34,s),fall=clamp((s-2.55)/.15,0,1);
       const dropBase=lerp(.77,waterY,fall*fall),merge=1-ramp(0,.163,impact);
-      ctx.save();
       const lanes=card?4:6,segments=card?28:40;
       for(let slot=0;slot<24;slot++){
         const final=slot===23;
@@ -1429,7 +1492,7 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       ctx.globalCompositeOperation='lighter';
       ctx.lineCap='round';
       for (const particle of particles) {
-        const {x,y,age,depth}=wakeParticle(particle,wake.age,false);
+        const {x,y,age,depth}=wakeParticle(particle,wake.age);
         if (age<=0 || age>=1) continue;
         const px=span*x,py=-span*y,seed=particle[3];
         ctx.globalAlpha=cruise.approach*ramp(0,.19,age)*(1-ramp(.58,.99,age))*(.39+.56*seed);
@@ -1465,7 +1528,8 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       const embedded=opts.quality==='medium';
       cruise.focal=lerp(5.6,trackingLens(width/height,embedded)*height/(2*fit),cruise.approach);
       const {wake}=cruise, span=Math.min(width,height)*.5;
-      ctx.save();ctx.translate(width*lerp(center,.49,framing)+span*wake.x,height*lerp(.46,embedded ? .44 : .50,cruise.approach)-span*wake.y);
+      const framedY=lerp(.46,embedded ? .44 : .50,cruise.approach);
+      ctx.save();ctx.translate(width*lerp(center,.49,framing)+span*wake.x,height*framedY-span*wake.y);
       ctx.rotate((width<height?-.38:-.08)*(1-ramp(.97,1.55,s)+reprise)*(1-cruise.approach)+wake.roll);
       const zoom=fit*(1-.44*wake.y);
       ctx.scale(zoom,-zoom);
@@ -1474,11 +1538,11 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       const threadColor=key=>rgb(st[key].map((v,i)=>lerp(lerp(v,[.47,.65,.70][i],dive),CHAPTERS[0][key][i],reprise)));
       ink.addColorStop(0,threadColor('warm'));ink.addColorStop(.46,threadColor('mid'));ink.addColorStop(1,threadColor('warm'));
       drawDeep(Math.max(ocean,cruise.approach,.25*ramp(2.83,3.57,s)*(1-reprise)));
-      if(s<1.36 && cruise.t<FLUKES_CLEAR)drawWhale(s,false,ink);
+      if(cruise.visibility>0)drawWhale(s,false,ink);
       if(dive>0)drawWhale(s,true,ink);
       drawWater(s,dive);
-      if(embedded)ctx.translate(0,.02*height/zoom*(1-ramp(2,2.48,s)));
-      drawBloom(s,span/zoom);
+      if(embedded)ctx.translate(0,.02*height/zoom*ramp(1.65,1.9,s)*(1-ramp(2,2.48,s)));
+      drawBloom(s);
       ctx.restore();
       drawSpray();
       if(pointer&&s<.8){
@@ -1563,7 +1627,6 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       cruise: gl.getUniformLocation(particleProg, 'uCruise'),
       pass: gl.getUniformLocation(particleProg, 'uPass'),
       wake: gl.getUniformLocation(particleProg, 'uWake'),
-      scatter: gl.getUniformLocation(particleProg, 'uScatter'),
       dive: gl.getUniformLocation(particleProg, 'uDive'),
       visibility: gl.getUniformLocation(particleProg, 'uWhaleVisibility'),
       stroke: gl.getUniformLocation(particleProg, 'uStroke'),
@@ -1602,6 +1665,7 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       bgTint: gl.getUniformLocation(compositeProg, 'uBgTint'),
       dive: gl.getUniformLocation(compositeProg, 'uDive'),
       pelagic: gl.getUniformLocation(compositeProg, 'uPelagic'),
+      breath: gl.getUniformLocation(compositeProg, 'uBreath'),
       overhead: gl.getUniformLocation(compositeProg, 'uOverhead'),
       pan: gl.getUniformLocation(compositeProg, 'uPan'),
       wake: gl.getUniformLocation(compositeProg, 'uWake'),
@@ -1730,7 +1794,6 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       gl.uniform4f(pU.cruise, cruise.x, cruise.y, cruise.z, cruise.yaw);
       gl.uniform4f(pU.pass, cruise.approach, cruise.lookUp, cruise.pan, cruise.overhead);
       gl.uniform4f(pU.wake, wake.x, wake.y, wake.roll, wake.age);
-      gl.uniform1f(pU.scatter, cruise.scatter);
       gl.uniform1f(pU.dive, st.dive);
       gl.uniform1f(pU.visibility, cruise.visibility);
       gl.uniform3f(pU.stroke, cruise.beat, cruise.roll, cruise.pitch);
@@ -1752,7 +1815,7 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       gl.uniform3fv(pU.colWarm, st.warm);
 
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
-      // The first petal particles leave the flukes while the whale is still in view.
+      // Draw the plume over the diving whale until the blossom has opened.
       function drawLayer(layer, withMotes) {
         gl.uniform1f(pU.layer, layer);
         gl.uniform1f(pU.motes, 0);
@@ -1775,14 +1838,14 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
         }
         if (solid > 0) gl.disable(gl.DEPTH_TEST);
       }
-      if (scrollVal < 1.36 && cruise.t < FLUKES_CLEAR) drawLayer(0, true);
-      if (cruise.scatter > 0 || (scrollVal >= 2 && scrollVal < 2.78)) drawLayer(1, true);
+      if (cruise.visibility > 0) drawLayer(0, true);
+      if (scrollVal > 1.225 && scrollVal < 2.78) drawLayer(1, true);
       if (scrollVal > 2.30) drawLayer(2, false);
       if (st.dive > 0) drawLayer(3, true);
       // Reuse the existing random samples in front of the whale, before bloom.
       if (wake.spray) {
         gl.uniform1f(pU.motes, 2);
-        gl.drawArrays(gl.POINTS, mesh.moteStart, Math.floor(visibleMotes*0.17));
+        gl.drawArrays(gl.POINTS, mesh.moteStart, Math.floor(visibleMotes*0.045));
       }
       gl.disableVertexAttribArray(sampleAttr);
 
@@ -1819,6 +1882,7 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
       const shafts = 0.34*ramp(2.83,3.57,scrollVal);
       gl.uniform1f(cU.dive, lerp(shafts,1,st.dive)*(1-reprise));
       gl.uniform1f(cU.overhead, cruise.overhead);
+      gl.uniform1f(cU.breath, ramp(1.02,1.34,scrollVal)*(1-ramp(1.39,1.75,scrollVal)));
       gl.uniform1f(cU.pan, cruise.pan);
       gl.uniform4f(cU.wake, wake.x, wake.y, wake.roll, wake.age);
       gl.uniform1f(cU.aspect, aspect);
@@ -1963,7 +2027,7 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
   }
 
   window.LightEchoEngine = {
-    CHAPTERS, STORY_END, TAIL_SWEEP, BLOOM_DURATION,
+    CHAPTERS, STORY_END, FOLLOW_THROUGH, BLOOM_DURATION, bloomProgress,
     PROMPT: PROMPT_TEXT,
     sampleChapterState,
     create: createEngine
@@ -2075,9 +2139,9 @@ vec3 returnWhaleLight(float u, float pv, float t, vec3 base) {
           syncHalo(halo, root, ps);
           // Let an isolated preview of 02 play through to the open flower.
           if (!dt || syncWithPageScroll || !isModal) return;
-          if (bloomElapsed || (progress === 1/STORY_END && st.swimTime >= TAIL_SWEEP)) {
+          if (bloomElapsed || (progress === 1/STORY_END && st.swimTime >= FOLLOW_THROUGH)) {
             bloomElapsed = Math.min(BLOOM_DURATION,bloomElapsed+dt);
-            progress = (1+smooth(bloomElapsed/BLOOM_DURATION))/STORY_END;
+            progress = (1+bloomProgress(bloomElapsed/BLOOM_DURATION))/STORY_END;
             engine.setScroll(progress);
             if (bloomElapsed === BLOOM_DURATION) bloomElapsed = 0;
           }
