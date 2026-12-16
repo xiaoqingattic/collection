@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>光的回声 · Motion Lab</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./assets/light-echo.css?v=20261211-tide-2" />
+  <link rel="stylesheet" href="./assets/light-echo.css?v=20261211-breath-1" />
 </head>
 <body class="le-page">
   <div class="le-fixed-viewport" id="le-viewport" aria-hidden="true">
@@ -74,10 +74,10 @@
 
   <main class="le-scroll-track" aria-label="滚动流变轨道"></main>
 
-  <script src="./assets/light-echo.js?v=20261211-tide-3"></script>
+  <script src="./assets/light-echo.js?v=20261211-breath-1"></script>
   <script>
     (function () {
-      const { CHAPTERS, PROMPT, create } = window.LightEchoEngine;
+      const { CHAPTERS, STORY_END, PROMPT, create, sampleChapterState } = window.LightEchoEngine;
       const viewport = document.getElementById('le-viewport');
       const canvas = document.getElementById('le-canvas');
       const halo = document.getElementById('le-halo');
@@ -114,7 +114,7 @@
       const nodesRoot = document.getElementById('le-path-nodes');
 
       const totalPathLen = pathBeam.getTotalLength();
-      const STOPS = CHAPTERS.map((_, i) => i / (CHAPTERS.length - 1));
+      const STOPS = CHAPTERS.map(ch => ch.at / STORY_END);
 
       const nodeButtons = CHAPTERS.map((ch, idx) => {
         const pt = pathBeam.getPointAtLength(totalPathLen * STOPS[idx]);
@@ -137,20 +137,42 @@
       let motionEnabled = !reduceMedia.matches;
       let activeChapter = -1;
       let lastProgress = -1;
-      nextBtn.addEventListener('click', () => scrollToChapter((activeChapter + 1) % CHAPTERS.length));
+      let atDepth = false;
+      nextBtn.addEventListener('click', () => {
+        if (activeChapter < 3) scrollToChapter(activeChapter + 1);
+        else travelTo(atDepth ? 0 : 1);
+      });
 
       function getScrollProgress() {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         return Math.max(0, Math.min(1, window.scrollY / maxScroll));
       }
 
-      function scrollToChapter(idx) {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        window.scrollTo({
-          top: (idx / (CHAPTERS.length - 1)) * maxScroll,
-          behavior: motionEnabled ? 'smooth' : 'instant'
-        });
+      let navigation = 0;
+      function cancelTravel() { cancelAnimationFrame(navigation); navigation = 0; }
+      function travelTo(progress) {
+        cancelTravel();
+        const start = getScrollProgress();
+        const distance = progress - start;
+        const span = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (!motionEnabled || Math.abs(distance) < 0.001) {
+          window.scrollTo({ top: progress * span, behavior: 'instant' });
+          return;
+        }
+        const duration = Math.min(6500, Math.max(600, Math.abs(distance) * STORY_END * 2400));
+        const begin = performance.now();
+        function advance(now) {
+          const t = Math.min(1, (now - begin) / duration);
+          const ease = t * t * (3 - 2 * t);
+          window.scrollTo({ top: (start + distance * ease) * span, behavior: 'instant' });
+          navigation = t < 1 ? requestAnimationFrame(advance) : 0;
+        }
+        navigation = requestAnimationFrame(advance);
       }
+      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        window.addEventListener(event, cancelTravel, { passive: true });
+      }
+      function scrollToChapter(idx) { travelTo(STOPS[idx]); }
 
       function syncScrollVisuals(progress, scrollVel = 0) {
         const p = Math.max(0, Math.min(1, progress));
@@ -166,8 +188,10 @@
         const tipScale = 1 + Math.min(0.42, Math.abs(scrollVel) * 0.4);
         pathTip.setAttribute('transform', `translate(${tipPt.x.toFixed(2)} ${tipPt.y.toFixed(2)}) scale(${tipScale.toFixed(3)})`);
 
-        const highestLit = Math.min(CHAPTERS.length - 1, Math.floor((p + 0.004) * (CHAPTERS.length - 1)));
-        if (highestLit === activeChapter) return;
+        const highestLit = sampleChapterState(p).chapterIndex;
+        const below = p >= 0.974;
+        if (highestLit === activeChapter && below === atDepth) return;
+        atDepth = below;
         activeChapter = highestLit;
         const ch = CHAPTERS[highestLit];
         document.documentElement.style.setProperty('--le-accent', ch.accent);
@@ -176,13 +200,13 @@
           btn.setAttribute('aria-current', i === highestLit ? 'step' : 'false');
         });
         counterNum.textContent = ch.index;
-        titleEl.textContent = ch.title;
-        enEl.textContent = ch.en;
+        titleEl.textContent = below ? '余晖 · 深海' : ch.title;
+        enEl.textContent = below ? 'Below the surface' : ch.en;
         if (motionEnabled) enEl.animate([{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 360 });
         const last = highestLit === CHAPTERS.length - 1;
-        nextBtn.firstElementChild.textContent = last ? '回到开场' : '滚动探索';
-        nextBtn.setAttribute('aria-label', last ? '回到开场' : '前往下一幕');
-        nextBtn.classList.toggle('is-last', last);
+        nextBtn.firstElementChild.textContent = last ? (below ? '回到开场' : '潜入深海') : '滚动探索';
+        nextBtn.setAttribute('aria-label', last ? (below ? '回到开场' : '潜入深海') : '前往下一幕');
+        nextBtn.classList.toggle('is-last', below);
       }
 
       function syncFullHalo(ps) {
@@ -222,6 +246,7 @@
         toggleBtn.querySelector('[data-motion-label]').textContent = motionEnabled ? '暂停' : '继续';
         if (motionEnabled && !document.hidden) engine?.start();
         else {
+          cancelTravel();
           engine?.stop();
           engine?.renderOnce();
           halo.style.opacity = '0';
@@ -291,7 +316,7 @@
       });
 
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) engine?.stop();
+        if (document.hidden) { cancelTravel(); engine?.stop(); }
         else if (motionEnabled) engine?.start();
       });
 

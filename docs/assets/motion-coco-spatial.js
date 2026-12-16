@@ -300,4 +300,60 @@
     card:() => render(name,false), modal:() => render(name,true),
     init:(stage,ctx) => setup(name,stage,ctx)
   }));
+
+  fx.register('night_walk', {
+    card: () => '<div class="night-walk-player"></div>',
+    init(stage, { module }) {
+      const player = stage.querySelector('.night-walk-player');
+      let frame, saved, readyFrame;
+
+      function start() {
+        if (frame) return;
+        frame = document.createElement('iframe');
+        frame.title = '夜行 · 交互粒子动画';
+        frame.addEventListener('load', () => {
+          // The standalone artwork also works when opened directly from disk.
+          const doc = frame?.contentDocument;
+          if (!doc) return;
+          const style = doc.createElement('style');
+          style.textContent = `
+            body { padding: 0; min-height: 100svh; background: #080c12 }
+            main { width: min(100%, calc(100svh - 43px)) }
+            .frame { border: 0; border-radius: 0 }
+            footer { height: 43px; padding: 2px 1px; gap: 8px; justify-content: center }
+            footer h1, details { display: none }
+            #seek { min-width: 30px; flex: 1 }
+          `;
+          doc.head.append(style);
+          if (!saved) return;
+          function restore() {
+            const art = frame?.contentWindow?.catArt;
+            if (!art) {
+              if (frame && doc.querySelector('#message')?.textContent.includes('正在载入')) {
+                readyFrame = requestAnimationFrame(restore);
+              }
+              return;
+            }
+            const seek = doc.querySelector('#seek');
+            seek.value = Math.round(saved.time / art.duration * 1000);
+            seek.dispatchEvent(new Event('input'));
+            if (saved.playing) doc.querySelector('#play').click();
+          }
+          restore();
+        }, { once: true });
+        frame.src = module.href;
+        player.append(frame);
+      }
+
+      function stop() {
+        cancelAnimationFrame(readyFrame);
+        if (!frame) return;
+        const art = frame.contentDocument?.defaultView?.catArt;
+        if (art) saved = { time: art.time, playing: art.playing };
+        frame.remove();
+        frame = null;
+      }
+      return { start, stop, destroy: stop };
+    }
+  });
 })();

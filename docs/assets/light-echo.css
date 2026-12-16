@@ -279,7 +279,7 @@ html:has(.le-page)::-webkit-scrollbar { display: none; }
   overflow: hidden;
   background: radial-gradient(ellipse at 54% 44%, #191925, #090a11 75%);
 }
-.le-scroll-track { height: 430vh; height: 430svh; pointer-events: none; }
+.le-scroll-track { height: 1000vh; height: 1000svh; pointer-events: none; }
 .le-page button, .le-page a {
   font: inherit;
   color: inherit;

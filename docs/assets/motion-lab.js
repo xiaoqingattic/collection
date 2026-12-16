@@ -721,7 +721,9 @@ function codexEditPrompt(m) {
     `请继续编辑 Motion Lab 模块「${m.title}」(${m.en})。`,
     `目标: ${m.prompt}`,
     `技术栈: ${m.stack}`,
-    m.group !== undefined
+    m.en === 'night_walk'
+      ? '展台与提示词在 docs/data/coco-motion.js 和 docs/assets/motion-coco-spatial.js，第一版作品在 docs/night-walk.html。'
+      : m.group !== undefined
       ? '请在 docs/data/coco-motion.js 和此小样对应的 motion-coco 文件中编辑，保持专题直达链接可用。'
       : '请优先修改 docs/assets/motion-lab.js 和必要的 motion-effects 文件，保持现有卡片/弹窗结构与性能预算。',
   ].join('\n');
@@ -956,7 +958,7 @@ function navigateView(view) {
   switchView(view);
 }
 
-// All 13 studies use the full interactive renderer, whether reached from the
+// Studies use the full interactive renderer, whether reached from the
 // collection, dashboard search, or implemented modules. Only visible stages run.
 function syncStudy(stage) {
   if (stage.classList.contains('in-view') && !document.hidden) startMotionFx(stage);
@@ -990,7 +992,7 @@ function renderStudies(root, list, anchors = false) {
   root.innerHTML = list.map(m => `<article class="study" ${anchors ? `id="${m.en}" tabindex="-1"` : ''} data-id="${m.id}">
     <div class="study-label"><small>${m.id} · ${cocoMotion.groups[m.group]}</small><h3>${m.title}</h3></div>
     <div class="study-stage stage" data-study="${m.en}" role="group" aria-label="${m.title}">${buildCardStage(m, CATEGORIES[m.cat], true)}</div>
-    <p class="study-use">${m.use}</p>
+    <p class="study-use">${m.use}${m.href ? ` <a class="study-original" href="${m.href}">打开完整作品</a>` : ''}</p>
     <details class="study-info"><summary>提示词与实现</summary>
       <p>${m.prompt}</p><code>${m.stack}</code>
       <div class="study-actions"><button type="button" data-copy="prompt">复制提示词</button><button type="button" data-copy="edit">复制编辑指令</button></div>
