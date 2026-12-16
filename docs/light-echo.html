@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>光的回声 · Motion Lab</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./assets/light-echo.css?v=20261211-breath-1" />
+  <link rel="stylesheet" href="./assets/light-echo.css?v=20261216-cycle-1" />
 </head>
 <body class="le-page">
   <div class="le-fixed-viewport" id="le-viewport" aria-hidden="true">
@@ -74,10 +74,10 @@
 
   <main class="le-scroll-track" aria-label="滚动流变轨道"></main>
 
-  <script src="./assets/light-echo.js?v=20261211-breath-1"></script>
+  <script src="./assets/light-echo.js?v=20261216-cycle-1"></script>
   <script>
     (function () {
-      const { CHAPTERS, STORY_END, PROMPT, create, sampleChapterState } = window.LightEchoEngine;
+      const { CHAPTERS, STORY_END, TAIL_SWEEP, BLOOM_DURATION, PROMPT, create, sampleChapterState } = window.LightEchoEngine;
       const viewport = document.getElementById('le-viewport');
       const canvas = document.getElementById('le-canvas');
       const halo = document.getElementById('le-halo');
@@ -148,10 +148,59 @@
         return Math.max(0, Math.min(1, window.scrollY / maxScroll));
       }
 
+      // Story position, seconds to linger, seconds to reach the next pose.
+      // Release the flower on the stroke itself. The last dive ends in a wave.
+      const route = [
+        [0, 2.5, 8], [1, 0, BLOOM_DURATION], [2, 3.5, 5.8],
+        [2.55, 0, 1.05], [2.70, 0, 3.6], [3.10, 1.2, 7.4], [STORY_END, 0, 6.4]
+      ];
+      let leg = null, autoY = null, idleDelay = 0, pressed = false;
+
+      function startLeg(story) {
+        const i = route.findLastIndex(([at]) => at <= story + 0.001);
+        const [at, hold, seconds] = route[i];
+        const end = route[i+1]?.[0] ?? STORY_END;
+        const closing = at === STORY_END;
+        const remaining = closing ? 1 : (end-story)/(end-at);
+        const whalePass = at === 1 && story <= 1.14;
+        return {
+          start: story, end, closing,
+          waitForSwim: whalePass ? TAIL_SWEEP : 0,
+          folding: at === 2, falling: at === 2.55,
+          elapsed: Math.abs(story-at) < 0.001 ? -hold : 0,
+          duration: Math.max(0.6, seconds*remaining)
+        };
+      }
+
+      function advanceStory(dt, swimTime) {
+        if (!dt || !motionEnabled || navigation || pressed || document.hidden) return;
+        if (idleDelay > 0) { idleDelay -= dt; return; }
+        leg ??= startLeg(getScrollProgress()*STORY_END);
+        if (swimTime < leg.waitForSwim) return;
+        leg.waitForSwim = 0;
+        leg.elapsed += dt;
+        if (leg.elapsed < 0) return;
+        const t = Math.min(1, leg.elapsed / leg.duration);
+        // Carry the petal into a quadratic fall. Ease the final curl to rest
+        // so the wave keeps its own speed across the loop boundary.
+        const ease = leg.falling ? t : t*t*(leg.folding ? 2-t : 3-2*t);
+        const wrap = leg.closing && t === 1;
+        const story = wrap ? 0 : leg.start + (leg.end-leg.start)*ease;
+        const p = story/STORY_END;
+        // Keep the native scroll position ready for immediate manual takeover.
+        // The shader gets fractional progress even on a short, pixel-snapped track.
+        const span = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo({ top: p*span, behavior: 'instant' });
+        autoY = window.scrollY;
+        engine?.setScroll(p, wrap, leg.closing && !wrap ? ease : 0);
+        if (t === 1) leg = startLeg(story);
+      }
+
       let navigation = 0;
       function cancelTravel() { cancelAnimationFrame(navigation); navigation = 0; }
       function travelTo(progress) {
         cancelTravel();
+        idleDelay = 3;
         const start = getScrollProgress();
         const distance = progress - start;
         const span = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -170,7 +219,14 @@
         navigation = requestAnimationFrame(advance);
       }
       for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
-        window.addEventListener(event, cancelTravel, { passive: true });
+        window.addEventListener(event, () => {
+          cancelTravel();
+          idleDelay = 3;
+          if (event === 'pointerdown') pressed = true;
+        }, { passive: true });
+      }
+      for (const event of ['pointerup', 'pointercancel', 'blur']) {
+        window.addEventListener(event, () => { pressed = false; });
       }
       function scrollToChapter(idx) { travelTo(STOPS[idx]); }
 
@@ -235,9 +291,12 @@
       const engine = create(canvas, {
         quality: 'high',
         initialScroll: getScrollProgress(),
-        onFrame(curScroll, _st, scrollVel, ps) {
+        onFrame(curScroll, st, scrollVel, ps, dt) {
+          document.body.classList.toggle('is-focused', curScroll * STORY_END > 0.52);
+          document.body.classList.toggle('is-passing', st.passing);
           syncScrollVisuals(curScroll, scrollVel);
           syncFullHalo(ps);
+          advanceStory(dt, st.swimTime);
         }
       });
 
@@ -265,6 +324,10 @@
       });
 
       window.addEventListener('scroll', () => {
+        if (window.scrollY === autoY) return;
+        autoY = null;
+        leg = null;
+        idleDelay = 3;
         const p = getScrollProgress();
         engine?.setScroll(p, !motionEnabled);
         if (!motionEnabled) syncScrollVisuals(p, 0);
@@ -272,6 +335,8 @@
 
       window.addEventListener('resize', () => {
         engine?.resize();
+        leg = null;
+        autoY = null;
         const p = getScrollProgress();
         engine?.setScroll(p, !motionEnabled);
         if (!motionEnabled) syncScrollVisuals(p, 0);
