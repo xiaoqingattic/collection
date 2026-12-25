@@ -236,7 +236,7 @@ def build_payload() -> dict:
     ]
 
     return {
-        "siteTitle": "UI/UED Coach",
+        "siteTitle": "Collection",
         "outlineFile": OUTLINE_PATH.relative_to(DOCS_DIR).as_posix(),
         "completionRules": rules,
         "days": days,

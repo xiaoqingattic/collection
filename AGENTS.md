@@ -1,8 +1,8 @@
-# UI/UED Coach Project Rules
+# Collection Project Rules
 
 ## Working Mode
 
-- This project is for daily UI/UED coaching notes and lightweight learning artifacts.
+- Collection is a personal collection of websites, design references, interactive experiments, and learning notes.
 - Keep the scope narrow: one day, one topic, one exercise, one review.
 - Prefer short, actionable writing over long theory dumps.
 

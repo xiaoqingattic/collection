@@ -1,6 +1,6 @@
 ---
 name: motion-lab
-description: 在 UI/UED Coach 项目里列出收藏的动效参考、按场景推荐效果，并给出直达本地动效实验室对应预览的链接。
+description: 在 Collection 项目里列出收藏的动效参考、按场景推荐效果，并给出直达本地动效实验室对应预览的链接。
 ---
 
 # 动效实验室

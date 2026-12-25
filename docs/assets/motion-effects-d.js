@@ -190,7 +190,7 @@ window.MotionEffects = window.MotionEffects || {
       if (!field) return { destroy() {} };
       const t = timers();
       let cancelled = false;
-      const samples = ['alex@motion.dev', 'designer@studio.io', 'hi@uiued.coach'];
+      const samples = ['alex@motion.dev', 'designer@studio.io', 'hi@collection.example'];
       let i = 0;
 
       function setState(s) { field.setAttribute('data-state', s); }

@@ -115,7 +115,7 @@
 
     const railHtml =
       '<aside id="site-rail" class="site-rail" aria-label="站点导航">' +
-        '<a class="rail-logo" href="./index.html" aria-label="UI/UED Coach 首页"></a>' +
+        '<a class="rail-logo" href="./index.html" aria-label="Collection 首页"></a>' +
         navHtml +
         '<div class="rail-spacer"></div>' +
       '</aside>';

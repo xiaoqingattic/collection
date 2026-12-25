@@ -1294,7 +1294,7 @@ body[data-viewer-style="terminal"] .viewer-topbar {
 }
 
 body[data-viewer-style="terminal"] .viewer-topbar::before {
-  content: "■ ■ ■  ~/ui-ued-coach/viewer.md";
+  content: "■ ■ ■  ~/collection/viewer.md";
   color: var(--terminal-bg);
   font: 700 12px/1 "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   letter-spacing: 0.06em;
@@ -1386,7 +1386,7 @@ body[data-viewer-style="terminal"] .viewer-content {
 }
 
 body[data-viewer-style="terminal"] .viewer-content::before {
-  content: "$ coach status";
+  content: "$ collection status";
   display: inline-flex;
   align-items: center;
   gap: 8px;

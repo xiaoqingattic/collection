@@ -305,7 +305,7 @@ async function initViewer() {
   const data = await fetchIndex();
   const file = params.get("file") || data.outlineFile;
   const { safeFile, markdown, title } = await loadDocument(file);
-  document.title = `${title} · UI/UED Coach`;
+  document.title = `${title} · Collection`;
 
   renderViewerBackLink(data, safeFile, params);
   document.querySelector("#viewer-title").textContent = title;
