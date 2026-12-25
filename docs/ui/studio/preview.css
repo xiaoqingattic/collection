@@ -42,6 +42,7 @@ button:hover:not(:disabled),select:hover{border-color:var(--accent)}
 a{color:var(--link);font-weight:500;text-decoration:none}
 a:hover{text-decoration:underline}
 input::placeholder{color:var(--muted)}
+.bloom{color:var(--accent)}
 svg,img{display:inline-block;flex:none;vertical-align:middle}
 
 [hidden]{display:none!important}
@@ -196,7 +197,7 @@ td,th{padding:var(--sm);border-bottom:var(--line)}
   td,th{padding:8px 2px;font-size:13px}
 }
 @media(max-width:370px){
-  .bar strong img{width:26px;height:26px}
+  .bar strong .bloom{width:26px;height:26px}
   .tools select{padding:3px}
   #back{margin-left:6px;padding-left:6px}
   .paper{background-position:62% var(--scene)}

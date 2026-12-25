@@ -186,6 +186,7 @@ h1 { font: 600 clamp(21px,2vw,30px)/1.4 var(--song); letter-spacing: .07em }
 .site strong { font-size: 16px; font-weight: 600; line-height: 1.4; text-wrap: pretty }
 .site small { font-size: 13px; line-height: 1.65; color: var(--muted); text-wrap: pretty }
 .mark { grid-row: span 2; align-self: start; transition: transform .18s ease }
+.mark .bloom { color: var(--leaf); stroke: none }
 .mark img,.mark svg { display: block; width: 46px; height: 46px }
 .site:hover .mark { transform: rotate(-6deg) translateY(-2px) }
 .site:hover small { color: var(--copy) }

@@ -10,7 +10,7 @@ DEST = ROOT / "docs/ui"
 
 
 def public_files():
-    files = {"index.html", "studio/preview.css", "studio/controls.css", "studio/preview.js",
+    files = {"index.html", "studio/preview.css", "studio/controls.css", "studio/bloom.js", "studio/preview.js",
              "studio/lakes.jpg", "studio/catalog.js", "studio/manifest.json"}
     library = json.loads((SOURCE / "studio/manifest.json").read_text())
     for theme in library["themes"]:

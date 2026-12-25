@@ -110,6 +110,7 @@ function updateControls(computed) {
   previewTag();
 }
 
+const blooms = [];
 function apply() {
   const css = samples[active.id];
   $('#tokens').textContent = css.tokens+'\n'+css.density;
@@ -120,6 +121,7 @@ function apply() {
   }
   $('#mode').innerHTML = dark() ? icon(resolveIcon('sun'),22) : '<span aria-hidden="true">◐</span>' ;
   $('#mode').setAttribute('aria-label',dark()?'切换到浅色':'切换到深色');
+  for (const recolor of blooms) recolor();
   updateControls(computed);
   $('#name').textContent = active.name;
   document.title = active.name+' · '+$('h1').textContent+' · 小晴 UI';
@@ -253,3 +255,6 @@ function navigate() {
 }
 window.onhashchange = navigate;
 navigate();
+for (const image of document.querySelectorAll('img.bloom')) {
+  blooms.push(mountBloom(image, sprites['icons/bloom.svg']));
+}

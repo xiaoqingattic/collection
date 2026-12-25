@@ -1,18 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <defs>
-    <linearGradient id="apricot" x2=".2" y2="1">
-      <stop stop-color="#ffe2bf"/><stop offset="1" stop-color="#eb9560"/>
-    </linearGradient>
-    <linearGradient id="tea" x2=".25" y2="1">
-      <stop stop-color="#ffc68e"/><stop offset="1" stop-color="#ce6838"/>
-    </linearGradient>
-  </defs>
-  <g stroke-width="2.2">
-    <path fill="url(#apricot)" stroke="#ac5529" d="M26 37C13 39 3 29 3 14c15-1 24 8 23 23Z"/>
-    <path fill="url(#tea)" stroke="#a34b22" d="M24 41C13 29 17 11 32 3c11 14 6 31-8 38Z"/>
-    <path fill="url(#apricot)" stroke="#ac5529" d="M23 42c4-15 19-22 34-17-4 15-16 23-34 17Z"/>
-    <path fill="#ffc284" stroke="#ad5527" stroke-width="1.7" d="M49 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/>
-    <path stroke="#8b401e" stroke-width="2.8" d="M11 56Q24 46 29 20m-6 23q7-6 20-10"/>
-    <path stroke="#fff6e7" stroke-width="1.9" d="M22 22q1-6 7-12M34 32q6-5 15-5"/>
+  <g color="#b55124" stroke="currentColor" stroke-width="2.2">
+    <path data-delay="90" fill="currentColor" fill-opacity=".23" d="M26 37C13 39 3 29 3 14c15-1 24 8 23 23Z"/>
+    <path data-delay="155" fill="currentColor" fill-opacity=".46" d="M24 41C13 29 17 11 32 3c11 14 6 31-8 38Z"/>
+    <path data-delay="220" fill="currentColor" fill-opacity=".30" d="M23 42c4-15 19-22 34-17-4 15-16 23-34 17Z"/>
+    <path data-delay="315" class="glint" fill="currentColor" fill-opacity=".42" stroke-width="1.7" d="M49 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/>
+    <path data-delay="0" stroke-width="2.8" d="M11 56Q24 46 29 20m-6 23q7-6 20-10"/>
+    <path stroke="white" stroke-opacity=".85" stroke-width="1.9" d="M22 22q1-6 7-12M34 32q6-5 15-5"/>
   </g>
 </svg>

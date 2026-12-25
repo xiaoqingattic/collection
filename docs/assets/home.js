@@ -11,10 +11,21 @@ const categories = { ...CATEGORIES, color: { name: '配色' } };
 const bookmarks = [ATTIC, UI_LIBRARY, ...SITES, ...BOOKMARKS];
 const page = document.querySelector('.page');
 
-function siteLink(site) {
-  const link = document.createElement('a');
-  link.href = site.href;
-  link.className = 'site';
+// 搜索会重建目录，复用同一枚标识和换色监听。
+let bloomMark;
+async function enableBloom(image) {
+  try {
+    const response = await fetch(image.src);
+    if (!response.ok) return;
+    const recolor = mountBloom(image, await response.text());
+    new MutationObserver(recolor).observe(document.documentElement, {attributeFilter:['data-palette']});
+  } catch (error) {
+    console.warn('小晴 UI 使用静态标识', error);
+  }
+}
+
+function siteMark(site) {
+  if (site === UI_LIBRARY && bloomMark) return bloomMark;
   const mark = document.createElement('span');
   mark.className = 'mark';
   mark.setAttribute('aria-hidden', 'true');
@@ -22,22 +33,37 @@ function siteLink(site) {
     const icon = document.createElement('img');
     icon.alt = '';
     mark.append(icon);
-    icon.src = site === UI_LIBRARY ? './ui/icons/bloom.svg' : './assets/sun.svg' + iconVersion;
-  } else {
+    if (site === UI_LIBRARY) {
+      bloomMark = mark;
+      icon.src = './ui/icons/bloom.svg';
+      enableBloom(icon);
+    } else {
+      icon.src = './assets/sun.svg' + iconVersion;
+    }
+    return mark;
+  }
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const use = document.createElementNS(svg.namespaceURI, 'use');
+  use.setAttribute('href', './assets/site-icons.svg' + iconVersion + '#' + site.symbol);
+  svg.append(use);
+  mark.append(svg);
+  return mark;
+}
+
+function siteLink(site) {
+  const link = document.createElement('a');
+  link.href = site.href;
+  link.className = 'site';
+  if (site !== ATTIC && site !== UI_LIBRARY) {
     link.target = '_blank';
     link.rel = 'noreferrer';
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    const use = document.createElementNS(svg.namespaceURI, 'use');
-    use.setAttribute('href', './assets/site-icons.svg' + iconVersion + '#' + site.symbol);
-    svg.append(use);
-    mark.append(svg);
   }
   const name = document.createElement('strong');
   name.textContent = site.name;
   const detail = document.createElement('small');
   detail.textContent = site.hint;
   link.title = site.url || new URL(link.href).hostname;
-  link.append(mark, name, detail);
+  link.append(siteMark(site), name, detail);
   return link;
 }
 
