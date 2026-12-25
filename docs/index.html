@@ -1,98 +1,115 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Collection</title>
-    <link rel="icon" href="data:," />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./assets/site-rail.css" />
-    <link rel="stylesheet" href="./assets/inspo.css?v=20260513-3" />
-    <link rel="stylesheet" href="./assets/inspo-motion-feature.css" />
-    <script src="./assets/style-registry.js"></script>
-    <script src="./assets/site-rail.js"></script>
-  </head>
-  <body data-page="home" data-initial-insp-style="catalog">
-    <main class="insp-shell">
-      <div class="insp-util">
-        <span class="insp-mark">Collection</span>
-        <span class="insp-running">私人收藏 · 更新于 2026.12.11</span>
-        <div class="insp-util-actions">
-          <span class="insp-live">开放浏览</span>
-          <nav class="insp-style-pages" id="insp-style-pages" aria-label="风格页面切换"></nav>
-          <a class="insp-util-link" href="./particle-lab.html">粒子实验室</a>
-          <a class="insp-util-link" href="./style-atlas.html">风格图谱</a>
-          <a class="insp-util-link is-primary" href="#insp-sections">开始翻阅</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070e19">
+  <meta name="description" content="我的互动作品、动效实验和喜欢的设计收藏。">
+  <title>Collection</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="./assets/covers/whale.webp">
+  <link rel="stylesheet" href="./assets/motion-coco-spatial.css">
+  <link rel="stylesheet" href="./assets/motion-coco-interface.css">
+  <link rel="stylesheet" href="./assets/home.css">
+  <script defer src="./assets/collection-sites.js"></script>
+  <script defer src="./assets/light-echo.js"></script>
+  <script defer src="./assets/home.js"></script>
+  <script defer src="./assets/motion-coco-spatial.js"></script>
+  <script defer src="./assets/motion-coco-interface.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="star" viewBox="-20 -20 40 40">
+      <path d="M-20 0h40M0-20v40M-12-12l24 24M-12 12l24-24M-7-17 7 17M-7 17 7-17M-17-7 17 7M-17 7 17-7"/>
+    </symbol>
+  </svg>
+  <header class="mast">
+    <a class="brand" href="./" lang="en"><svg aria-hidden="true"><use href="#star"/></svg>Collection</a>
+    <nav aria-label="主导航">
+      <a href="#works">作品</a>
+      <a href="#motion">动效</a>
+      <a href="./inspo.html">收藏夹<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="cover" aria-label="精选作品">
+      <div class="scenes" aria-hidden="true">
+        <div class="scene sea active">
+          <img src="./assets/covers/whale.webp" alt="" fetchpriority="high">
+          <canvas></canvas>
         </div>
+        <div class="scene seasons">
+          <img src="./assets/seasons/summer.webp" alt="">
+          <img src="./assets/seasons/autumn.webp" alt="">
+        </div>
+        <div class="scene night"><img src="./assets/covers/night.webp" alt=""></div>
       </div>
-
-      <header class="insp-masthead">
-        <div>
-          <h1>Collection<small>灵感图录 · 第一卷</small></h1>
-          <p class="insp-intro">一个按章节整理的网站、应用、作品集与资源索引。每条灵感都保留一句判断、一个视觉记号，以及适合训练时回看的理由。</p>
+      <div class="cover-caption">
+        <div aria-live="polite" aria-atomic="true">
+          <p lang="en" id="subtitle">Light Echo</p>
+          <h1>光的回声</h1>
         </div>
-        <div class="insp-meta">
-          条目 · <b id="insp-total">00</b><br />
-          分类 · <b id="insp-category-total">00</b><br />
-          状态 · <span class="insp-live">开放</span>
-        </div>
-      </header>
-
-      <section class="motion-insert" aria-labelledby="motion-insert-title">
-        <div class="motion-insert-heading">
-          <small>动效实验室 · 选页</small>
-          <h2 id="motion-insert-title">用动效读图</h2>
-          <a href="./motion-lab.html#coco">查看全部 13 种 <span aria-hidden="true">↗</span></a>
-        </div>
-        <nav class="motion-insert-samples" aria-label="动效样本">
-          <svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <defs><path id="motion-insert-line" pathLength="1" d="M0 20H100C162 20 147 3 205 3S248 20 300 20S343 37 395 37S438 20 500 20H600"/></defs>
-            <use href="#motion-insert-line"/>
-            <use class="motion-insert-ink" href="#motion-insert-line"/>
-          </svg>
-          <a href="./motion-lab.html#coco_path"><small>04 / 顺序</small><strong>路径生长</strong></a>
-          <a href="./motion-lab.html#coco_layers"><small>05 / 层级</small><strong>分层拆解</strong></a>
-          <a href="./motion-lab.html#coco_circuit"><small>08 / 关系</small><strong>电路脉冲</strong></a>
-        </nav>
-      </section>
-
-      <section id="insp-style-judgment" class="insp-judgment-slot" aria-label="灵感图录风格判断"></section>
-
-      <section class="insp-controls" aria-label="灵感筛选">
-        <nav class="insp-groups" id="insp-groups" aria-label="灵感分类"></nav>
-        <div class="insp-control-right">
-          <label class="insp-search">
-            <span>搜索</span>
-            <input id="insp-search" type="search" placeholder="关键词 / 标签 / 站点" />
-          </label>
-          <div class="insp-viewmodes" aria-label="视图切换">
-            <button id="insp-view-list" class="is-active" type="button" data-view="list">列表</button>
-            <button id="insp-view-grid" type="button" data-view="grid">卡片</button>
-          </div>
-          <button class="insp-shuffle" id="insp-shuffle" type="button">换一组</button>
-        </div>
-      </section>
-
-      <div class="insp-group-list" id="insp-sections"></div>
-
-      <footer class="insp-colophon">
-        <div>
-          <h2>关于</h2>
-          <p>这里不是资源仓库，而是每日训练时可以快速翻阅的视觉索引。重点看结构、节奏、动效和细节判断。</p>
-        </div>
-        <div>
-          <h2>使用方式</h2>
-          <p>先按分类扫一遍，再把最接近当天练习主题的条目打开。复盘时补一句“为什么值得看”。</p>
-        </div>
-        <div>
-          <h2>风格</h2>
-          <p>当前页面采用“图录档案”模型：章节、编号、估值、印刷质感和强分隔线共同形成可翻阅的收藏感。</p>
-        </div>
-      </footer>
-    </main>
-
-    <script src="./assets/inspo.js?v=20260513-3"></script>
-  </body>
+        <a id="enter" href="./light-echo.html">进入体验 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="controls">
+        <button id="pause" aria-label="暂停封面动画"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12m6-12v12"/><path d="M6 3l10 7-10 7z"/></svg></button>
+        <span class="count"><span id="current">01</span><i></i>03</span>
+        <button id="prev" aria-label="上一件作品"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="next" aria-label="下一件作品"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="works" class="shelf">
+      <h2>我的作品 <em lang="en">Works</em></h2>
+      <div class="works">
+        <a href="./webgl-scenes.html">
+          <picture><img src="./assets/seasons/spring.webp" alt="春日开花的苹果树"></picture>
+          一树四季 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="./night-walk.html">
+          <picture class="night"><img loading="lazy" src="./assets/covers/night.webp" alt="星点勾勒的猫"></picture>
+          夜行 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="./solar-system.html">
+          <picture><img loading="lazy" src="./assets/covers/solar.webp" alt="行星与公转轨道"></picture>
+          太阳系 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="./bonsai-morph.html">
+          <picture class="bonsai"><img loading="lazy" src="./assets/covers/bonsai.webp" alt="枝叶舒展的盆景"></picture>
+          盆景变形 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </section>
+    <section id="motion" class="shelf">
+      <div class="heading">
+        <h2>动效 <em lang="en">Motion</em></h2>
+        <a href="./motion-lab.html#coco">全部动效 ↗</a>
+      </div>
+      <div class="samples">
+        <article>
+          <div class="sample study-stage" data-effect="coco_particles"></div>
+          <a href="./motion-lab.html#coco_particles">粒子变形 ↗</a>
+        </article>
+        <article>
+          <div class="sample study-stage" data-effect="coco_path"></div>
+          <a href="./motion-lab.html#coco_path">路径生长 ↗</a>
+        </article>
+        <article>
+          <div class="sample study-stage" data-effect="coco_circuit"></div>
+          <a href="./motion-lab.html#coco_circuit">电路脉冲 ↗</a>
+        </article>
+      </div>
+      <a class="more" href="./particle-lab.html">粒子实验室 ↗</a>
+    </section>
+    <section id="saved" class="shelf">
+      <div class="heading">
+        <h2>收藏夹 <em lang="en">Bookmarks</em></h2>
+        <a href="./inspo.html">全部收藏 ↗</a>
+      </div>
+      <ul id="recent" aria-label="最近收藏"></ul>
+      <div class="more"><a href="./style-atlas.html">风格图谱 ↗</a><a href="./fonts.html">字体 ↗</a><a href="./color-palettes.html">配色 ↗</a></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="./">Collection</a><a href="#">回到顶部 ↑</a></footer>
+</body>
 </html>

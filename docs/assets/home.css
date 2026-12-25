@@ -1,0 +1,194 @@
+@font-face {
+  font-family: Instrument;
+  src: url(./fonts/instrument-serif/regular.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  font-style: italic;
+  src: url(./fonts/instrument-serif/italic.woff2);
+  font-display: swap;
+}
+:root {
+  --gutter: clamp(24px, 5.6vw, 112px);
+  --line: #e0e8ff33;
+  --serif: 'Songti SC', 'Noto Serif SC', 'STSong', SimSun, serif;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #080e16;
+  color: #f5f3eb;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+h1,h2,p,ul { margin: 0 }
+a,button { color: inherit; text-decoration: none }
+svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.4; flex: none }
+.symbols { position: absolute; width: 0; height: 0 }
+.out { transform: rotate(-45deg) }
+.mast,nav,.brand,footer,.heading,h2,.controls,.count,#enter,.works a,nav a,#recent a,.more {
+  display: flex;
+  align-items: center;
+}
+.mast,footer,.heading,.works a { justify-content: space-between }
+.mast {
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  z-index: 1;
+  padding: clamp(18px, 2.7vh, 36px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand { gap: .28em; font: clamp(32px, 2.85vw, 52px)/1 Instrument, serif; letter-spacing: -.025em }
+.brand svg { width: .87em; height: .87em; stroke-width: 1.3 }
+nav { gap: clamp(26px, 3.5vw, 66px); letter-spacing: .12em }
+nav a { min-height: 44px; gap: 6px }
+.cover {
+  height: 88svh;
+  min-height: 560px;
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 0 var(--gutter) clamp(48px, 8vh, 108px);
+  isolation: isolate;
+  overflow: hidden;
+  background: #030812;
+}
+.scenes,.scene,.cover::after,.scene img,.sea canvas { position: absolute; inset: 0 }
+.scenes { z-index: -2 }
+.scene { opacity: 0; transition: opacity .8s; overflow: hidden }
+.scene.active { opacity: 1 }
+.scene img,.sea canvas { width: 100%; height: 100%; object-fit: cover }
+.sea img,.sea canvas { width: 110%; height: 115%; left: -10%; top: -5% }
+.sea canvas { opacity: 0; transition: opacity .7s }
+.sea.ready canvas { opacity: 1 }
+.sea.ready img { visibility: hidden }
+.seasons img { object-position: 54% 57% }
+.seasons img + img { animation: season 16s ease-in-out infinite }
+@keyframes season { 0%,15%,100% { opacity: 0 } 48%,65% { opacity: 1 } }
+.night { background: #030407 }
+.night img { object-fit: contain }
+.scene.night img { left: 14%; animation: sway 10s ease-in-out alternate infinite }
+@keyframes sway { to { transform: scale(1.08) translateX(-3%) } }
+.cover.paused img,.scene:not(.active) img { animation-play-state: paused }
+.cover::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(0deg,#040911c9,transparent 45%,transparent 70%,#05102170),
+              radial-gradient(ellipse 48% 64% at 0 92%, #020916b8, transparent);
+}
+.cover-caption { text-shadow: 0 2px 24px #05102270 }
+#subtitle { display: flex; align-items: center; gap: .56em; font: italic clamp(24px, 2.4vw, 48px)/1.1 Instrument,serif }
+#subtitle::before { content: ""; width: 1.4em; height: 1px; background: currentColor }
+h1 { font: 500 clamp(58px, 6.5vw, 124px)/1.2 var(--serif); letter-spacing: .04em; margin: .17em 0 .38em }
+#enter {
+  width: fit-content;
+  border: 1px solid #ffffff99;
+  border-radius: 3em;
+  padding: .9em 1.55em;
+  gap: 1.65em;
+  font-size: 14px;
+  letter-spacing: .13em;
+}
+.controls { gap: 12px; padding-bottom: 2px }
+.controls button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff73;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 17px;
+}
+#prev { transform: rotate(180deg) }
+#pause { border: none; width: 40px; font-size: 13px }
+#pause path:last-child,.paused #pause path:first-child { display: none }
+.paused #pause path:last-child { display: block; fill: currentColor }
+.count { font: 14px ui-monospace, monospace; gap: 14px; margin-right: 18px; color: #b6c0cd }
+#current { color: white }
+.count i { width: clamp(55px, 7vw, 130px); height: 1px; background: #ffffff55 }
+.count i::before { content: ""; display: block; height: 1px; width: var(--progress,33.33%); background: white; transition: width .4s }
+.shelf, footer { margin-inline: var(--gutter) }
+.shelf { padding-block: clamp(44px, 5vw, 90px) clamp(58px, 6vw, 106px); border-bottom: 1px solid var(--line) }
+h2 { gap: .55em; font: 500 clamp(29px, 2.8vw, 52px)/1.25 var(--serif); letter-spacing: .05em }
+em { color: #93a4b9; font: italic .78em Instrument, serif; letter-spacing: 0 }
+.heading,.shelf > h2 { margin-bottom: clamp(22px, 2.4vw, 46px) }
+.works,.samples { display: grid; gap: clamp(16px,1.65vw,32px); grid-template-columns: repeat(4,1fr) }
+picture.bonsai img { position: absolute; width: 165%; height: 165%; right: -9%; bottom: 0; filter: brightness(1.3) }
+.works a { flex-wrap: wrap; font: 500 clamp(19px,1.5vw,32px) var(--serif); gap: 16px 0 }
+.works svg { width: 18px; color: #bcc6d1 }
+picture,.sample { display: block; width: 100%; position: relative; overflow: hidden }
+picture { aspect-ratio: 1.35; background: #030911 }
+picture img { width: 100%; height: 100%; object-fit: cover; transition: transform .75s }
+.samples { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.sample { height: clamp(318px, 26vw, 418px); background: #101817 }
+.sample .csp-frame { border: none; background: transparent }
+.sample .csp-controls { flex-wrap: wrap; justify-content: center }
+article > a { display: inline-block; margin-top: 15px; font-size: 17px }
+.more { width: fit-content; margin-top: 32px; gap: 32px }
+.more,.heading a,footer { color: #becada; font-size: 14px }
+#recent { padding: 0; list-style: none }
+#recent a { border-block-start: 1px solid var(--line); gap: 20px; padding: 23px 0 }
+#recent a::after { content: '↗'; font-size: 20px; margin-left: auto }
+#recent b { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font: 20px Georgia,serif }
+#recent strong { display: block; font: 26px Georgia,serif }
+#recent small { color: #b0bdc9; font-size: 14px }
+#recent span:last-child { color: #a2afbd; margin-left: auto; font-size: 13px; width: 22% }
+footer { padding-block: 42px }
+footer .brand { font-size: 29px }
+@media (hover:hover) {
+  .works a:hover img { transform: scale(1.06) }
+  #enter:hover,.controls button:hover { background: #f7f5ee; color: #0c1521 }
+  .shelf a:hover,nav a:hover,footer a:hover { color: #9cdbff }
+}
+@media (max-width: 980px) {
+  .works { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 32px }
+  .samples { grid-template-columns: 1fr }
+  .sea canvas,.sea img { width: 122%; left: -22%; top: -5%; height: 91%; mask-image: linear-gradient(#000 85%,transparent) }
+  .sample { height: 358px }
+}
+@media (max-width: 640px) {
+  :root { --gutter: 5vw }
+  .mast { padding: 13px 0 }
+  .brand { font-size: 28px }
+  nav { gap: 4vw; font-size: 13px; letter-spacing: .02em }
+  nav a { gap: 2px }
+  .cover { height: 88svh; min-height: 570px; padding-bottom: 34px }
+  .sea canvas,.sea img { width: 136%; left: -36%; top: 40%; transform: translateY(-50%); height: min(62%, 79vw); mask-image: linear-gradient(transparent,#000 20%,#000 85%,transparent) }
+  .sea img { object-fit: contain; width: 161%; left: -54% }
+  .scene.night img { width: 104%; height: 72%; left: -2%; top: 6% }
+  h1 { font-size: clamp(36px,11.8vw,70px); margin-bottom: 24px; white-space: nowrap }
+  #enter { font-size: 13px; padding: .8em 1.2em; gap: .85em }
+  .controls { gap: 6px; padding: 0 }
+  .controls button { flex: none }
+  .controls button { width: 41px; height: 41px }
+  #pause { width: 30px }
+  .count { position: absolute; right: var(--gutter); bottom: 96px; margin: 0; font-size: 12px; gap: 9px }
+  .count i { width: 42px }
+  .shelf { padding-block: 36px 50px }
+  .heading a { font-size: 12px }
+  .works { gap: 24px 13px }
+  .works a { font-size: 17px; row-gap: 10px }
+  picture { aspect-ratio: 1 }
+  #recent span:last-child { display: none }
+  #recent a { gap: 14px }
+  #recent strong { font-size: 20px }
+  #recent b { width: 42px; height: 42px; font-size: 16px }
+  .more { gap: 18px }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .cover { height: 100svh; min-height: 350px; padding-bottom: 24px }
+  .mast { padding: 8px 0 }
+  h1 { font-size: 42px }
+  .sea canvas,.sea img { width: 100%; left: 0; top: -10%; height: 115%; transform: none; mask-image: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  .scene, picture img, .sea canvas { transition: none }
+}

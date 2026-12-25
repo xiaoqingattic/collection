@@ -97,6 +97,8 @@ button {
 }
 
 .bonsai-kicker {
+  text-decoration: none;
+  width: fit-content;
   display: flex;
   align-items: center;
   gap: 14px;
