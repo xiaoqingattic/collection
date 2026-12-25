@@ -301,9 +301,9 @@ const SITES = [
 
 const ATTIC = { name: "小晴的阁楼", href: "../", url: "xiaoqingattic.github.io", group: "resource", symbol: "attic", topic: "随手逛逛", hint: "翻手帐、读故事，玩小游戏" };
 const UI_LIBRARY = {
-  name: "小晴 UI", href: "./ui/", url: "小晴 UI · 主题库、图标库与交付规范",
-  group: "resource", topic: "随手逛逛", hint: "试配色、挑图标、看规范",
-  tags: ["主题", "设计系统", "鼠尾草绿", "UI 库"],
+  name: "小晴 UI", href: "./ui/", url: "小晴 UI · 基础组件、主题库、图标库与交付规范",
+  group: "resource", topic: "随手逛逛", hint: "试组件、换主题、挑图标",
+  tags: ["基础组件", "主题", "设计系统", "杏仁暖茶", "UI 库"],
 };
 const BOOKMARKS = [
   { name: "Coolors", href: "https://coolors.co/", group: "color", symbol: "swatches", topic: "找素材和配色", hint: "锁定主色，再试几种搭配" },

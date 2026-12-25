@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "defaultTheme": "xiaoqing-ui",
+  "defaultTheme": "apricot",
   "icons": "icons/manifest.json",
   "slots": [
     "button.shadowStyle",
@@ -19,6 +19,173 @@
     "icon.style"
   ],
   "themes": [
+    {
+      "id": "apricot",
+      "name": "杏仁暖茶",
+      "group": "基础主题",
+      "key": "apricot",
+      "source": "xiaoqing-baseline",
+      "description": "杏仁暖茶 · 常用组件的基础主题",
+      "adjustments": [],
+      "files": {
+        "design": "studio/apricot/apricot-design.md",
+        "tokens": "studio/apricot/apricot-tokens.css",
+        "density": "studio/apricot/apricot-tokens-density.css",
+        "rulebook": "studio/apricot/rulebook.json"
+      },
+      "checks": [
+        {
+          "mode": "light",
+          "name": "正文 / 页面",
+          "fg": "text-default",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 13.264,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "辅助文字 / 页面",
+          "fg": "text-muted",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 5.296,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "品牌文字 / 主色",
+          "fg": "text-on-brand",
+          "bg": "color-brand-primary",
+          "min": 4.5,
+          "ratio": 5.039,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "焦点 / 页面",
+          "fg": "border-focus",
+          "bg": "surface-page",
+          "min": 3,
+          "ratio": 4.766,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "链接 / 页面",
+          "fg": "text-link",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 4.766,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "正文 / 面板",
+          "fg": "text-default",
+          "bg": "surface-raised",
+          "min": 4.5,
+          "ratio": 13.906,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "正文 / 页面",
+          "fg": "text-default",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 16.352,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "辅助文字 / 页面",
+          "fg": "text-muted",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 9.304,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "品牌文字 / 主色",
+          "fg": "text-on-brand",
+          "bg": "color-brand-primary",
+          "min": 4.5,
+          "ratio": 10.257,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "焦点 / 页面",
+          "fg": "border-focus",
+          "bg": "surface-page",
+          "min": 3,
+          "ratio": 10.257,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "链接 / 页面",
+          "fg": "text-link",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 10.257,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "正文 / 面板",
+          "fg": "text-default",
+          "bg": "surface-raised",
+          "min": 4.5,
+          "ratio": 13.837,
+          "pass": true
+        }
+      ],
+      "variants": {
+        "button.shadowStyle": "soft",
+        "button.shape": "rounded",
+        "input.shellStyle": "outlined",
+        "card.cornerStyle": "uniform",
+        "card.hoverLift": "shadow",
+        "modal.frameStyle": "rounded",
+        "tag.shape": "pill",
+        "tag.style": "filled",
+        "banner.style": "line",
+        "switch.visual": "minimal",
+        "focus.ringStyle": "solid",
+        "nav.itemStyle": "flat",
+        "tooltip.style": "plain",
+        "icon.style": "outline"
+      },
+      "colors": {
+        "light": [
+          "#b55124",
+          "#ffead8",
+          "#fcf8f3",
+          "#fffefb",
+          "#39281f",
+          "#7a6357",
+          "#ffffff"
+        ],
+        "dark": [
+          "#ffb887",
+          "#4c3023",
+          "#211915",
+          "#2f2723",
+          "#fcf8f3",
+          "#c3bdb9",
+          "#211915"
+        ]
+      },
+      "preview": "index.html?templateId=apricot",
+      "densities": [
+        "compact",
+        "cozy",
+        "comfortable"
+      ]
+    },
     {
       "id": "xiaoqing-ui",
       "name": "晴蓝水彩",

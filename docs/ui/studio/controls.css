@@ -1,0 +1,107 @@
+/* 在主题与密度变量之后引入。交互由原生按钮、表单和 dialog 提供。 */
+.xq-button,.xq-input,.xq-select,.xq-tag,.xq-check,.xq-dialog{
+  box-sizing:border-box;
+  color:var(--sys-text-default);
+  font:inherit;
+}
+.xq-button,.xq-input,.xq-select{
+  padding:var(--ref-space-2) var(--ref-space-3);
+  min-height:36px;
+  border:1px solid var(--comp-input-border);
+  border-radius:var(--comp-input-radius);
+  background:var(--comp-input-bg);
+}
+.xq-button,.xq-select,.xq-check{cursor:pointer;touch-action:manipulation}
+.xq-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--ref-space-2);
+  padding-inline:var(--ref-space-4);
+  border-radius:var(--comp-button-radius);
+  font-weight:500;
+}
+.xq-button:hover:enabled,.xq-input:hover:enabled,.xq-select:hover:enabled{
+  border-color:var(--sys-color-brand-primary);
+}
+.xq-button:hover:enabled{background:var(--state-hover-surface)}
+.xq-button:active:enabled{background:var(--state-pressed-surface)}
+.xq-button.primary{
+  color:var(--comp-button-primary-text);
+  background:var(--comp-button-primary-bg);
+  border-color:transparent;
+}
+.xq-button.primary:hover:enabled{background:var(--comp-button-primary-bg-hover)}
+.xq-button.primary:active:enabled{filter:brightness(.92)}
+.xq-button.ghost{background:transparent;border-color:transparent;color:var(--sys-text-link)}
+.xq-button.ghost:hover:enabled{background:var(--state-selected-bg);border-color:transparent}
+:is(.xq-button,.xq-input,.xq-select):disabled{
+  background:var(--state-disabled-surface);
+  opacity:var(--state-disabled-opacity);
+  cursor:not-allowed;
+}
+.xq-input,.xq-select{width:100%;min-width:0}
+.xq-input::placeholder{color:var(--sys-text-muted)}
+:is(.xq-input,.xq-select):focus{border-color:var(--comp-input-border-focus)}
+:is(.xq-button,.xq-input,.xq-select,.xq-check):focus-visible{
+  outline:3px solid var(--state-focus-ring);
+  outline-offset:var(--state-focus-ring-offset);
+}
+.xq-check{
+  appearance:none;
+  margin:0;
+  width:18px;
+  height:18px;
+  min-height:0;
+  padding:0;
+  border:1px solid var(--sys-border-strong);
+  border-radius:var(--ref-radius-xs);
+  background:var(--comp-input-bg);
+  display:inline-grid;
+  align-items:center;
+  flex:none;
+}
+.xq-check[type=radio]{border-radius:50%}
+.xq-check:disabled{opacity:var(--state-disabled-opacity);cursor:not-allowed}
+.xq-check:checked{background:var(--sys-color-brand-primary);border-color:transparent}
+.xq-check:checked::after{
+  content:"";justify-self:center;
+  width:8px;height:8px;
+  background:var(--sys-text-on-brand);border-radius:50%;
+}
+.xq-check[type=checkbox]:not([role=switch]):checked::after{
+  width:9px;height:5px;transform:translateY(-1px) rotate(-45deg);
+  border:solid var(--sys-text-on-brand);border-width:0 0 2px 2px;
+  border-radius:0;background:none;
+}
+.xq-check[role=switch]{width:40px;height:23px;border-radius:999px;background:var(--sys-border-strong);border:none}
+.xq-check[role=switch]::after{
+  content:"";width:17px;height:17px;background:var(--sys-surface-raised);
+  border-radius:50%;margin-inline:3px;justify-self:start;
+}
+.xq-check[role=switch]:checked{background:var(--sys-color-brand-primary)}
+.xq-check[role=switch]:checked::after{justify-self:end}
+.xq-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 12px;
+  background:var(--state-selected-bg);
+  color:var(--state-selected-text);
+  border:1px solid transparent;
+  border-radius:var(--ref-radius-pill);
+  font-size:var(--ref-font-label-size);
+  overflow-wrap:anywhere;
+}
+.xq-tag[data-size=small]{padding:2px 9px;font-size:var(--ref-font-caption-size)}
+.xq-tag[data-size=large]{padding:6px 16px;font-size:var(--ref-font-body-size)}
+.xq-tag[data-bordered=true]{border-color:currentColor}
+.xq-dialog{
+  width:min(380px,90%);
+  background:var(--comp-dialog-bg);
+  border:1px solid var(--sys-border-subtle);
+  border-radius:var(--comp-dialog-radius);
+  padding:var(--ref-space-5);
+  box-shadow:var(--comp-dialog-shadow);
+}
+.xq-dialog::backdrop{background:var(--sys-surface-overlay)}

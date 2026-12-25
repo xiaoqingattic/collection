@@ -41,6 +41,75 @@ function icon(item,size=20,copy=false,style=iconStyle()) {
   return `<svg viewBox="${item.box}" ${dim} aria-hidden="true"${line}><use href="${copy?href:'#'+href}"/></svg>`;
 }
 const ui = id => icon(resolveIcon(id),20,false,document.body.dataset.compIconStyle);
+const picker = $('#choose-theme');
+for (const group of grouped(entries,'group')) {
+  const section = document.createElement('optgroup');
+  section.label = group;
+  for (const entry of entries.filter(t=>t.group===group)) {
+    section.append(new Option(entry.name,entry.id));
+  }
+  picker.append(section);
+}
+picker.onchange = ()=>chooseTheme(picker.value);
+
+const form = $('#playground');
+const dialog = $('.xq-dialog');
+const fields = form.elements;
+function tag(text) {
+  const node = document.createElement('span');
+  node.className = 'xq-tag';
+  node.dataset.size = fields.scale.value;
+  node.dataset.bordered = fields.bordered.checked;
+  if (fields.withIcon.checked) node.innerHTML = ui(fields.symbol.value);
+  node.append(document.createTextNode(text));
+  return node;
+}
+function previewTag() {
+  $('#live-tag').replaceChildren(tag(fields.caption.value.trim() || '未命名'));
+}
+form.onsubmit = e=>e.preventDefault();
+form.oninput = previewTag;
+form.onreset = ()=>{
+  $('#added-tags').replaceChildren();
+  queueMicrotask(previewTag);
+};
+$('#edit-label').onclick = ()=>{
+  fields.caption.focus();
+  fields.caption.select();
+};
+$('#open-dialog').onclick = ()=>{
+  dialog.querySelector('form').reset();
+  dialog.querySelector('input').setCustomValidity('');
+  dialog.showModal();
+};
+$('#cancel').onclick = ()=>dialog.close();
+dialog.querySelector('form').onsubmit = e=>{
+  const field = e.target.elements.newLabel;
+  if (!field.value.trim()) {
+    e.preventDefault();
+    field.setCustomValidity('请输入标签名称');
+    field.reportValidity();
+    return;
+  }
+  $('#added-tags').append(tag(field.value.trim()));
+};
+dialog.querySelector('input').oninput = e=>e.target.setCustomValidity('');
+
+function updateControls(computed) {
+  picker.value = active.id;
+  $('#palette-title').textContent = active.name;
+  $('.ramp').replaceChildren();
+  for (const step of [50,100,200,300,400,500,600,700,800,900]) {
+    const color = computed.getPropertyValue('--ref-color-brand-'+step).trim();
+    const cell = document.createElement('span');
+    cell.style.backgroundColor = color;
+    cell.title = step+' · '+color;
+    $('.ramp').append(cell);
+  }
+  for (const slot of document.querySelectorAll('[data-glyph]')) slot.innerHTML = ui(slot.dataset.glyph);
+  previewTag();
+}
+
 function apply() {
   const css = samples[active.id];
   $('#tokens').textContent = css.tokens+'\n'+css.density;
@@ -51,9 +120,10 @@ function apply() {
   }
   $('#mode').innerHTML = dark() ? icon(resolveIcon('sun'),22) : '<span aria-hidden="true">◐</span>' ;
   $('#mode').setAttribute('aria-label',dark()?'切换到浅色':'切换到深色');
+  updateControls(computed);
   $('#name').textContent = active.name;
   document.title = active.name+' · '+$('h1').textContent+' · 小晴 UI';
-  $('#current').textContent = location.hash==='#icons' ? icons.length+' 枚' : location.hash==='#docs' ? active.name : entries.length+' 套';
+  $('#current').textContent = location.hash==='#icons' ? icons.length+' 枚' : location.hash==='#docs' ? active.name : $('#themes').hidden ? '' : entries.length+' 套';
   $('#lens').innerHTML = ui('search');
   showSample();
   const roles = ['color-brand-primary','color-brand-primary-soft','surface-page','surface-raised','text-default','text-muted'];
@@ -61,6 +131,7 @@ function apply() {
     const color = computed.getPropertyValue('--sys-'+key).trim();
     return `<div><i style="background:${color}"></i><span>${['主色','浅强调','页面','面板','正文','辅助文字'][i]}</span><code>${color}</code></div>`;
   }).join('');
+  $('#colors').innerHTML = $('#roles').innerHTML;
   renderThemes();
   if (!$('#icons').hidden) renderIcons();
   if (!$('#docs').hidden) renderDocs();
@@ -82,9 +153,9 @@ $('#mode').onclick = () => {
 $('#density').onchange = e=>{ root.dataset.density=e.target.value; apply() };
 
 function renderThemes() {
-  const order = ['小晴应用','行业模板','手帐'];
+  const order = ['基础主题','小晴应用','行业模板','手帐'];
   const featured = entries.filter(t=>t.group==='站点');
-  root.dataset.scene = featured.includes(active) ? active.key : 'blue';
+  root.dataset.scene = featured.includes(active) ? active.key : active.key==='apricot' ? 'attic' : 'blue';
   $('#featured').innerHTML = featured.map(t=>{
     const colors = t.colors[root.dataset.theme];
     const chips = [0,1,2,4].map(i=>`<i style="background:${colors[i]}"></i>`).join('');
@@ -111,15 +182,18 @@ function renderThemes() {
 $('#groups').onclick = e=>{
   const target = e.target.closest('[data-id]');
   if (!target) return;
-  active = entries.find(t=>t.id===target.dataset.id);
-  const address = new URL(location.href);
-  address.searchParams.set('templateId',active.id);
-  history.replaceState(null,'',address);
-  apply();
+  chooseTheme(target.dataset.id);
   const replacement = $('[data-id="'+active.id+'"]');
   replacement.focus({preventScroll:true});
   if (!replacement.closest('#featured') || matchMedia('(max-width: 900px)').matches) window.scrollTo(0,0);
 };
+function chooseTheme(id) {
+  active = entries.find(t=>t.id===id);
+  const address = new URL(location.href);
+  address.searchParams.set('templateId',active.id);
+  history.replaceState(null,'',address);
+  apply();
+}
 function renderIcons() {
   const query = $('#search').value.toLowerCase().trim();
   const size = Number($('#size').value);
@@ -153,8 +227,8 @@ $('#copy').onclick = async()=>{
   }
 };
 function renderDocs() {
-  const labels = {design:'设计规则书',tokens:'明暗主题变量',density:'密度变量',rulebook:'结构化规则'};
-  $('#files').innerHTML = Object.entries(active.files).map(([key,path])=>
+  const labels = {controls:'基础组件样式',design:'设计规则书',tokens:'明暗主题变量',density:'密度变量',rulebook:'结构化规则'};
+  $('#files').innerHTML = Object.entries({...active.files, controls:'studio/controls.css'}).map(([key,path])=>
     `<a download href="${path}"><b>${labels[key]} ↓</b><code>${path.split('/').pop()}</code></a>`).join('');
   $('tbody').innerHTML = active.checks.filter(c=>c.mode==='light').map(c=>{
     const other = active.checks.find(d=>d.name===c.name && d.mode==='dark');
@@ -171,6 +245,9 @@ function navigate() {
     $(a.hash).hidden = a!==link;
   }
   $('h1').textContent = link.textContent;
+  const components = link.hash==='#components';
+  picker.hidden = !components;
+  if (dialog.open) dialog.close();
   apply();
   window.scrollTo(0,0);
 }

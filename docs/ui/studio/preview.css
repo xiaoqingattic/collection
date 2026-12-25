@@ -203,3 +203,67 @@ td,th{padding:var(--sm);border-bottom:var(--line)}
   #matches{grid-template-columns:100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 基础组件样张 */
+.heading #choose-theme{margin-left:auto;max-width:51%;font-size:15px}
+.workbench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(305px,1fr);gap:24px}
+.specimen,.swatches{
+  padding:clamp(22px,2.25vw,36px);
+  background:var(--sys-surface-raised);
+  border:1px solid var(--sys-border-subtle);
+  border-radius:var(--comp-card-radius);
+  min-width:0;
+}
+.specimen{display:grid;align-content:space-between;gap:22px;font-size:calc(15px * var(--density-font-scale))}
+.specimen h2{font-size:17px;margin-bottom:12px}
+.specimen>div+div{border-top:1px solid var(--sys-border-subtle);padding-top:22px}
+.row,.row label,#added-tags,.identity,.download{display:flex;align-items:center;gap:10px}
+.row,#added-tags{flex-wrap:wrap}
+.row label{cursor:pointer;min-height:36px;gap:8px}
+.choices,.choices .row{column-gap:clamp(15px,2vw,30px)}
+.choices{row-gap:4px}
+.two-fields{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.two-fields label,.xq-dialog label{display:grid;gap:7px;font-size:14px;color:var(--sys-text-muted);min-width:0}
+.two-fields :is(input,select),.xq-dialog input{font-size:1rem}
+#live-tag{display:inline-flex}
+#tags{min-height:42px}
+.xq-dialog label{margin:20px 0}
+.xq-dialog .row{justify-content:flex-end}
+.swatches{display:flex;flex-direction:column;gap:20px}
+.identity{gap:18px}
+.identity h2{font:700 24px/1.55 "Songti SC",serif;letter-spacing:.05em}
+.identity a{font-size:14px}
+.ramp{display:flex;height:52px;border-radius:10px;overflow:hidden}
+.ramp span{flex:1}
+#colors div,.download{
+  display:flex;align-items:center;gap:12px;font-size:14px;
+  padding:10px 0;
+}
+#colors i{width:25px;height:25px;border-radius:50%;border:1px solid var(--sys-border-subtle)}
+#colors code{margin-left:auto;text-transform:uppercase}
+.download{justify-content:space-between;margin-top:auto;border-top:1px solid var(--sys-border-subtle);padding:18px 0 0}
+.download span{font:13px monospace}
+@media(max-width:900px){
+  .workbench{grid-template-columns:100%}
+  .specimen,.swatches{padding:22px}
+}
+@media(max-width:580px){
+  .specimen,.swatches{padding:18px}
+  .specimen .xq-button{padding-inline:11px}
+  .specimen .row{gap:8px}
+  .specimen .choices,.choices .row{column-gap:18px}
+  .two-fields{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heading{gap:0;justify-content:space-between}
+  #current{margin-left:8px}
+  .specimen>div+div{padding-top:16px}
+  .specimen{gap:16px}
+  .specimen h2{font-size:16px;margin-bottom:10px}
+  .choices>div{width:100%}
+  nav{gap:6px}
+  nav a{font-size:14px}
+  .heading #choose-theme{min-height:36px;font-size:14px;padding:4px 6px}
+}
+@media(max-width:355px){
+  .two-fields{grid-template-columns:1fr}
+  nav a{font-size:13px}
+}

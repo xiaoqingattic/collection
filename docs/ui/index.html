@@ -7,6 +7,7 @@
   <link rel="icon" href="icons/bloom.svg">
   <style id="tokens"></style>
   <link rel="stylesheet" href="studio/preview.css">
+  <link rel="stylesheet" href="studio/controls.css">
   <script src="studio/catalog.js" defer></script>
   <script src="studio/preview.js" defer></script>
 </head>
@@ -16,6 +17,7 @@
       <strong><img src="icons/bloom.svg" alt="" width="35" height="35">小晴 UI</strong>
       <a id="back" href="../?section=explore" hidden>返回探索</a>
       <nav aria-label="视觉资源">
+        <a href="#components">基础组件</a>
         <a href="#themes">主题库</a>
         <a href="#icons">图标库</a>
         <a href="#docs">交付规范</a>
@@ -31,7 +33,69 @@
     </div>
   </header>
   <main class="wrap">
-    <div class="heading"><h1></h1><span id="current"></span></div>
+    <div class="heading"><h1></h1><span id="current"></span>
+      <select id="choose-theme" aria-label="样张主题"></select>
+    </div>
+    <section id="components" aria-label="基础组件">
+      <div class="workbench">
+        <form id="playground" class="specimen">
+          <div>
+            <h2>按钮</h2>
+            <div class="row">
+              <button type="button" class="xq-button primary" id="open-dialog"><span data-glyph="plus"></span>新建标签</button>
+              <button type="button" class="xq-button" id="edit-label">编辑</button>
+              <button type="reset" class="xq-button ghost">重置</button>
+              <button type="button" class="xq-button" disabled>已禁用</button>
+            </div>
+          </div>
+          <div>
+            <h2>输入与选择</h2>
+            <div class="two-fields">
+              <label>标签名称<input class="xq-input" name="caption" value="下午茶" placeholder="输入标签名称" maxlength="16"></label>
+              <label>图标<select class="xq-select" name="symbol">
+                <option value="heart">爱心</option><option value="star">星星</option>
+                <option value="bell">铃铛</option><option value="check">对勾</option>
+              </select></label>
+            </div>
+          </div>
+          <div>
+            <h2>单选、复选与开关</h2>
+            <div class="row choices">
+              <div class="row" role="group" aria-label="标签尺寸">
+                <label><input class="xq-check" type="radio" name="scale" value="small">小</label>
+                <label><input class="xq-check" type="radio" name="scale" value="medium" checked>中</label>
+                <label><input class="xq-check" type="radio" name="scale" value="large">大</label>
+              </div>
+              <label><input class="xq-check" type="checkbox" name="withIcon" checked>显示图标</label>
+              <label><input class="xq-check" type="checkbox" role="switch" name="bordered" checked>描边</label>
+            </div>
+          </div>
+          <div>
+            <h2>标签预览</h2>
+            <div class="row" id="tags" aria-live="polite"><span id="live-tag"></span><span id="added-tags"></span></div>
+          </div>
+        </form>
+        <aside class="swatches">
+          <div class="identity">
+            <img src="icons/bloom.svg" width="64" height="64" alt="">
+            <div><h2 id="palette-title"></h2><a href="#docs">查看规范 ↗</a></div>
+          </div>
+          <div class="ramp" aria-label="品牌色阶"></div>
+          <div id="colors"></div>
+          <a class="download" href="studio/controls.css" download>下载组件样式 <span>controls.css ↓</span></a>
+        </aside>
+      </div>
+      <dialog aria-labelledby="dialog-title" class="xq-dialog">
+        <form method="dialog">
+          <h2 id="dialog-title">新建标签</h2>
+          <label>标签名称<input class="xq-input" name="newLabel" placeholder="输入标签名称" maxlength="16" required autofocus></label>
+          <div class="row">
+            <button type="button" class="xq-button" id="cancel">取消</button>
+            <button class="xq-button primary" value="add">添加</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
     <section id="themes" aria-label="主题样张">
       <div class="sheet">
         <div class="stage">
