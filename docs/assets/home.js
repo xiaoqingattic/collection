@@ -1,119 +1,185 @@
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const cover = document.querySelector('.cover');
-const scenes = cover.querySelectorAll('.scene');
-const pause = document.querySelector('#pause');
-const works = [
-  { name: '光的回声', en: 'Light Echo', href: './light-echo.html' },
-  { name: '一树四季', en: 'Four Seasons', href: './webgl-scenes.html' },
-  { name: '夜行', en: 'Night Walk', href: './night-walk.html' }
-];
-let selected = 0;
-let paused = reducedMotion.matches;
-let whale;
-
-function updateCover() {
-  cover.classList.toggle('paused', paused);
-  pause.setAttribute('aria-label', paused ? '播放封面动画' : '暂停封面动画');
-  if (selected !== 0 || paused || !coverVisible || document.hidden) {
-    whale?.stop();
-    return;
-  }
-  if (!whale) {
-    const engine = window.LightEchoEngine;
-    if (!engine) return;
-    // Hold just before the camera starts following the whale on its dive.
-    whale = engine.create(scenes[0].querySelector('canvas'), {
-      initialScroll: 0.94 / engine.STORY_END,
-      quality: 'high'
-    });
-    if (!whale) return;
-    scenes[0].classList.add('ready');
-    new ResizeObserver(() => whale.resize()).observe(scenes[0]);
-  }
-  whale.start();
+const iconVersion = new URL(document.currentScript.src).search;
+const sections = document.querySelectorAll('.sections a');
+const views = document.querySelectorAll('.views a');
+for (const link of [...sections, ...views]) {
+  for (const [key, value] of new URL(link.href).searchParams) link.dataset[key] = value;
 }
 
-function changeWork(step) {
-  selected = (selected + step + works.length) % works.length;
-  const work = works[selected];
-  scenes.forEach((scene, i) => scene.classList.toggle('active', i === selected));
-  cover.querySelector('h1').textContent = work.name;
-  document.querySelector('#subtitle').textContent = work.en;
-  document.querySelector('#enter').href = work.href;
-  document.querySelector('#current').textContent = String(selected + 1).padStart(2, '0');
-  cover.style.setProperty('--progress', (selected + 1) * 100 / works.length + '%');
-  updateCover();
-}
-
-document.querySelector('#next').onclick = () => changeWork(1);
-document.querySelector('#prev').onclick = () => changeWork(-1);
-cover.addEventListener('keydown', event => {
-  if (event.key === 'ArrowRight') changeWork(1);
-  if (event.key === 'ArrowLeft') changeWork(-1);
-});
-pause.onclick = () => {
-  paused = !paused;
-  updateCover();
+const empty = {
+  prompts: '还没有收录提示词',
+  works: '还没有放入作品',
 };
-reducedMotion.addEventListener('change', () => {
-  paused = reducedMotion.matches;
-  updateCover();
-});
+const directory = document.getElementById('directory');
+const legacyFilter = document.getElementById('legacy-filter');
+const search = document.querySelector('.search input');
+const categories = { ...CATEGORIES, color: { name: '配色' } };
+const bookmarks = [ATTIC, ...SITES, ...BOOKMARKS];
+const page = document.querySelector('.page');
 
-let coverVisible = false;
-const players = new Map();
-function syncPlayer(stage) {
-  const player = players.get(stage);
-  if (stage === cover) {
-    coverVisible = player.visible;
-    updateCover();
-  } else if (player.visible && !document.hidden) {
-    player.effect.start();
-  } else {
-    player.effect.stop();
+function selectLink(links, key, params) {
+  const active = Array.from(links).find(link => link.dataset[key] === params.get(key)) || links[0];
+  for (const link of links) {
+    link.setAttribute('aria-current', link === active ? 'page' : 'false');
   }
+  return active;
 }
 
-const visibility = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    players.get(entry.target).visible = entry.isIntersecting;
-    syncPlayer(entry.target);
-  }
-});
-players.set(cover, { visible: false });
-visibility.observe(cover);
-document.addEventListener('visibilitychange', () => players.forEach((_, stage) => syncPlayer(stage)));
-
-document.addEventListener('DOMContentLoaded', () => {
-  for (const stage of document.querySelectorAll('.sample')) {
-    const study = window.MotionEffects.get(stage.dataset.effect);
-    stage.innerHTML = study.modal();
-    const effect = study.init(stage, { isModal: true, prefersReducedMotion: reducedMotion });
-    players.set(stage, { effect, visible: false });
-    visibility.observe(stage);
-  }
-});
-
-const recent = document.querySelector('#recent');
-for (const site of SITES.slice(-3).reverse()) {
-  const item = document.createElement('li');
+function siteLink(site) {
   const link = document.createElement('a');
   link.href = site.href;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  const icon = document.createElement('b');
-  icon.textContent = site.glyph;
-  icon.style.background = 'linear-gradient(135deg,' + site.colorA + ',' + site.colorB + ')';
-  icon.setAttribute('aria-hidden', 'true');
-  const info = document.createElement('span');
-  const title = document.createElement('strong');
-  title.textContent = site.name;
-  const focus = document.createElement('small');
-  focus.textContent = site.focus;
-  info.append(title, focus);
-  const tags = document.createElement('span');
-  tags.textContent = site.tags.join('  ·  ');
-  link.append(icon, info, tags);
-  item.append(link);
-  recent.append(item);
+  link.className = 'site';
+  const mark = document.createElement('span');
+  mark.className = 'mark';
+  mark.setAttribute('aria-hidden', 'true');
+  if (site === ATTIC) {
+    const icon = document.createElement('img');
+    icon.alt = '';
+    mark.append(icon);
+    icon.src = './assets/sun.svg' + iconVersion;
+  } else {
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const use = document.createElementNS(svg.namespaceURI, 'use');
+    use.setAttribute('href', './assets/site-icons.svg' + iconVersion + '#' + site.symbol);
+    svg.append(use);
+    mark.append(svg);
+  }
+  const name = document.createElement('strong');
+  name.textContent = site.name;
+  const detail = document.createElement('small');
+  detail.textContent = site.hint;
+  link.title = site.url || new URL(link.href).hostname;
+  link.append(mark, name, detail);
+  if (page.dataset.view === 'magazine' && site.desc) {
+    const note = document.createElement('span');
+    note.className = 'note';
+    note.textContent = site.desc;
+    link.append(note);
+  }
+  return link;
+}
+
+function showSites() {
+  const query = search.value.trim().toLowerCase();
+  const group = legacyFilter.value;
+  const matches = bookmarks.filter(site => {
+    if (group && group !== site.group) return false;
+    const terms = [site.name, site.url, site.href, site.topic, site.hint, site.desc, site.focus, categories[site.group].name, ...(site.tags || [])];
+    return terms.join(' ').toLowerCase().includes(query);
+  });
+
+  directory.replaceChildren();
+  document.getElementById('no-results').hidden = matches.length > 0;
+  const topics = new Map();
+  for (const site of matches) {
+    if (!topics.has(site.topic)) {
+      const section = document.createElement('section');
+      const heading = document.createElement('h2');
+      heading.textContent = site.topic;
+      section.append(heading);
+      directory.append(section);
+      topics.set(site.topic, section);
+    }
+    topics.get(site.topic).append(siteLink(site));
+  }
+}
+
+function render() {
+  const params = new URLSearchParams(location.search);
+  if (params.get('section') === 'sites') params.set('section', 'explore');
+  const section = selectLink(sections, 'section', params);
+  const view = selectLink(views, 'view', params);
+  const id = section.dataset.section;
+  const layout = view.dataset.view;
+  for (const link of sections) link.href = '?section=' + link.dataset.section + '&view=' + layout;
+  for (const link of views) {
+    const target = new URLSearchParams(params);
+    target.set('section', id);
+    target.set('view', link.dataset.view);
+    link.href = '?' + target;
+  }
+  document.getElementById('section').textContent = section.textContent;
+  document.title = section.textContent + ' · ' + view.textContent + ' · Collection';
+  page.dataset.section = id;
+  page.dataset.view = layout;
+  page.querySelector('.empty').hidden = id === 'explore';
+  page.querySelector('.empty p').textContent = empty[id] || '';
+  document.getElementById('explore').hidden = id !== 'explore';
+  if (id === 'explore') {
+    const group = params.get('group');
+    legacyFilter.value = Object.hasOwn(categories, group) ? group : '';
+    legacyFilter.hidden = !legacyFilter.value;
+    if (legacyFilter.value) legacyFilter.textContent = categories[group].name + ' ×';
+    showSites();
+  }
+}
+
+legacyFilter.addEventListener('click', () => {
+  const url = new URL(location.href);
+  url.searchParams.delete('group');
+  history.replaceState(null, '', url);
+  render();
+  search.focus();
+});
+search.addEventListener('input', showSites);
+
+for (const link of [...sections, ...views]) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    if (link.getAttribute('aria-current') === 'page') return;
+    history.pushState(null, '', link.href);
+    render();
+    window.scrollTo(0, 0);
+  });
+}
+window.addEventListener('popstate', render);
+render();
+
+const theme = XiaoqingTheme.mount({ key: 'collection.palette', fallback: 'blue' });
+const switcher = document.querySelector('.switcher');
+const toggle = document.getElementById('theme');
+const menu = document.getElementById('palettes');
+
+function showMenu(open) {
+  menu.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+}
+
+switcher.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') showMenu(true);
+});
+switcher.addEventListener('pointerleave', event => {
+  if (event.pointerType !== 'mouse') return;
+  if (!switcher.matches(':has(:focus-visible)')) showMenu(false);
+});
+switcher.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) showMenu(true);
+});
+switcher.addEventListener('focusout', event => {
+  if (!switcher.contains(event.relatedTarget)) showMenu(false);
+});
+switcher.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    toggle.focus();
+    showMenu(false);
+  }
+});
+document.addEventListener('pointerdown', event => {
+  if (!switcher.contains(event.target)) showMenu(false);
+});
+
+toggle.addEventListener('click', event => {
+  if (event.pointerType === 'touch' || (event.detail && matchMedia('(hover: none)').matches)) {
+    showMenu(menu.hidden);
+    return;
+  }
+  theme.change(event, theme.active === 'blue' ? 'attic' : 'blue');
+});
+for (const button of menu.querySelectorAll('button[data-palette]')) {
+  button.addEventListener('click', () => {
+    toggle.focus({ preventScroll: true });
+    showMenu(false);
+  });
 }

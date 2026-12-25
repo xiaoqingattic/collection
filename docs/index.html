@@ -1,115 +1,63 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-palette="blue">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070e19">
-  <meta name="description" content="我的互动作品、动效实验和喜欢的设计收藏。">
-  <title>Collection</title>
-  <link rel="icon" href="data:,">
-  <link rel="preload" as="image" href="./assets/covers/whale.webp">
-  <link rel="stylesheet" href="./assets/motion-coco-spatial.css">
-  <link rel="stylesheet" href="./assets/motion-coco-interface.css">
-  <link rel="stylesheet" href="./assets/home.css">
-  <script defer src="./assets/collection-sites.js"></script>
-  <script defer src="./assets/light-echo.js"></script>
-  <script defer src="./assets/home.js"></script>
-  <script defer src="./assets/motion-coco-spatial.js"></script>
-  <script defer src="./assets/motion-coco-interface.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8faff">
+  <title>Collection · 开发珍藏</title>
+  <link rel="icon" href="./assets/boat.svg?v=ui-0798d1874a89">
+  <link rel="stylesheet" href="./assets/theme.css?v=ui-0798d1874a89">
+  <link rel="stylesheet" href="./assets/home.css?v=ui1">
+  <script src="./assets/theme.js?v=ui-0798d1874a89" defer></script>
+  <script src="./assets/collection-sites.js?v=directory" defer></script>
+  <script src="./assets/home.js?v=ui-0798d1874a89" defer></script>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-    <symbol id="star" viewBox="-20 -20 40 40">
-      <path d="M-20 0h40M0-20v40M-12-12l24 24M-12 12l24-24M-7-17 7 17M-7 17 7-17M-17-7 17 7M-17 7 17-7"/>
-    </symbol>
-  </svg>
-  <header class="mast">
-    <a class="brand" href="./" lang="en"><svg aria-hidden="true"><use href="#star"/></svg>Collection</a>
-    <nav aria-label="主导航">
-      <a href="#works">作品</a>
-      <a href="#motion">动效</a>
-      <a href="./inspo.html">收藏夹<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="logo" href="./" aria-label="Collection 首页"><img src="./assets/boat.svg?v=ui-0798d1874a89" width="44" height="44" alt=""></a>
+  <aside aria-label="侧栏">
+    <nav class="sections" aria-label="收藏分类">
+      <a href="?section=prompts"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#prompts"></use></svg>提示词库</a>
+      <a href="?section=explore"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#explore"></use></svg>探索</a>
+      <a href="?section=works"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#works"></use></svg>我的作品</a>
     </nav>
-  </header>
+    <div class="switcher">
+      <button id="theme" aria-controls="palettes" aria-expanded="false" aria-label="切换主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#palette"></use></svg>
+        主题
+      </button>
+      <div id="palettes" role="group" aria-label="主题" hidden>
+        <button data-palette="blue"><i></i>晴蓝水彩</button>
+        <button data-palette="attic"><i></i>暖纸阁楼</button>
+      </div>
+    </div>
+  </aside>
   <main>
-    <section class="cover" aria-label="精选作品">
-      <div class="scenes" aria-hidden="true">
-        <div class="scene sea active">
-          <img src="./assets/covers/whale.webp" alt="" fetchpriority="high">
-          <canvas></canvas>
+    <header class="toolbar">
+      <h1 id="section">提示词库</h1>
+      <nav class="views" aria-label="切换版式">
+        <a href="?view=catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#catalog"></use></svg>图录</a>
+        <a href="?view=moodboard"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#moodboard"></use></svg>灵感墙</a>
+        <a href="?view=magazine"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#magazine"></use></svg>专题</a>
+        <a href="?view=atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#atlas"></use></svg>图谱</a>
+      </nav>
+    </header>
+    <section class="page" aria-labelledby="section">
+      <div class="empty">
+        <img class="boat" src="./assets/paper-boat.jpg" alt="">
+        <p role="status"></p>
+      </div>
+      <div id="explore" hidden>
+        <div class="filters">
+          <button id="legacy-filter" hidden></button>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#search"></use></svg>
+            <input type="search" placeholder="搜网站或用途" aria-label="搜索网站">
+          </label>
         </div>
-        <div class="scene seasons">
-          <img src="./assets/seasons/summer.webp" alt="">
-          <img src="./assets/seasons/autumn.webp" alt="">
-        </div>
-        <div class="scene night"><img src="./assets/covers/night.webp" alt=""></div>
+        <div id="directory"></div>
+        <p id="no-results" role="status" hidden>没有找到匹配的网站</p>
       </div>
-      <div class="cover-caption">
-        <div aria-live="polite" aria-atomic="true">
-          <p lang="en" id="subtitle">Light Echo</p>
-          <h1>光的回声</h1>
-        </div>
-        <a id="enter" href="./light-echo.html">进入体验 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="controls">
-        <button id="pause" aria-label="暂停封面动画"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12m6-12v12"/><path d="M6 3l10 7-10 7z"/></svg></button>
-        <span class="count"><span id="current">01</span><i></i>03</span>
-        <button id="prev" aria-label="上一件作品"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button id="next" aria-label="下一件作品"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      </div>
-    </section>
-    <section id="works" class="shelf">
-      <h2>我的作品 <em lang="en">Works</em></h2>
-      <div class="works">
-        <a href="./webgl-scenes.html">
-          <picture><img src="./assets/seasons/spring.webp" alt="春日开花的苹果树"></picture>
-          一树四季 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-        <a href="./night-walk.html">
-          <picture class="night"><img loading="lazy" src="./assets/covers/night.webp" alt="星点勾勒的猫"></picture>
-          夜行 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-        <a href="./solar-system.html">
-          <picture><img loading="lazy" src="./assets/covers/solar.webp" alt="行星与公转轨道"></picture>
-          太阳系 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-        <a href="./bonsai-morph.html">
-          <picture class="bonsai"><img loading="lazy" src="./assets/covers/bonsai.webp" alt="枝叶舒展的盆景"></picture>
-          盆景变形 <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-      </div>
-    </section>
-    <section id="motion" class="shelf">
-      <div class="heading">
-        <h2>动效 <em lang="en">Motion</em></h2>
-        <a href="./motion-lab.html#coco">全部动效 ↗</a>
-      </div>
-      <div class="samples">
-        <article>
-          <div class="sample study-stage" data-effect="coco_particles"></div>
-          <a href="./motion-lab.html#coco_particles">粒子变形 ↗</a>
-        </article>
-        <article>
-          <div class="sample study-stage" data-effect="coco_path"></div>
-          <a href="./motion-lab.html#coco_path">路径生长 ↗</a>
-        </article>
-        <article>
-          <div class="sample study-stage" data-effect="coco_circuit"></div>
-          <a href="./motion-lab.html#coco_circuit">电路脉冲 ↗</a>
-        </article>
-      </div>
-      <a class="more" href="./particle-lab.html">粒子实验室 ↗</a>
-    </section>
-    <section id="saved" class="shelf">
-      <div class="heading">
-        <h2>收藏夹 <em lang="en">Bookmarks</em></h2>
-        <a href="./inspo.html">全部收藏 ↗</a>
-      </div>
-      <ul id="recent" aria-label="最近收藏"></ul>
-      <div class="more"><a href="./style-atlas.html">风格图谱 ↗</a><a href="./fonts.html">字体 ↗</a><a href="./color-palettes.html">配色 ↗</a></div>
     </section>
   </main>
-  <footer><a class="brand" href="./">Collection</a><a href="#">回到顶部 ↑</a></footer>
 </body>
 </html>
