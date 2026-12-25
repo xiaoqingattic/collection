@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 2,
+  "variants": [
+    "outline",
+    "hand-drawn",
+    "filled"
+  ],
+  "sizes": {
+    "sm": 16,
+    "md": 20,
+    "lg": 28
+  },
+  "icons": [
+    {
+      "id": "check",
+      "label": "确认",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#check-outline",
+        "hand-drawn": "icons/dist/studio.svg#check-hand-drawn",
+        "filled": "icons/dist/studio.svg#check-filled"
+      }
+    },
+    {
+      "id": "close",
+      "label": "关闭",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#close-outline",
+        "hand-drawn": "icons/dist/studio.svg#close-hand-drawn",
+        "filled": "icons/dist/studio.svg#close-filled"
+      }
+    },
+    {
+      "id": "plus",
+      "label": "添加",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#plus-outline",
+        "hand-drawn": "icons/dist/studio.svg#plus-hand-drawn",
+        "filled": "icons/dist/studio.svg#plus-filled"
+      }
+    },
+    {
+      "id": "minus",
+      "label": "减少",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#minus-outline",
+        "hand-drawn": "icons/dist/studio.svg#minus-hand-drawn",
+        "filled": "icons/dist/studio.svg#minus-filled"
+      }
+    },
+    {
+      "id": "arrow-right",
+      "label": "向右",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#arrow-right-outline",
+        "hand-drawn": "icons/dist/studio.svg#arrow-right-hand-drawn",
+        "filled": "icons/dist/studio.svg#arrow-right-filled"
+      }
+    },
+    {
+      "id": "chevron-down",
+      "label": "展开",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#chevron-down-outline",
+        "hand-drawn": "icons/dist/studio.svg#chevron-down-hand-drawn",
+        "filled": "icons/dist/studio.svg#chevron-down-filled"
+      }
+    },
+    {
+      "id": "search",
+      "label": "搜索",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#search-outline",
+        "hand-drawn": "icons/dist/studio.svg#search-hand-drawn",
+        "filled": "icons/dist/studio.svg#search-filled"
+      }
+    },
+    {
+      "id": "bell",
+      "label": "通知",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#bell-outline",
+        "hand-drawn": "icons/dist/studio.svg#bell-hand-drawn",
+        "filled": "icons/dist/studio.svg#bell-filled"
+      }
+    },
+    {
+      "id": "heart",
+      "label": "喜欢",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#heart-outline",
+        "hand-drawn": "icons/dist/studio.svg#heart-hand-drawn",
+        "filled": "icons/dist/studio.svg#heart-filled"
+      }
+    },
+    {
+      "id": "star",
+      "label": "收藏",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#star-outline",
+        "hand-drawn": "icons/dist/studio.svg#star-hand-drawn",
+        "filled": "icons/dist/studio.svg#star-filled"
+      }
+    },
+    {
+      "id": "info",
+      "label": "信息",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#info-outline",
+        "hand-drawn": "icons/dist/studio.svg#info-hand-drawn",
+        "filled": "icons/dist/studio.svg#info-filled"
+      }
+    },
+    {
+      "id": "warning",
+      "label": "警告",
+      "group": "基础",
+      "box": "0 0 24 24",
+      "variants": {
+        "outline": "icons/dist/studio.svg#warning-outline",
+        "hand-drawn": "icons/dist/studio.svg#warning-hand-drawn",
+        "filled": "icons/dist/studio.svg#warning-filled"
+      }
+    },
+    {
+      "id": "prompts",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#prompts",
+      "label": "提示词"
+    },
+    {
+      "id": "explore",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#explore",
+      "label": "探索"
+    },
+    {
+      "id": "works",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#works",
+      "label": "作品"
+    },
+    {
+      "id": "palette",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#palette",
+      "label": "主题"
+    },
+    {
+      "id": "catalog",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#catalog",
+      "label": "图录"
+    },
+    {
+      "id": "moodboard",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#moodboard",
+      "label": "灵感墙"
+    },
+    {
+      "id": "magazine",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#magazine",
+      "label": "专题"
+    },
+    {
+      "id": "atlas",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#atlas",
+      "label": "图谱"
+    },
+    {
+      "id": "ui-search",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#search",
+      "label": "搜索"
+    },
+    {
+      "id": "underline",
+      "group": "界面",
+      "box": "0 0 215 14",
+      "href": "icons/ui-icons.svg#underline",
+      "label": "下划线"
+    },
+    {
+      "id": "dice",
+      "group": "界面",
+      "box": "0 0 30 30",
+      "href": "icons/ui-icons.svg#dice",
+      "label": "随机"
+    },
+    {
+      "id": "journal",
+      "group": "界面",
+      "box": "0 0 42 42",
+      "href": "icons/ui-icons.svg#journal",
+      "label": "手帐"
+    },
+    {
+      "id": "book",
+      "group": "界面",
+      "box": "0 0 42 42",
+      "href": "icons/ui-icons.svg#book",
+      "label": "阅读"
+    },
+    {
+      "id": "postcard",
+      "group": "界面",
+      "box": "0 0 42 42",
+      "href": "icons/ui-icons.svg#postcard",
+      "label": "明信片"
+    },
+    {
+      "id": "bolt",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#bolt",
+      "label": "闪电"
+    },
+    {
+      "id": "hand",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#hand",
+      "label": "手形"
+    },
+    {
+      "id": "zoom-in",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#zoom-in",
+      "label": "放大"
+    },
+    {
+      "id": "pause",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#pause",
+      "label": "暂停"
+    },
+    {
+      "id": "play",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#play",
+      "label": "播放"
+    },
+    {
+      "id": "ui-close",
+      "group": "界面",
+      "box": "0 0 24 24",
+      "href": "icons/ui-icons.svg#close",
+      "label": "关闭"
+    },
+    {
+      "id": "prism",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#prism",
+      "label": "Awwwards"
+    },
+    {
+      "id": "window",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#window",
+      "label": "Siteinspire"
+    },
+    {
+      "id": "trophy",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#trophy",
+      "label": "CSS Design Awards"
+    },
+    {
+      "id": "phone",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#phone",
+      "label": "Mobbin"
+    },
+    {
+      "id": "site-book",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#book",
+      "label": "Land-book"
+    },
+    {
+      "id": "blocks",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#blocks",
+      "label": "Landingfolio"
+    },
+    {
+      "id": "site-star",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#star",
+      "label": "Godly"
+    },
+    {
+      "id": "portfolio",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#portfolio",
+      "label": "Behance"
+    },
+    {
+      "id": "ball",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#ball",
+      "label": "Dribbble"
+    },
+    {
+      "id": "car",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#car",
+      "label": "Bruno Simon"
+    },
+    {
+      "id": "cursor",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#cursor",
+      "label": "Rauno Freiberg"
+    },
+    {
+      "id": "loop",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#loop",
+      "label": "LottieFiles"
+    },
+    {
+      "id": "layers",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#layers",
+      "label": "Uplabs"
+    },
+    {
+      "id": "figma",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#figma",
+      "label": "Figma Community"
+    },
+    {
+      "id": "hug",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#hug",
+      "label": "Hugging Face"
+    },
+    {
+      "id": "cube",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#cube",
+      "label": "TripoSplat"
+    },
+    {
+      "id": "swatches",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#swatches",
+      "label": "Coolors"
+    },
+    {
+      "id": "drop",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#drop",
+      "label": "Color Hunt"
+    },
+    {
+      "id": "foundry",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#foundry",
+      "label": "Pangram Pangram"
+    },
+    {
+      "id": "prize",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#prize",
+      "label": "Awwwards · 免费字体"
+    },
+    {
+      "id": "specimen",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#specimen",
+      "label": "Fontshare"
+    },
+    {
+      "id": "geist",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#geist",
+      "label": "Geist by Vercel"
+    },
+    {
+      "id": "satoshi",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#satoshi",
+      "label": "Satoshi Variable Font"
+    },
+    {
+      "id": "clash",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#clash",
+      "label": "Clash Display Variable Font"
+    },
+    {
+      "id": "cabinet",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#cabinet",
+      "label": "Cabinet Grotesk Variable Font"
+    },
+    {
+      "id": "chillax",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#chillax",
+      "label": "Chillax"
+    },
+    {
+      "id": "ranade",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#ranade",
+      "label": "Ranade"
+    },
+    {
+      "id": "galgo",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#galgo",
+      "label": "Galgo Condensed"
+    },
+    {
+      "id": "nohemi",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#nohemi",
+      "label": "NOHEMI Typeface"
+    },
+    {
+      "id": "mori",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#mori",
+      "label": "PP Mori"
+    },
+    {
+      "id": "bigilla",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#bigilla",
+      "label": "Bigilla Display Serif"
+    },
+    {
+      "id": "cotta",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#cotta",
+      "label": "Cotta Elegant Serif"
+    },
+    {
+      "id": "branch",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#branch",
+      "label": "Branch Modern Ligature"
+    },
+    {
+      "id": "mango",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#mango",
+      "label": "Mango Grotesque Variable"
+    },
+    {
+      "id": "humane",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#humane",
+      "label": "Humane"
+    },
+    {
+      "id": "avenue",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#avenue",
+      "label": "Avenue Mono"
+    },
+    {
+      "id": "disket",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#disket",
+      "label": "Disket Mono"
+    },
+    {
+      "id": "offbit",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#offbit",
+      "label": "OffBit"
+    },
+    {
+      "id": "dirty",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#dirty",
+      "label": "Dirtyline 36Daysoftype"
+    },
+    {
+      "id": "sansa",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#sansa",
+      "label": "Black Sansa Thin"
+    },
+    {
+      "id": "vercetti",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#vercetti",
+      "label": "Vercetti Regular"
+    },
+    {
+      "id": "wide",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#wide",
+      "label": "HK Grotesk Wide"
+    },
+    {
+      "id": "archivo",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#archivo",
+      "label": "Archivo Narrow Regular"
+    },
+    {
+      "id": "migha",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#migha",
+      "label": "Migha"
+    },
+    {
+      "id": "newake",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#newake",
+      "label": "Newake"
+    },
+    {
+      "id": "neutral",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#neutral",
+      "label": "Neutral Face"
+    },
+    {
+      "id": "script",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#script",
+      "label": "Intro Script"
+    },
+    {
+      "id": "comic",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#comic",
+      "label": "Comic Cat"
+    },
+    {
+      "id": "thunder",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#thunder",
+      "label": "Thunder Typeface"
+    },
+    {
+      "id": "heming",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#heming",
+      "label": "Heming Variable Mono"
+    },
+    {
+      "id": "tropikal",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#tropikal",
+      "label": "Tropikal Typeface"
+    },
+    {
+      "id": "casta",
+      "group": "网站",
+      "box": "0 0 48 48",
+      "href": "icons/site-icons.svg#casta",
+      "label": "Casta"
+    },
+    {
+      "id": "boat",
+      "group": "标识",
+      "box": "0 0 60 60",
+      "href": "icons/boat.svg",
+      "label": "纸船"
+    },
+    {
+      "id": "sun",
+      "group": "标识",
+      "box": "0 0 60 60",
+      "href": "icons/sun.svg",
+      "label": "太阳"
+    }
+  ]
+}

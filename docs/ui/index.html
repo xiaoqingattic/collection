@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-density="cozy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>小晴 UI · 视觉规范</title>
+  <link rel="icon" href="icons/boat.svg">
+  <style id="tokens"></style>
+  <link rel="stylesheet" href="studio/preview.css">
+  <script src="studio/catalog.js" defer></script>
+  <script src="studio/preview.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <strong><img src="icons/boat.svg" alt="" width="35" height="35">小晴 UI</strong>
+      <a id="back" href="../?section=explore" hidden>返回探索</a>
+      <nav aria-label="视觉资源">
+        <a href="#themes">主题库</a>
+        <a href="#icons">图标库</a>
+        <a href="#docs">交付规范</a>
+      </nav>
+      <div class="tools">
+        <select aria-label="页面密度" id="density">
+          <option value="compact">紧凑</option>
+          <option value="cozy" selected>标准</option>
+          <option value="comfortable">宽松</option>
+        </select>
+        <button id="mode" aria-label="切换到深色"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading"><h1></h1><span id="current"></span></div>
+    <section id="themes" aria-label="主题样张">
+      <div class="sheet">
+        <div class="stage">
+          <div class="paper">
+            <small>Collection</small>
+            <h2>随手逛逛</h2>
+            <label class="field"><span id="lens"></span><input placeholder="搜网站或用途" aria-label="搜索收藏" type="search"></label>
+          </div>
+          <div id="matches" aria-live="polite"></div>
+        </div>
+        <div class="palette">
+          <div class="line"><h2 id="name"></h2><a href="#docs">查看规范 ↗</a></div>
+          <div id="roles"></div>
+        </div>
+      </div>
+      <div id="groups">
+        <div id="featured"></div>
+        <div id="others"></div>
+      </div>
+    </section>
+    <section id="icons" hidden aria-label="图标样张">
+      <div class="line filters">
+        <input type="search" id="search" placeholder="搜索名称或 ID" aria-label="搜索图标">
+        <select id="style" aria-label="基础图标形态"><option value="">跟随主题</option><option value="outline">线性</option><option value="hand-drawn">手绘</option><option value="filled">实心</option></select>
+        <select id="size" aria-label="图标尺寸"></select>
+      </div>
+      <div id="result"></div>
+      <div class="line snippet"><span id="notice" role="status">点选图标，获取引用代码</span><input id="snippet" aria-label="图标引用代码" readonly><button id="copy">复制</button></div>
+    </section>
+    <section id="docs" hidden aria-label="交付规范">
+      <div id="files"></div>
+      <h2>Token 对比度</h2>
+      <table><thead><tr><th>用途</th><th>浅色</th><th>深色</th><th>下限</th></tr></thead><tbody></tbody></table>
+      <div id="adjusted"></div>
+      <h2>组件形态</h2><div id="variants"></div>
+    </section>
+  </main>
+</body>
+</html>

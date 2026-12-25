@@ -1,0 +1,276 @@
+/**
+ * xiaoqing-baseline · Design Tokens (v2 · ref/sys/comp/state)
+ * Generated at 2026-12-25T05:02:52.457Z
+ * Template: xiaoqing-baseline v2
+ *
+ * ADR-008: ref 只读；换主题改 sys；组件 token 通过 sys 语义层
+ * 使用：<html data-theme="light" data-density="cozy">
+ */
+
+:root {
+  /* ─────── ref：底层物理数值（只读） ─────── */
+  --ref-color-brand-50: #eef2ff;
+  --ref-color-brand-100: #e2e8ff;
+  --ref-color-brand-200: #c5d0ff;
+  --ref-color-brand-300: #9aadff;
+  --ref-color-brand-400: #738df5;
+  --ref-color-brand-500: #4f6df5;
+  --ref-color-brand-600: #4562ea;
+  --ref-color-brand-700: #3f5ddd;
+  --ref-color-brand-800: #2f47a8;
+  --ref-color-brand-900: #1f2e70;
+  --ref-color-neutral-50: #f8faff;
+  --ref-color-neutral-100: #eff3f9;
+  --ref-color-neutral-200: #e7edf6;
+  --ref-color-neutral-300: #d4deed;
+  --ref-color-neutral-400: #a7b3c4;
+  --ref-color-neutral-500: #7b8799;
+  --ref-color-neutral-600: #626d7e;
+  --ref-color-neutral-700: #516072;
+  --ref-color-neutral-800: #2e3847;
+  --ref-color-neutral-900: #141b27;
+  --ref-color-success-50: #eefaf2;
+  --ref-color-success-100: #d8f2e2;
+  --ref-color-success-200: #c5ead2;
+  --ref-color-success-300: #97d6b1;
+  --ref-color-success-400: #4faf7f;
+  --ref-color-success-500: #2d9462;
+  --ref-color-success-600: #1f7a46;
+  --ref-color-success-700: #155a33;
+  --ref-color-success-800: #0e3f23;
+  --ref-color-success-900: #062817;
+  --ref-color-warning-50: #fff4de;
+  --ref-color-warning-100: #ffe6b3;
+  --ref-color-warning-200: #f1d6a8;
+  --ref-color-warning-300: #e9bc74;
+  --ref-color-warning-400: #d49242;
+  --ref-color-warning-500: #c37520;
+  --ref-color-warning-600: #a85d12;
+  --ref-color-warning-700: #7e440d;
+  --ref-color-warning-800: #552d08;
+  --ref-color-warning-900: #311b04;
+  --ref-color-danger-50: #fdf1ef;
+  --ref-color-danger-100: #fbddd7;
+  --ref-color-danger-200: #f4cfc8;
+  --ref-color-danger-300: #ebaa9f;
+  --ref-color-danger-400: #d87c6c;
+  --ref-color-danger-500: #c95a49;
+  --ref-color-danger-600: #b64734;
+  --ref-color-danger-700: #8f3526;
+  --ref-color-danger-800: #5e2218;
+  --ref-color-danger-900: #36130d;
+  --ref-color-info-50: #ecf3fe;
+  --ref-color-info-100: #cfdefc;
+  --ref-color-info-200: #b0c7f8;
+  --ref-color-info-300: #84a7f1;
+  --ref-color-info-400: #5c87e6;
+  --ref-color-info-500: #3d6bd6;
+  --ref-color-info-600: #2f55b8;
+  --ref-color-info-700: #234191;
+  --ref-color-info-800: #172a61;
+  --ref-color-info-900: #0c1736;
+  --ref-color-theme-surface-raised-light: #ffffff;
+  --ref-color-theme-text-on-brand-light: #0a0a0a;
+  --ref-color-theme-text-on-brand-dark: #2b2b2b;
+  --ref-font-display-size: 2.75rem;
+  --ref-font-headline-size: 1.75rem;
+  --ref-font-title-size: 1.25rem;
+  --ref-font-body-size: 0.9375rem;
+  --ref-font-label-size: 0.875rem;
+  --ref-font-caption-size: 0.75rem;
+  --ref-font-display-line-height: 1.2;
+  --ref-font-headline-line-height: 1.35;
+  --ref-font-title-line-height: 1.4;
+  --ref-font-body-line-height: 1.6;
+  --ref-font-label-line-height: 1.4;
+  --ref-font-caption-line-height: 1.4;
+  --ref-font-regular-weight: 400;
+  --ref-font-medium-weight: 500;
+  --ref-font-semibold-weight: 600;
+  --ref-font-bold-weight: 700;
+  --ref-font-display-letter-spacing: -0.02em;
+  --ref-font-headline-letter-spacing: -0.01em;
+  --ref-font-title-letter-spacing: 0;
+  --ref-font-body-letter-spacing: 0;
+  --ref-font-label-letter-spacing: 0;
+  --ref-font-caption-letter-spacing: 0.04em;
+  --ref-space-0: 0px;
+  --ref-space-1: 4px;
+  --ref-space-2: 8px;
+  --ref-space-3: 12px;
+  --ref-space-4: 16px;
+  --ref-space-5: 24px;
+  --ref-space-6: 32px;
+  --ref-space-7: 40px;
+  --ref-space-8: 48px;
+  --ref-radius-xs: 6px;
+  --ref-radius-sm: 8px;
+  --ref-radius-md: 12px;
+  --ref-radius-lg: 16px;
+  --ref-radius-xl: 20px;
+  --ref-radius-2xl: 24px;
+  --ref-radius-pill: 999px;
+  --ref-radius-bubble: 18px;
+  --ref-shadow-panel: 0 1px 2px rgba(20,27,39,0.06), 0 8px 24px rgba(20,27,39,0.08);
+  --ref-shadow-item: 0 1px 2px rgba(20,27,39,0.05), 0 2px 6px rgba(20,27,39,0.06);
+  --ref-shadow-overlay: 0 10px 32px rgba(20,27,39,0.16), 0 2px 8px rgba(20,27,39,0.08);
+  --ref-duration-fast: 160ms;
+  --ref-duration-base: 220ms;
+  --ref-duration-slow: 320ms;
+  --ref-duration-breath: 4000ms;
+  --ref-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ref-easing-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ref-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ref-border-hairline: 1px;
+  --ref-border-thin: 1.5px;
+  --ref-border-thick: 2px;
+  --ref-border-emphasis: 4px;
+  --ref-icon-xs: 14px;
+  --ref-icon-sm: 16px;
+  --ref-icon-md: 20px;
+  --ref-icon-lg: 24px;
+  --ref-z-shell: 10;
+  --ref-z-dropdown: 20;
+  --ref-z-popover: 30;
+  --ref-z-drawer: 40;
+  --ref-z-modal: 45;
+  --ref-z-toast: 50;
+  --ref-z-tooltip: 60;
+
+  /* ─────── sys：语义层 light 主题 ─────── */
+  --sys-color-brand-primary: #4f6df5;
+  --sys-color-brand-primary-hover: #4562ea;
+  --sys-color-brand-primary-soft: #e2e8ff;
+  --sys-color-success-default: #1f7a46;
+  --sys-color-success-soft: #eefaf2;
+  --sys-color-warning-default: #a85d12;
+  --sys-color-warning-soft: #fff4de;
+  --sys-color-danger-default: #b64734;
+  --sys-color-danger-soft: #fdf1ef;
+  --sys-color-info-default: #2f55b8;
+  --sys-color-info-soft: #ecf3fe;
+  --sys-surface-page: #f8faff;
+  --sys-surface-raised: #ffffff;
+  --sys-surface-sunken: #eff3f9;
+  --sys-surface-overlay: rgba(20,27,39,0.5);
+  --sys-text-default: #141b27;
+  --sys-text-muted: #516072;
+  --sys-text-subtle: #7b8799;
+  --sys-text-on-brand: #0a0a0a;
+  --sys-text-link: #4562ea;
+  --sys-border-subtle: #e7edf6;
+  --sys-border-strong: #d4deed;
+  --sys-border-focus: #4f6df5;
+  --sys-shadow-panel: 0 1px 2px rgba(20,27,39,0.06), 0 8px 24px rgba(20,27,39,0.08);
+  --sys-shadow-item: 0 1px 2px rgba(20,27,39,0.05), 0 2px 6px rgba(20,27,39,0.06);
+  --sys-shadow-overlay: 0 10px 32px rgba(20,27,39,0.16), 0 2px 8px rgba(20,27,39,0.08);
+
+  /* ─────── comp：组件 token（light） ─────── */
+  --comp-button-primary-bg: #4f6df5;
+  --comp-button-primary-bg-hover: #4562ea;
+  --comp-button-primary-text: #0a0a0a;
+  --comp-button-radius: 12px;
+  --comp-button-padding-y: 8px;
+  --comp-button-padding-x: 16px;
+  --comp-input-bg: #ffffff;
+  --comp-input-border: #e7edf6;
+  --comp-input-border-focus: #4f6df5;
+  --comp-input-radius: 12px;
+  --comp-input-padding-y: 8px;
+  --comp-input-padding-x: 12px;
+  --comp-card-bg: #ffffff;
+  --comp-card-border: #e7edf6;
+  --comp-card-radius: 16px;
+  --comp-card-padding-y: 16px;
+  --comp-card-padding-x: 16px;
+  --comp-card-shadow: 0 1px 2px rgba(20,27,39,0.06), 0 8px 24px rgba(20,27,39,0.08);
+  --comp-dialog-bg: #ffffff;
+  --comp-dialog-radius: 20px;
+  --comp-dialog-shadow: 0 10px 32px rgba(20,27,39,0.16), 0 2px 8px rgba(20,27,39,0.08);
+
+  /* ─────── comp：形态枚举（v3 · 12 项，缺失取 baseline） ─────── */
+  --comp-button-shadow-style: soft;
+  --comp-button-shape: rounded;
+  --comp-input-shell-style: outlined;
+  --comp-card-corner-style: uniform;
+  --comp-card-hover-lift: shadow;
+  --comp-modal-frame-style: rounded;
+  --comp-tag-shape: pill;
+  --comp-tag-style: filled;
+  --comp-banner-style: line;
+  --comp-switch-visual: minimal;
+  --comp-focus-ring-style: solid;
+  --comp-nav-item-style: flat;
+  --comp-tooltip-style: plain;
+  --comp-icon-style: outline;
+
+  /* ─────── state：状态 token（light） ─────── */
+  --state-hover-surface: #eff3f9;
+  --state-pressed-surface: #e7edf6;
+  --state-focus-ring: #4f6df5;
+  --state-focus-ring-offset: 2px;
+  --state-focus-ring-width: 2px;
+  --state-selected-bg: #e2e8ff;
+  --state-selected-text: #4f6df5;
+  --state-disabled-opacity: 0.5;
+  --state-disabled-surface: #eff3f9;
+
+  /* ─────── 非主题化字段 ─────── */
+  --font-family-sans: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: 'SFMono-Regular', 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 1024px;
+  --breakpoint-lg: 1440px;
+  --breakpoint-xl: 1920px;
+}
+
+[data-theme="dark"] {
+  /* ─────── sys：dark 主题覆盖 ─────── */
+  --sys-color-brand-primary: #738df5;
+  --sys-color-brand-primary-hover: #9aadff;
+  --sys-color-brand-primary-soft: #2f47a8;
+  --sys-color-success-default: #4faf7f;
+  --sys-color-success-soft: #0e3f23;
+  --sys-color-warning-default: #d49242;
+  --sys-color-warning-soft: #552d08;
+  --sys-color-danger-default: #d87c6c;
+  --sys-color-danger-soft: #5e2218;
+  --sys-color-info-default: #5c87e6;
+  --sys-color-info-soft: #172a61;
+  --sys-surface-page: #141b27;
+  --sys-surface-raised: #2e3847;
+  --sys-surface-sunken: #141b27;
+  --sys-surface-overlay: rgba(0,0,0,0.6);
+  --sys-text-default: #f8faff;
+  --sys-text-muted: #d4deed;
+  --sys-text-subtle: #a7b3c4;
+  --sys-text-on-brand: #2b2b2b;
+  --sys-text-link: #9aadff;
+  --sys-border-subtle: #516072;
+  --sys-border-strong: #626d7e;
+  --sys-border-focus: #738df5;
+  --sys-shadow-panel: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
+  --sys-shadow-item: 0 1px 2px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.4);
+  --sys-shadow-overlay: 0 10px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+
+  /* ─────── comp：dark 覆盖 ─────── */
+  --comp-button-primary-bg: #738df5;
+  --comp-button-primary-bg-hover: #9aadff;
+  --comp-button-primary-text: #2b2b2b;
+  --comp-input-bg: #2e3847;
+  --comp-input-border: #516072;
+  --comp-input-border-focus: #738df5;
+  --comp-card-bg: #2e3847;
+  --comp-card-border: #516072;
+  --comp-card-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
+  --comp-dialog-bg: #2e3847;
+  --comp-dialog-shadow: 0 10px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+
+  /* ─────── state：dark 覆盖 ─────── */
+  --state-hover-surface: #516072;
+  --state-pressed-surface: #626d7e;
+  --state-focus-ring: #738df5;
+  --state-selected-bg: #2f47a8;
+  --state-selected-text: #738df5;
+  --state-disabled-surface: #2e3847;
+}

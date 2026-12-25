@@ -8,7 +8,7 @@ const directory = document.getElementById('directory');
 const legacyFilter = document.getElementById('legacy-filter');
 const search = document.querySelector('.search input');
 const categories = { ...CATEGORIES, color: { name: '配色' } };
-const bookmarks = [ATTIC, ...SITES, ...BOOKMARKS];
+const bookmarks = [ATTIC, UI_LIBRARY, ...SITES, ...BOOKMARKS];
 const page = document.querySelector('.page');
 
 function siteLink(site) {
@@ -18,11 +18,11 @@ function siteLink(site) {
   const mark = document.createElement('span');
   mark.className = 'mark';
   mark.setAttribute('aria-hidden', 'true');
-  if (site === ATTIC) {
+  if (site === ATTIC || site === UI_LIBRARY) {
     const icon = document.createElement('img');
     icon.alt = '';
     mark.append(icon);
-    icon.src = './assets/sun.svg' + iconVersion;
+    icon.src = site === UI_LIBRARY ? './ui/icons/boat.svg' : './assets/sun.svg' + iconVersion;
   } else {
     link.target = '_blank';
     link.rel = 'noreferrer';

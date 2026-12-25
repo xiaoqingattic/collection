@@ -1,0 +1,47 @@
+/**
+ * journal-lotus · Density Overrides (v2)
+ * Generated at 2026-12-25T05:02:52.437Z
+ * Template: journal-lotus v2
+ *
+ * 使用：<html data-density="compact|cozy|comfortable">
+ * 基准档为 cozy；compact/comfortable 通过覆写 --ref-space-* 实现。
+ */
+
+[data-density="compact"] {
+  --ref-space-0: 0px;
+  --ref-space-1: 3px;
+  --ref-space-2: 6px;
+  --ref-space-3: 9px;
+  --ref-space-4: 12px;
+  --ref-space-5: 18px;
+  --ref-space-6: 24px;
+  --ref-space-7: 30px;
+  --ref-space-8: 36px;
+  --density-font-scale: 0.94;
+}
+
+[data-density="cozy"] {
+  --ref-space-0: 0px;
+  --ref-space-1: 4px;
+  --ref-space-2: 8px;
+  --ref-space-3: 12px;
+  --ref-space-4: 16px;
+  --ref-space-5: 24px;
+  --ref-space-6: 32px;
+  --ref-space-7: 40px;
+  --ref-space-8: 48px;
+  --density-font-scale: 1;
+}
+
+[data-density="comfortable"] {
+  --ref-space-0: 0px;
+  --ref-space-1: 5px;
+  --ref-space-2: 10px;
+  --ref-space-3: 15px;
+  --ref-space-4: 20px;
+  --ref-space-5: 30px;
+  --ref-space-6: 40px;
+  --ref-space-7: 50px;
+  --ref-space-8: 60px;
+  --density-font-scale: 1.06;
+}
