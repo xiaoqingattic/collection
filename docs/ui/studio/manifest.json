@@ -24,8 +24,18 @@
       "name": "晴蓝水彩",
       "group": "站点",
       "key": "blue",
+      "accents": [
+        "#3F5DDD",
+        "#56C2E6",
+        "#8B6CE8",
+        "#E6F8F4"
+      ],
+      "tagline": "清透水彩现代画廊：轻盈一级菜单、1px 细浅边框、均匀柔圆角与方案 A 清透语义色",
+      "density": "cozy",
+      "borderStrategy": "清透细线框（1px 浅蓝灰细描边 + 柔和弥散阴影）",
+      "typographyStyle": "宋体标题 + 楷体轻注脚 + 现代无衬线正文",
       "source": "xiaoqing-baseline",
-      "description": "晴蓝水彩 · 基于小晴通用模板，沿用站点配色",
+      "description": "晴蓝水彩 · 清透水彩现代画廊：轻盈一级菜单、1px 细浅边框、均匀柔圆角与方案 A 清透语义色",
       "adjustments": [],
       "files": {
         "design": "studio/xiaoqing-ui/xiaoqing-ui-design.md",
@@ -94,7 +104,7 @@
           "fg": "text-default",
           "bg": "surface-page",
           "min": 4.5,
-          "ratio": 17.803,
+          "ratio": 18.066,
           "pass": true
         },
         {
@@ -103,7 +113,7 @@
           "fg": "text-muted",
           "bg": "surface-page",
           "min": 4.5,
-          "ratio": 9.982,
+          "ratio": 10.594,
           "pass": true
         },
         {
@@ -112,7 +122,7 @@
           "fg": "text-on-brand",
           "bg": "color-brand-primary",
           "min": 4.5,
-          "ratio": 8.108,
+          "ratio": 8.342,
           "pass": true
         },
         {
@@ -121,7 +131,7 @@
           "fg": "border-focus",
           "bg": "surface-page",
           "min": 3,
-          "ratio": 8.108,
+          "ratio": 8.342,
           "pass": true
         },
         {
@@ -130,7 +140,7 @@
           "fg": "text-link",
           "bg": "surface-page",
           "min": 4.5,
-          "ratio": 8.108,
+          "ratio": 8.342,
           "pass": true
         },
         {
@@ -139,7 +149,7 @@
           "fg": "text-default",
           "bg": "surface-raised",
           "min": 4.5,
-          "ratio": 15.264,
+          "ratio": 15.195,
           "pass": true
         }
       ],
@@ -151,32 +161,32 @@
         "card.hoverLift": "shadow",
         "modal.frameStyle": "rounded",
         "tag.shape": "pill",
-        "tag.style": "filled",
+        "tag.style": "outlined",
         "banner.style": "line",
         "switch.visual": "minimal",
         "focus.ringStyle": "solid",
-        "nav.itemStyle": "flat",
-        "tooltip.style": "plain",
+        "nav.itemStyle": "lifted",
+        "tooltip.style": "cloud",
         "icon.style": "outline"
       },
       "colors": {
         "light": [
           "#3f5ddd",
-          "#e1eaff",
+          "#E5ECFF",
           "#f8faff",
-          "#ffffff",
+          "#FFFFFF",
           "#141b27",
           "#516072",
-          "#ffffff"
+          "#FFFFFF"
         ],
         "dark": [
-          "#98a8ed",
-          "#242f53",
-          "#0e131d",
-          "#1d222c",
+          "#93a8ff",
+          "#202B52",
+          "#0d111b",
+          "#1f222c",
           "#f8faff",
-          "#bbbec4",
-          "#0e131d"
+          "#c0c2c8",
+          "#0d111b"
         ]
       },
       "preview": "index.html?templateId=xiaoqing-ui",
@@ -187,10 +197,189 @@
       ]
     },
     {
+      "id": "xiaoqing-attic",
+      "name": "暖纸阁楼",
+      "group": "站点",
+      "key": "attic",
+      "accents": [
+        "#365B4B",
+        "#F3BF62",
+        "#A45530",
+        "#F9EAD8"
+      ],
+      "tagline": "小晴的阁楼手帐界面：通栏底线纯文字导航、左文右画阁楼实绘、无边框暖色块与纸胶带卡片",
+      "density": "comfortable",
+      "borderStrategy": "无四面硬框暖色块（暖宣纸 / 浅豆绿 / 暖杏桃色块 + 纸胶带 + 通栏细底线导航与虚线分隔）",
+      "typographyStyle": "楷体大标题 + 宋体小节标题 + 宽松手帐字距",
+      "source": "xiaoqing-baseline",
+      "description": "暖纸阁楼 · 小晴的阁楼手帐界面：通栏底线纯文字导航、左文右画阁楼实绘、无边框暖色块与纸胶带卡片",
+      "adjustments": [],
+      "files": {
+        "design": "studio/xiaoqing-attic/xiaoqing-attic-design.md",
+        "tokens": "studio/xiaoqing-attic/xiaoqing-attic-tokens.css",
+        "density": "studio/xiaoqing-attic/xiaoqing-attic-tokens-density.css",
+        "rulebook": "studio/xiaoqing-attic/rulebook.json"
+      },
+      "checks": [
+        {
+          "mode": "light",
+          "name": "正文 / 页面",
+          "fg": "text-default",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 11.043,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "辅助文字 / 页面",
+          "fg": "text-muted",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 5.47,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "品牌文字 / 主色",
+          "fg": "text-on-brand",
+          "bg": "color-brand-primary",
+          "min": 4.5,
+          "ratio": 7.359,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "焦点 / 页面",
+          "fg": "border-focus",
+          "bg": "surface-page",
+          "min": 3,
+          "ratio": 7.376,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "链接 / 页面",
+          "fg": "text-link",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 7.376,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "正文 / 面板",
+          "fg": "text-default",
+          "bg": "surface-raised",
+          "min": 4.5,
+          "ratio": 10.882,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "正文 / 页面",
+          "fg": "text-default",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 17.17,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "辅助文字 / 页面",
+          "fg": "text-muted",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 10.107,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "品牌文字 / 主色",
+          "fg": "text-on-brand",
+          "bg": "color-brand-primary",
+          "min": 4.5,
+          "ratio": 7.811,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "焦点 / 页面",
+          "fg": "border-focus",
+          "bg": "surface-page",
+          "min": 3,
+          "ratio": 7.811,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "链接 / 页面",
+          "fg": "text-link",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 7.811,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "正文 / 面板",
+          "fg": "text-default",
+          "bg": "surface-raised",
+          "min": 4.5,
+          "ratio": 15.13,
+          "pass": true
+        }
+      ],
+      "variants": {
+        "button.shadowStyle": "flat",
+        "button.shape": "pill",
+        "input.shellStyle": "embossed",
+        "card.cornerStyle": "organic",
+        "card.hoverLift": "translate",
+        "modal.frameStyle": "organic",
+        "tag.shape": "pill",
+        "tag.style": "sticker",
+        "banner.style": "illustrated",
+        "switch.visual": "skeuomorphic",
+        "focus.ringStyle": "dashed",
+        "nav.itemStyle": "underline",
+        "tooltip.style": "leaf",
+        "icon.style": "hand-drawn"
+      },
+      "colors": {
+        "light": [
+          "#365b4b",
+          "#e9eede",
+          "#fffbf1",
+          "#FFF9ED",
+          "#493627",
+          "#766452",
+          "#FFFBED"
+        ],
+        "dark": [
+          "#92b49e",
+          "#22332A",
+          "#1D1712",
+          "#2A221B",
+          "#fffbf1",
+          "#c8c3b9",
+          "#1D1712"
+        ]
+      },
+      "preview": "index.html?templateId=xiaoqing-attic",
+      "densities": [
+        "compact",
+        "cozy",
+        "comfortable"
+      ]
+    },
+    {
       "id": "xiaoqing-baseline",
       "name": "小晴通用模板",
       "group": "小晴应用",
+      "density": "cozy",
       "source": "xiaoqing-baseline",
+      "hidden": true,
       "description": "小晴项目自身的设计规范抽取。作为所有行业模板的基底；也是 /design-studio 默认模板。\n",
       "adjustments": [
         {
@@ -372,8 +561,8 @@
   ],
   "resources": [
     "studio/gallery.js",
-    "studio/rules.js",
     "studio/workbench.js",
-    "studio/workbench.css"
+    "studio/workbench.css",
+    "studio/attic.webp"
   ]
 }

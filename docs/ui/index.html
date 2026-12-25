@@ -1,146 +1,107 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light" data-density="cozy">
+<html lang="zh-CN" data-theme="light" data-density="cozy" data-scene="blue">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>小晴 UI · 视觉规范</title>
+  <title>小晴 UI · 视觉画室</title>
   <link rel="icon" href="icons/bloom.svg">
   <style id="tokens"></style>
   <link rel="stylesheet" href="studio/preview.css">
-  <link rel="stylesheet" href="studio/controls.css">
   <script src="studio/catalog.js" defer></script>
   <script src="studio/bloom.js" defer></script>
   <link rel="stylesheet" href="studio/workbench.css">
-  <script src="studio/rules.js" defer></script>
   <script src="studio/workbench.js" defer></script>
   <script src="studio/preview.js" defer></script>
 </head>
 <body>
-  <header>
+  <header class="topbar">
     <div class="wrap bar">
-      <strong><img class="bloom" src="icons/bloom.svg" alt="" width="35" height="35">小晴 UI</strong>
-      <a id="back" href="../?section=explore" hidden>返回探索</a>
-      <nav aria-label="视觉资源">
+      <div class="brand-group">
+        <a class="brand" href="#components">
+          <img class="bloom" src="icons/bloom.svg" alt="" width="34" height="34">
+          <span class="brand-text">
+            <strong>小晴 UI</strong>
+            <small id="brand-sub">视觉画室</small>
+          </span>
+        </a>
+        <a id="back" href="../?section=explore" hidden>← 返回探索</a>
+      </div>
+      <nav aria-label="一级菜单">
         <a href="#components">组件展示</a>
-        <a href="#pages">页面样例</a>
-        <a href="#rules">V2 规范</a>
-        <a href="#play">控件试用</a>
-        <a href="#themes">主题库</a>
         <a href="#icons">图标库</a>
-        <a href="#docs">交付规范</a>
       </nav>
       <div class="tools">
-        <select aria-label="页面密度" id="density">
-          <option value="compact">紧凑</option>
-          <option value="cozy" selected>标准</option>
-          <option value="comfortable">宽松</option>
-        </select>
-        <button id="mode" aria-label="切换到深色"></button>
+        <div id="palette-switcher" class="palette-switcher" role="group" aria-label="切换主题"></div>
+        <button id="mode" type="button" aria-label="切换到深色"></button>
       </div>
     </div>
   </header>
+
   <main class="wrap">
-    <div class="heading"><h1></h1><span id="current"></span>
-      <select id="choose-theme" aria-label="样张主题"></select>
-    </div>
+    <section class="studio-hero" aria-label="主题与导览">
+      <div class="hero-main">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-mark" aria-hidden="true"></span>
+          <span id="hero-eyebrow-label">XIAOQING UI</span>
+          <span class="eyebrow-sep" aria-hidden="true">·</span>
+          <span id="hero-theme-badge">晴蓝水彩</span>
+          <span id="current" class="hero-count"></span>
+        </div>
+        <div class="hero-title-wrap">
+          <h1>组件展示</h1>
+          <svg class="hero-brush" viewBox="0 0 220 14" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="xq-brush-grad" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--hero-c1)"/>
+                <stop offset="40%" stop-color="var(--hero-c2)"/>
+                <stop offset="75%" stop-color="var(--hero-c3)"/>
+                <stop offset="100%" stop-color="var(--hero-c4)"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 9.5C52 3.5 148 2.5 216 8.5" stroke="url(#xq-brush-grad)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p id="hero-subtitle" class="hero-sub">把晴空水彩、青瓷与通透留白，收进每一枚可交互的界面零件。</p>
+        <div id="hero-search-wrap" class="hero-search-wrap">
+          <label class="hero-search">
+            <span id="hero-lens" aria-hidden="true"></span>
+            <input id="hero-search" type="search" placeholder="搜索按钮、标签、卡片、表单或设计令牌…" aria-label="在当前栏目中搜索">
+            <button id="hero-clear" type="button" hidden aria-label="清空搜索">×</button>
+          </label>
+          <div id="hero-chips" class="hero-chips" aria-label="快捷筛选"></div>
+        </div>
+      </div>
+
+      <aside class="hero-visual" aria-label="当前主题视觉与色卡">
+        <div class="hero-scene-art" aria-hidden="true">
+          <img id="attic-art" src="studio/attic.webp" width="1536" height="1024" alt="" hidden>
+        </div>
+        <div class="hero-palette-card">
+          <div class="hero-palette-head">
+            <span id="palette-card-title" class="palette-card-label">晴蓝水彩 · 情绪板</span>
+            <span id="swatch-toast" class="swatch-toast" role="status" aria-live="polite">点色块复制色值</span>
+          </div>
+          <div id="hero-swatches" class="hero-swatches"></div>
+        </div>
+      </aside>
+    </section>
+
     <section id="components" aria-label="组件展示"></section>
-    <section id="pages" aria-label="页面样例"></section>
-    <section id="rules" aria-label="V2 规范"></section>
-    <section id="play" aria-label="控件试用">
-      <div class="workbench">
-        <form id="playground" class="specimen">
-          <div>
-            <h2>按钮</h2>
-            <div class="row">
-              <button type="button" class="xq-button primary" id="open-dialog"><span data-glyph="plus"></span>新建标签</button>
-              <button type="button" class="xq-button" id="edit-label">编辑</button>
-              <button type="reset" class="xq-button ghost">重置</button>
-              <button type="button" class="xq-button" disabled>已禁用</button>
-            </div>
-          </div>
-          <div>
-            <h2>输入与选择</h2>
-            <div class="two-fields">
-              <label>标签名称<input class="xq-input" name="caption" value="下午茶" placeholder="输入标签名称" maxlength="16"></label>
-              <label>图标<select class="xq-select" name="symbol">
-                <option value="heart">爱心</option><option value="star">星星</option>
-                <option value="bell">铃铛</option><option value="check">对勾</option>
-              </select></label>
-            </div>
-          </div>
-          <div>
-            <h2>单选、复选与开关</h2>
-            <div class="row choices">
-              <div class="row" role="group" aria-label="标签尺寸">
-                <label><input class="xq-check" type="radio" name="scale" value="small">小</label>
-                <label><input class="xq-check" type="radio" name="scale" value="medium" checked>中</label>
-                <label><input class="xq-check" type="radio" name="scale" value="large">大</label>
-              </div>
-              <label><input class="xq-check" type="checkbox" name="withIcon" checked>显示图标</label>
-              <label><input class="xq-check" type="checkbox" role="switch" name="bordered" checked>描边</label>
-            </div>
-          </div>
-          <div>
-            <h2>标签预览</h2>
-            <div class="row" id="tags" aria-live="polite"><span id="live-tag"></span><span id="added-tags"></span></div>
-          </div>
-        </form>
-        <aside class="swatches">
-          <div class="identity">
-            <img class="bloom" src="icons/bloom.svg" width="64" height="64" alt="">
-            <div><h2 id="palette-title"></h2><a href="#docs">查看规范 ↗</a></div>
-          </div>
-          <div class="ramp" aria-label="品牌色阶"></div>
-          <div id="colors"></div>
-          <a class="download" href="studio/controls.css" download>下载组件样式 <span>controls.css ↓</span></a>
-        </aside>
-      </div>
-      <dialog aria-labelledby="dialog-title" class="xq-dialog">
-        <form method="dialog">
-          <h2 id="dialog-title">新建标签</h2>
-          <label>标签名称<input class="xq-input" name="newLabel" placeholder="输入标签名称" maxlength="16" required autofocus></label>
-          <div class="row">
-            <button type="button" class="xq-button" id="cancel">取消</button>
-            <button class="xq-button primary" value="add">添加</button>
-          </div>
-        </form>
-      </dialog>
-    </section>
-    <section id="themes" aria-label="主题样张">
-      <div class="sheet">
-        <div class="stage">
-          <div class="paper">
-            <small>Collection</small>
-            <h2>随手逛逛</h2>
-            <label class="field"><span id="lens"></span><input placeholder="搜网站或用途" aria-label="搜索收藏" type="search"></label>
-          </div>
-          <div id="matches" aria-live="polite"></div>
-        </div>
-        <div class="palette">
-          <div class="line"><h2 id="name"></h2><a href="#docs">查看规范 ↗</a></div>
-          <div id="roles"></div>
-        </div>
-      </div>
-      <div id="groups">
-        <div id="featured"></div>
-      </div>
-    </section>
-    <section id="icons" hidden aria-label="图标样张">
+
+    <section id="icons" hidden aria-label="图标库">
       <div class="line filters">
-        <input type="search" id="search" placeholder="搜索名称或 ID" aria-label="搜索图标">
+        <input type="search" id="search" placeholder="搜索图标名称或 ID" aria-label="搜索图标">
         <select id="style" aria-label="基础图标形态"><option value="">跟随主题</option><option value="outline">线性</option><option value="hand-drawn">手绘</option><option value="filled">实心</option></select>
         <select id="size" aria-label="图标尺寸"></select>
       </div>
       <div id="result"></div>
-      <div class="line snippet"><span id="notice" role="status">点选图标，获取引用代码</span><input id="snippet" aria-label="图标引用代码" readonly><button id="copy">复制</button></div>
-    </section>
-    <section id="docs" hidden aria-label="交付规范">
-      <div id="files"></div>
-      <h2>Token 对比度</h2>
-      <table><thead><tr><th>用途</th><th>浅色</th><th>深色</th><th>下限</th></tr></thead><tbody></tbody></table>
-      <div id="adjusted"></div>
-      <h2>组件形态</h2><div id="variants"></div>
+      <div class="line snippet"><span id="notice" role="status">点选任意图标，获取引用代码</span><input id="snippet" aria-label="图标引用代码" readonly><button id="copy" type="button">复制</button></div>
     </section>
   </main>
+
+  <footer class="wrap studio-footer">
+    <span id="footer-copy">小晴 UI · 晴蓝水彩与暖纸阁楼共用视觉语法</span>
+    <span class="footer-palette-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </footer>
 </body>
 </html>

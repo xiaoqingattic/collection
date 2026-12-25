@@ -2,18 +2,45 @@
 const {library,manifest,samples,sprites} = window.catalog;
 const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
-const entries = library.themes;
+const entries = library.themes.filter(t => !t.hidden);
 const icons = manifest.icons;
 const grouped = (list,prop) => [...new Set(list.map(item=>item[prop]))];
 const resolveIcon = key => icons.find(i=>i.id===key);
 const initial = new URLSearchParams(location.search).get('templateId');
-let active = entries.find(t=>t.id===initial) || entries.find(t=>t.id===library.defaultTheme);
-const sites = [
-  {id:'sun', name:'小晴的阁楼', hint:'翻手帐、读故事，玩小游戏', href:'https://xiaoqingattic.github.io/'},
-  {id:'site-star', name:'Godly', hint:'逛逛大胆的实验网页', href:'https://godly.website/'},
-  {id:'portfolio', name:'Behance', hint:'看品牌从标志到包装的设计', href:'https://www.behance.net/'},
-  {id:'ball', name:'Dribbble', hint:'找卡片、按钮的设计灵感', href:'https://dribbble.com/'},
-];
+let active = entries.find(t=>t.id===initial) || entries.find(t=>t.id===library.defaultTheme) || entries[0];
+
+const THEME_META = {
+  blue: {
+    eyebrow: 'XIAOQING UI · GALLERY',
+    brandSub: '晴空画室',
+    sub: '清透留白、1px 细线边框与方案 A 语义色，把晴空水彩收进每一枚界面零件。',
+    swatches: ['晴空蓝', '晴空青', '雾紫云', '青瓷浅'],
+    footer: '小晴 UI · 晴蓝水彩清透画廊 · 与 Collection 共用视觉语法',
+  },
+  attic: {
+    eyebrow: 'XIAOQING’S ATTIC',
+    brandSub: '暖纸手帐',
+    sub: '暖暖的宣纸、浅豆绿与暖杏桃无框色块，完全按小晴的阁楼手帐规范呈现组件。',
+    swatches: ['松墨绿', '暖杏黄', '陶土褐', '暖杏桃'],
+    footer: '小晴 UI · 暖纸阁楼手帐界面 · 与小晴的阁楼共用视觉语法',
+  },
+};
+
+const HERO_COPY = {
+  '#components': {
+    sub: () => THEME_META[active.key]?.sub || active.tagline || '在统一的纸墨、色阶与组件语法里，浏览每一枚可交互零件。',
+    placeholder: '搜索按钮、标签、卡片、表单或设计令牌…',
+    search: true,
+    chips: [['all','全部'], ['0','按钮'], ['1','标签'], ['5','图标'], ['6','表单'], ['7','卡片'], ['9','对话框']],
+  },
+  '#icons': {
+    sub: () => '线性、手绘与实心标识排成图录，轻点任意一枚即可带走引用代码。',
+    placeholder: '搜索图标名称、分类或英文 ID…',
+    search: true,
+    chips: [['','全部'], ['基础','基础'], ['界面','界面'], ['网站','网站'], ['标识','标识']],
+  },
+};
+
 if (location.pathname.includes('/ui/') && location.protocol!=='file:') $('#back').hidden = false;
 let selectedIcon;
 const kebab = key => key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()).replaceAll('.','-');
@@ -33,150 +60,195 @@ for (const [path,source] of Object.entries(sprites)) {
     document.body.prepend(node);
   }
 }
+
 function icon(item,size=20,copy=false,style=iconStyle()) {
-  const href = item.href || item.variants[style];
+  if (!item) return '';
+  const href = item.href || item.variants[style] || item.variants.outline;
   const dim = `width="${size}" height="${size}"`;
   if (!href.includes('#')) return `<img src="${href}" ${dim} alt="">`;
   const line = item.group==='界面' ? ' stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"' : '';
   return `<svg viewBox="${item.box}" ${dim} aria-hidden="true"${line}><use href="${copy?href:'#'+href}"/></svg>`;
 }
 const ui = id => icon(resolveIcon(id),20,false,document.body.dataset.compIconStyle);
-const picker = $('#choose-theme');
-for (const entry of entries) picker.add(new Option(entry.name,entry.id));
-picker.onchange = ()=>chooseTheme(picker.value);
 
-const form = $('#playground');
-const dialog = $('.xq-dialog');
-const fields = form.elements;
-function tag(text) {
-  const node = document.createElement('span');
-  node.className = 'xq-tag';
-  node.dataset.size = fields.scale.value;
-  node.dataset.bordered = fields.bordered.checked;
-  if (fields.withIcon.checked) node.innerHTML = ui(fields.symbol.value);
-  node.append(document.createTextNode(text));
-  return node;
+function themeAccents(entry) {
+  if (Array.isArray(entry.accents) && entry.accents.length >= 4) return entry.accents.slice(0, 4);
+  const c = entry.colors[root.dataset.theme] || entry.colors.light;
+  return [c[0], c[1], c[2], c[4]];
 }
-function previewTag() {
-  $('#live-tag').replaceChildren(tag(fields.caption.value.trim() || '未命名'));
-}
-form.onsubmit = e=>e.preventDefault();
-form.oninput = previewTag;
-form.onreset = ()=>{
-  $('#added-tags').replaceChildren();
-  queueMicrotask(previewTag);
-};
-$('#edit-label').onclick = ()=>{
-  fields.caption.focus();
-  fields.caption.select();
-};
-$('#open-dialog').onclick = ()=>{
-  dialog.querySelector('form').reset();
-  dialog.querySelector('input').setCustomValidity('');
-  dialog.showModal();
-};
-$('#cancel').onclick = ()=>dialog.close();
-dialog.querySelector('form').onsubmit = e=>{
-  const field = e.target.elements.newLabel;
-  if (!field.value.trim()) {
-    e.preventDefault();
-    field.setCustomValidity('请输入标签名称');
-    field.reportValidity();
-    return;
-  }
-  $('#added-tags').append(tag(field.value.trim()));
-};
-dialog.querySelector('input').oninput = e=>e.target.setCustomValidity('');
 
-function updateControls(computed) {
-  picker.value = active.id;
-  $('#palette-title').textContent = active.name;
-  $('.ramp').replaceChildren();
-  for (const step of [50,100,200,300,400,500,600,700,800,900]) {
-    const color = computed.getPropertyValue('--ref-color-brand-'+step).trim();
-    const cell = document.createElement('span');
-    cell.style.backgroundColor = color;
-    cell.title = step+' · '+color;
-    $('.ramp').append(cell);
-  }
-  for (const slot of document.querySelectorAll('[data-glyph]')) slot.innerHTML = ui(slot.dataset.glyph);
-  previewTag();
+// ── 右上角一键主题切换器（两套直接切换，无需多余下拉） ──
+const switcher = $('#palette-switcher');
+function renderPaletteSwitcher() {
+  switcher.innerHTML = entries.map(entry => {
+    const drops = themeAccents(entry).slice(0, 3);
+    const activeNow = entry === active;
+    return `<button type="button" class="palette-btn" data-theme-pick="${entry.id}" aria-pressed="${activeNow}">
+      <span class="drops" aria-hidden="true">${drops.map(h=>`<i style="background:${h}"></i>`).join('')}</span>
+      <span>${safe(entry.name)}</span>
+    </button>`;
+  }).join('');
 }
+switcher.onclick = e => {
+  const btn = e.target.closest('[data-theme-pick]');
+  if (!btn || btn.dataset.themePick === active.id) return;
+  chooseTheme(btn.dataset.themePick);
+};
+
+// ── Hero 四色情绪板（支持点选复制） ──
+let toastTimer;
+function renderHeroSwatches() {
+  const accents = themeAccents(active);
+  const names = THEME_META[active.key]?.swatches || ['主色', '副色', '浅调', '点缀'];
+  $('#palette-card-title').textContent = active.name + ' · 情绪板';
+  $('#hero-swatches').innerHTML = accents.map((hex, i) =>
+    `<button type="button" class="swatch-pill" data-copy-hex="${hex}" title="复制 ${hex}">
+      <i style="background:${hex}"></i>
+      <b>${names[i]}</b>
+      <code>${hex.toUpperCase()}</code>
+    </button>`
+  ).join('');
+}
+$('#hero-swatches').onclick = async e => {
+  const pill = e.target.closest('[data-copy-hex]');
+  if (!pill) return;
+  const hex = pill.dataset.copyHex.toUpperCase();
+  try { await navigator.clipboard.writeText(hex); } catch { /* ignore */ }
+  const toast = $('#swatch-toast');
+  toast.textContent = '已复制 ' + hex;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.textContent = '点色块复制色值'; }, 1800);
+};
+
+// ── Hero 快捷搜索与胶囊筛选 ──
+const heroSearch = $('#hero-search');
+const heroClear = $('#hero-clear');
+const heroChips = $('#hero-chips');
+
+function currentHash() {
+  const links = [...document.querySelectorAll('nav a')];
+  return (links.find(a => a.hash === location.hash) || links[0]).hash;
+}
+
+function syncHeroChips() {
+  const hash = currentHash();
+  const cfg = HERO_COPY[hash] || HERO_COPY['#components'];
+  heroChips.innerHTML = cfg.chips.map(([val, label]) => {
+    const pressed = hash === '#components'
+      ? val === activeCategory
+      : hash === '#icons'
+        ? val === $('#search').value.trim()
+        : false;
+    return `<button type="button" class="hero-chip" data-chip="${val}" aria-pressed="${pressed}">${label}</button>`;
+  }).join('');
+}
+
+function updateHeroForSection(hash) {
+  const cfg = HERO_COPY[hash] || HERO_COPY['#components'];
+  $('#hero-subtitle').textContent = typeof cfg.sub === 'function' ? cfg.sub() : cfg.sub;
+  $('#hero-search-wrap').hidden = !cfg.search;
+  heroSearch.placeholder = cfg.placeholder;
+  if (hash === '#components') {
+    heroSearch.value = componentQuery;
+  } else if (hash === '#icons') {
+    heroSearch.value = $('#search').value;
+  } else {
+    heroSearch.value = '';
+  }
+  heroClear.hidden = !heroSearch.value;
+  syncHeroChips();
+}
+
+heroSearch.oninput = () => {
+  const val = heroSearch.value;
+  heroClear.hidden = !val;
+  const hash = currentHash();
+  if (hash === '#components') {
+    setComponentSearch(val, activeCategory);
+  } else if (hash === '#icons') {
+    $('#search').value = val;
+    renderIcons();
+    syncHeroChips();
+  }
+};
+heroClear.onclick = () => {
+  heroSearch.value = '';
+  heroClear.hidden = true;
+  heroSearch.dispatchEvent(new Event('input'));
+  heroSearch.focus();
+};
+heroChips.onclick = e => {
+  const chip = e.target.closest('[data-chip]');
+  if (!chip) return;
+  const hash = currentHash();
+  const val = chip.dataset.chip;
+  if (hash === '#components') {
+    setComponentSearch(heroSearch.value, val);
+    syncHeroChips();
+  } else if (hash === '#icons') {
+    heroSearch.value = val;
+    $('#search').value = val;
+    heroClear.hidden = !val;
+    renderIcons();
+    syncHeroChips();
+  }
+};
 
 const blooms = [];
 function apply() {
   const css = samples[active.id];
   $('#tokens').textContent = css.tokens+'\n'+css.density;
+  root.dataset.scene = active.key || 'blue';
+  root.dataset.density = active.density || 'cozy';
+  const accents = themeAccents(active);
+  accents.forEach((hex, idx) => root.style.setProperty(`--hero-c${idx + 1}`, hex));
   const computed = getComputedStyle(root);
   for (const slot of library.slots) {
     const key = 'comp-'+kebab(slot);
     document.body.setAttribute('data-'+key,computed.getPropertyValue('--'+key).trim());
   }
-  $('#mode').innerHTML = dark() ? icon(resolveIcon('sun'),22) : '<span aria-hidden="true">◐</span>' ;
+  $('#mode').innerHTML = dark() ? icon(resolveIcon('sun'),20) : '<span aria-hidden="true">◐</span>';
   $('#mode').setAttribute('aria-label',dark()?'切换到浅色':'切换到深色');
   for (const recolor of blooms) recolor();
-  updateControls(computed);
-  $('#name').textContent = active.name;
+  renderPaletteSwitcher();
+  renderHeroSwatches();
+  const meta = THEME_META[active.key] || THEME_META.blue;
+  $('#hero-eyebrow-label').textContent = meta.eyebrow;
+  $('#brand-sub').textContent = meta.brandSub;
+  $('#footer-copy').textContent = meta.footer;
+  $('#attic-art').hidden = active.key !== 'attic';
+  const hash = currentHash();
+  const cfg = HERO_COPY[hash] || HERO_COPY['#components'];
+  $('#hero-subtitle').textContent = typeof cfg.sub === 'function' ? cfg.sub() : cfg.sub;
+  $('#hero-theme-badge').textContent = active.name;
   document.title = active.name+' · '+$('h1').textContent+' · 小晴 UI';
-  $('#current').textContent = location.hash==='#icons' ? icons.length+' 枚' : location.hash==='#docs' ? active.name : $('#themes').hidden ? '' : entries.length+' 套';
-  $('#lens').innerHTML = ui('search');
-  showSample();
-  const roles = ['color-brand-primary','color-brand-primary-soft','surface-page','surface-raised','text-default','text-muted'];
-  $('#roles').innerHTML = roles.map((key,i)=>{
-    const color = computed.getPropertyValue('--sys-'+key).trim();
-    return `<div><i style="background:${color}"></i><span>${['主色','浅强调','页面','面板','正文','辅助文字'][i]}</span><code>${color}</code></div>`;
-  }).join('');
-  $('#colors').innerHTML = $('#roles').innerHTML;
+  $('#current').textContent = hash==='#icons' ? icons.length+' 枚' : groups.length+' 组';
+  $('#hero-lens').innerHTML = ui('search');
   root.style.setProperty('--site-ink',active.colors[root.dataset.theme][0]);
   root.style.setProperty('--site-page',active.colors[root.dataset.theme][2]);
-  renderThemes();
   refreshStudio();
   if (!$('#icons').hidden) renderIcons();
-  if (!$('#docs').hidden) renderDocs();
 }
-function showSample() {
-  const query = $('.field input').value.toLowerCase().trim();
-  const matches = sites.filter(site=>[site.name,site.href,site.hint].join(' ').toLowerCase().includes(query));
-  $('#matches').innerHTML = matches.map(site=>
-    `<a href="${site.href}" target="_blank" rel="noreferrer">
-      ${icon(resolveIcon(site.id),42)}
-      <span><b>${site.name}</b><small>${site.hint}</small></span>
-    </a>`).join('') || '<p>没有匹配的网站</p>';
-}
-$('.field input').oninput = showSample;
+
 $('#mode').onclick = () => {
   root.dataset.theme = dark()?'light':'dark';
   apply();
 };
-$('#density').onchange = e=>{ root.dataset.density=e.target.value; apply() };
 
-function renderThemes() {
-  root.dataset.scene = active.key || 'baseline';
-  $('#featured').innerHTML = entries.map(t=>{
-    const colors = t.colors[root.dataset.theme];
-    const chips = [0,1,2,4].map(i=>`<i style="background:${colors[i]}"></i>`).join('');
-    return `<button class="choice" data-scene="${t.key || 'baseline'}" data-id="${t.id}" aria-pressed="${t===active}">
-      <span class="landscape" style="--site-ink:${colors[0]};--site-page:${colors[2]}" aria-hidden="true"></span>
-      <span class="caption">${safe(t.name)}<span class="samples">${chips}</span></span>
-      ${t===active?'<span class="selected">'+ui('check')+'</span>':''}
-    </button>`;
-  }).join('');
-}
-$('#groups').onclick = e=>{
-  const target = e.target.closest('[data-id]');
-  if (!target) return;
-  chooseTheme(target.dataset.id);
-  const replacement = $('[data-id="'+active.id+'"]');
-  replacement.focus({preventScroll:true});
-  if (matchMedia('(max-width: 900px)').matches) window.scrollTo(0,0);
-};
 function chooseTheme(id) {
-  active = entries.find(t=>t.id===id);
+  const next = entries.find(t=>t.id===id);
+  if (!next) return;
+  active = next;
   const address = new URL(location.href);
   address.searchParams.set('templateId',active.id);
   history.replaceState(null,'',address);
-  apply();
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.startViewTransition(() => apply());
+  } else {
+    apply();
+  }
 }
+
 function renderIcons() {
   const query = $('#search').value.toLowerCase().trim();
   const size = Number($('#size').value);
@@ -184,21 +256,29 @@ function renderIcons() {
   $('#current').textContent = matches.length+' 枚';
   $('#result').innerHTML = grouped(matches,'group').map(group=>{
     const items = matches.filter(item=>item.group===group).map(item=>
-      `<button data-icon="${item.id}" aria-pressed="${item===selectedIcon}">${icon(item,size)}<span>${safe(item.label)}</span></button>`);
+      `<button type="button" data-icon="${item.id}" aria-pressed="${item===selectedIcon}">${icon(item,size)}<span>${safe(item.label)}</span></button>`);
     return `<h2>${group}</h2><div class="glyphs">${items.join('')}</div>`;
   }).join('') || '<p>没有匹配的图标</p>';
   $('#snippet').value = selectedIcon ? icon(selectedIcon,size,true) : '';
   $('#copy').disabled = !selectedIcon;
-  $('#notice').textContent = selectedIcon?.id || '点选图标，获取引用代码';
+  $('#notice').textContent = selectedIcon?.id || '点选任意图标，获取引用代码';
 }
 for (const n of Object.values(manifest.sizes)) $('#size').add(new Option(n+' px',n,false,n===20));
-$('#search').oninput = $('#style').onchange = $('#size').onchange = renderIcons;
+$('#search').oninput = () => {
+  if (currentHash() === '#icons') {
+    heroSearch.value = $('#search').value;
+    heroClear.hidden = !heroSearch.value;
+    syncHeroChips();
+  }
+  renderIcons();
+};
+$('#style').onchange = $('#size').onchange = renderIcons;
 $('#result').onclick = e=>{
   const button = e.target.closest('[data-icon]');
   if (!button) return;
   selectedIcon = resolveIcon(button.dataset.icon);
   renderIcons();
-  $('[data-icon="'+selectedIcon.id+'"]').focus({preventScroll:true});
+  $('[data-icon="'+selectedIcon.id+'"]')?.focus({preventScroll:true});
 };
 $('#copy').onclick = async()=>{
   try {
@@ -209,17 +289,7 @@ $('#copy').onclick = async()=>{
     $('#notice').textContent = '已选中代码，请手动复制';
   }
 };
-function renderDocs() {
-  const labels = {controls:'基础组件样式',design:'设计规则书',tokens:'明暗主题变量',density:'密度变量',rulebook:'结构化规则'};
-  $('#files').innerHTML = Object.entries({...active.files, controls:'studio/controls.css'}).map(([key,path])=>
-    `<a download href="${path}"><b>${labels[key]} ↓</b><code>${path.split('/').pop()}</code></a>`).join('');
-  $('#docs tbody').innerHTML = active.checks.filter(c=>c.mode==='light').map(c=>{
-    const other = active.checks.find(d=>d.name===c.name && d.mode==='dark');
-    return `<tr><td>${c.name}</td><td>${c.ratio.toFixed(2)}</td><td>${other.ratio.toFixed(2)}</td><td>${c.min}</td></tr>`;
-  }).join('');
-  $('#adjusted').innerHTML = active.adjustments.map(a=>`<p>${a.mode} · ${a.token}　${a.from} → ${a.to}　${a.before} → ${a.after}</p>`).join('');
-  $('#variants').innerHTML = Object.entries(active.variants).map(([k,v])=>`<div><code>${k}</code><b>${v}</b></div>`).join('');
-}
+
 function navigate() {
   const links = [...document.querySelectorAll('nav a')];
   const link = links.find(a=>a.hash===location.hash) || links[0];
@@ -228,8 +298,7 @@ function navigate() {
     $(a.hash).hidden = a!==link;
   }
   $('h1').textContent = link.textContent;
-  picker.hidden = ['#themes','#icons','#docs'].includes(link.hash);
-  if (dialog.open) dialog.close();
+  updateHeroForSection(link.hash);
   apply();
   window.scrollTo(0,0);
 }

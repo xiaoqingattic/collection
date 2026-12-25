@@ -20,11 +20,348 @@ var XqStudio = (() => {
   // src/gallery.ts
   var gallery_exports = {};
   __export(gallery_exports, {
+    filter: () => filter,
     update: () => update
   });
 
   // src/styles/base.css
-  var base_default = "/* Preview Sandbox base reset — 真实 tokens.css 由 Phase 7 E 脚手架生成时注入 */\n\n*, *::before, *::after { box-sizing: border-box; }\nhtml, body { margin: 0; padding: 0; height: 100%; }\nbody {\n  font-family: var(--font-family-sans, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', sans-serif);\n  background: #ffffff;\n  color: #1a1a1a;\n  -webkit-font-smoothing: antialiased;\n}\nbody[data-theme='dark'] {\n  background: #121318;\n  color: #f4f4f6;\n}\n#app { min-height: 100%; }\n/* density 乘数占位，P7-B / P7-C 组件 & demo 页会覆写具体实现 */\nbody[data-density='compact']     { --density-scale: 0.875; }\nbody[data-density='cozy']        { --density-scale: 1;     }\nbody[data-density='comfortable'] { --density-scale: 1.125; }\n\n/*\n * v1 → v2 token 名称兼容层\n *\n * sandbox 组件是用 v1 变量名（--color-*, --radius-*, --font-size-*）实现的；\n * 主应用注入的 tokens.css 则是 renderV2 输出的 v2 名（--ref-color-*,\n * --ref-radius-*, --ref-font-*-size）。没有这个 alias 块时，所有 var(--color-*)\n * 都会走硬编码 fallback，导致不同模板看上去一模一样。\n *\n * 规则：v1 名 fallback 到 v2 名，再 fallback 到默认色 —— 这样即使 tokens.css\n * 没加载成功，sandbox 仍能显示基线样式。\n */\n:root {\n  /* brand */\n  --color-brand-50: var(--sys-color-brand-primary-soft);\n  --color-brand-100: var(--ref-color-brand-100, #e2e8ff);\n  --color-brand-200: var(--ref-color-brand-200, #c5d0ff);\n  --color-brand-300: var(--ref-color-brand-300, #9aadff);\n  --color-brand-400: var(--ref-color-brand-400, #738df5);\n  --color-brand-500: var(--comp-button-primary-bg);\n  --color-brand-600: var(--sys-text-link);\n  --color-brand-700: var(--sys-text-link);\n  --color-brand-800: var(--ref-color-brand-800, #2f47a8);\n  --color-brand-900: var(--ref-color-brand-900, #1f2e70);\n  /* neutral */\n  --color-neutral-50: var(--sys-surface-page);\n  --color-neutral-100: var(--sys-surface-sunken);\n  --color-neutral-200: var(--sys-border-subtle);\n  --color-neutral-300: var(--sys-border-subtle);\n  --color-neutral-400: var(--sys-border-strong);\n  --color-neutral-500: var(--sys-text-muted);\n  --color-neutral-600: var(--sys-text-muted);\n  --color-neutral-700: var(--sys-text-default);\n  --color-neutral-800: var(--sys-text-default);\n  --color-neutral-900: var(--sys-text-default);\n  /* success / warning / danger / info */\n  --color-success-50:  var(--ref-color-success-50,  #ecfdf3);\n  --color-success-200: var(--ref-color-success-200, #a6f4c5);\n  --color-success-700: var(--ref-color-success-700, #027a48);\n  --color-success-800: var(--ref-color-success-800, #05603a);\n  --color-warning-50:  var(--ref-color-warning-50,  #fef6e7);\n  --color-warning-200: var(--ref-color-warning-200, #fcd9a2);\n  --color-warning-700: var(--ref-color-warning-700, #b54708);\n  --color-warning-800: var(--ref-color-warning-800, #93370d);\n  --color-danger-50:  var(--ref-color-danger-50,  #fdecea);\n  --color-danger-100: var(--ref-color-danger-100, #fad5d0);\n  --color-danger-200: var(--ref-color-danger-200, #f5b0a6);\n  --color-danger-500: var(--ref-color-danger-500, #c95a49);\n  --color-danger-600: var(--ref-color-danger-600, #b64734);\n  --color-danger-700: var(--ref-color-danger-700, #9f3524);\n  --color-danger-800: var(--ref-color-danger-800, #7b2618);\n  --color-info-50:  var(--ref-color-info-50,  #eff8ff);\n  --color-info-200: var(--ref-color-info-200, #b2ddff);\n  --color-info-800: var(--ref-color-info-800, #0a5394);\n  /* radius */\n  --radius-sm: var(--ref-radius-sm, 8px);\n  --radius-md: var(--ref-radius-md, 12px);\n  --radius-lg: var(--ref-radius-lg, 16px);\n  /* font-size */\n  --font-size-caption: var(--ref-font-caption-size, 0.75rem);\n  --font-size-label:   var(--ref-font-label-size,   0.875rem);\n  --font-size-body:    var(--ref-font-body-size,    0.9375rem);\n  --font-size-title:   var(--ref-font-title-size,   1.25rem);\n}\n\n/* ── comp.focus.ringStyle：全局聚焦圈分支 ── */\nbody[data-comp-focus-ring-style='dashed'] *:focus-visible {\n  outline-style: dashed !important;\n}\nbody[data-comp-focus-ring-style='glow'] *:focus-visible {\n  outline: none !important;\n  box-shadow: 0 0 0 3px var(--color-warning-200, #fcd9a2),\n              0 0 12px 2px var(--color-warning-200, #fcd9a2);\n}\n\n/* ── pattern 层：页面背景 / 分割线 / 角落装饰 ── */\nbody {\n  background: var(--pattern-bg-page, #ffffff);\n}\nbody[data-theme='dark'] {\n  background: var(--pattern-bg-page, #121318);\n}\n/* 分割线默认优先采用 pattern.divider.default，未声明时走 none（组件自己维持原 border） */\n:root { --sandbox-divider: var(--pattern-divider-default, none); }\n:root { --sandbox-divider-strong: var(--pattern-divider-strong, none); }\n\nbody,body[data-theme='dark'] {\n  background:var(--sys-surface-page);\n  color:var(--sys-text-default);\n}\nhtml { font-size:calc(100% * var(--density-font-scale,1)); }\nbody .cx-page { min-height:auto; padding:var(--ref-space-5); gap:var(--ref-space-6); }\n.cx-section__heading { flex-wrap:wrap; }\n.cx-section__title { white-space:nowrap; }\n.cx-grid-2 > * { min-width:0; }\nbody .cx-section { gap:var(--ref-space-4); }\nbody .cx-section__title { font-size:1.05rem; }\nbody .cx-section__hint { font-size:.84rem; }\nbody .cx-row, body .cx-stack { gap:var(--ref-space-3); }\nbody .app-button--primary { color:var(--comp-button-primary-text); }\nbody .app-modal, body .app-card--surface, body .login-card,\nbody .app-input, body .dash-sidebar { background:var(--sys-surface-raised); color:var(--sys-text-default); }\ndialog { padding:0; border:0; border-radius:var(--radius-lg); background:transparent; width:min(440px,95%); }\ndialog .app-modal-stage { padding:0; background:transparent; border:0; min-height:0; }\ndialog .app-modal-stage__backdrop { display:none; }\nbody .cx-section > .app-button { align-self:flex-start; }\ndialog::backdrop { background:var(--sys-surface-overlay); }\n@media(max-width:600px) {\n  body .cx-grid-2 { grid-template-columns:1fr; }\n  body .cx-page { padding:16px; }\n  body .cx-section__heading { gap:5px; }\n  body .cx-icon-grid { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); }\n  body .cx-space-demo { overflow:auto; }\n}\n\nbody .app-button--md { padding:var(--comp-button-padding-y) var(--comp-button-padding-x); }\nbody { font-size:var(--ref-font-body-size); }\nbody .cx-section { scroll-margin-top:16px; }\nbody .cx-section summary { font-size:.8rem; cursor:pointer; color:var(--sys-text-link); }\nbody .cx-section pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--sys-surface-raised); padding:16px; border-radius:var(--radius-sm); }\nbody .app-tooltip { margin-inline-start:min(26vw,130px); }\n";
+  var base_default = `/* Preview Sandbox base styles — 统一规范驱动的画廊展陈质感 */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+:root {
+  --font-song: var(--font-family-serif, "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif);
+  --font-pen: var(--font-family-hand, "Kaiti SC", "STKaiti", "KaiTi", var(--font-song));
+  /* v1 → v2 token 名称兼容层 */
+  --color-brand-50: var(--sys-color-brand-primary-soft);
+  --color-brand-100: var(--ref-color-brand-100);
+  --color-brand-200: var(--ref-color-brand-200);
+  --color-brand-300: var(--ref-color-brand-300);
+  --color-brand-400: var(--ref-color-brand-400);
+  --color-brand-500: var(--comp-button-primary-bg);
+  --color-brand-600: var(--sys-text-link);
+  --color-brand-700: var(--sys-text-link);
+  --color-brand-800: var(--ref-color-brand-800);
+  --color-brand-900: var(--ref-color-brand-900);
+  /* neutral */
+  --color-neutral-50: var(--sys-surface-page);
+  --color-neutral-100: var(--sys-surface-sunken);
+  --color-neutral-200: var(--sys-border-subtle);
+  --color-neutral-300: var(--sys-border-subtle);
+  --color-neutral-400: var(--sys-border-strong);
+  --color-neutral-500: var(--sys-text-muted);
+  --color-neutral-600: var(--sys-text-muted);
+  --color-neutral-700: var(--sys-text-default);
+  --color-neutral-800: var(--sys-text-default);
+  --color-neutral-900: var(--sys-text-default);
+  /* success / warning / danger / info */
+  --color-success-50:  var(--ref-color-success-50,  #e6f8f4);
+  --color-success-100: var(--ref-color-success-100, #ccf1e9);
+  --color-success-200: var(--ref-color-success-200, #9be3d5);
+  --color-success-500: var(--ref-color-success-500, #1b9b87);
+  --color-success-600: var(--ref-color-success-600, #12796a);
+  --color-success-700: var(--ref-color-success-700, #0f5c52);
+  --color-success-800: var(--ref-color-success-800, #103531);
+  --color-warning-50:  var(--ref-color-warning-50,  #fff7e5);
+  --color-warning-100: var(--ref-color-warning-100, #ffedc2);
+  --color-warning-200: var(--ref-color-warning-200, #fdd98a);
+  --color-warning-500: var(--ref-color-warning-500, #d98a1c);
+  --color-warning-600: var(--ref-color-warning-600, #9e5c06);
+  --color-warning-700: var(--ref-color-warning-700, #7a4607);
+  --color-warning-800: var(--ref-color-warning-800, #3d2a0d);
+  --color-danger-50:  var(--ref-color-danger-50,  #fff0f3);
+  --color-danger-100: var(--ref-color-danger-100, #ffdce4);
+  --color-danger-200: var(--ref-color-danger-200, #fdb8c8);
+  --color-danger-500: var(--ref-color-danger-500, #e24669);
+  --color-danger-600: var(--ref-color-danger-600, #c52e50);
+  --color-danger-700: var(--ref-color-danger-700, #9a223e);
+  --color-danger-800: var(--ref-color-danger-800, #451724);
+  --color-info-50:  var(--ref-color-info-50,  #e6f7fc);
+  --color-info-100: var(--ref-color-info-100, #cceef8);
+  --color-info-200: var(--ref-color-info-200, #99ddf2);
+  --color-info-500: var(--ref-color-info-500, #1f98bd);
+  --color-info-600: var(--ref-color-info-600, #0e7490);
+  --color-info-700: var(--ref-color-info-700, #0c5970);
+  --color-info-800: var(--ref-color-info-800, #113140);
+  /* radius */
+  --radius-sm: var(--ref-radius-sm, 8px);
+  --radius-md: var(--ref-radius-md, 12px);
+  --radius-lg: var(--ref-radius-lg, 16px);
+  /* font-size */
+  --font-size-caption: var(--ref-font-caption-size, 0.75rem);
+  --font-size-label:   var(--ref-font-label-size,   0.875rem);
+  --font-size-body:    var(--ref-font-body-size,    0.9375rem);
+  --font-size-title:   var(--ref-font-title-size,   1.25rem);
+  --sandbox-divider: var(--pattern-divider-default, none);
+  --sandbox-divider-strong: var(--pattern-divider-strong, none);
+}
+
+html { font-size: calc(100% * var(--density-font-scale, 1)); }
+body {
+  font-family: var(--font-family-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: var(--ref-font-body-size);
+  background: var(--sys-surface-page);
+  color: var(--sys-text-default);
+  -webkit-font-smoothing: antialiased;
+}
+body[data-page="components"] {
+  background: transparent;
+}
+body[data-density='compact']     { --density-scale: 0.875; }
+body[data-density='cozy']        { --density-scale: 1;     }
+body[data-density='comfortable'] { --density-scale: 1.125; }
+#app { min-height: 100%; }
+
+/* ── comp.focus.ringStyle ── */
+body[data-comp-focus-ring-style='dashed'] *:focus-visible { outline-style: dashed !important; }
+body[data-comp-focus-ring-style='glow'] *:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sys-border-focus) 36%, transparent),
+              0 0 14px 2px color-mix(in srgb, var(--sys-border-focus) 26%, transparent);
+}
+
+/* ── LottieFiles 风格画廊陈列栅格（组件展示） ── */
+body .cx-page {
+  min-height: auto;
+  padding: 6px 2px 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+body .cx-section {
+  position: relative;
+  background: var(--sys-surface-raised);
+  border: var(--ref-border-hairline) solid color-mix(in srgb, var(--sys-border-subtle) 85%, transparent);
+  border-radius: var(--comp-card-radius, 16px);
+  padding: 22px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 18px;
+  box-shadow: var(--comp-card-shadow);
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1),
+              box-shadow 220ms cubic-bezier(.22, 1, .36, 1),
+              border-color 220ms ease;
+}
+body .cx-section:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--sys-color-brand-primary) 34%, var(--sys-border-subtle));
+  box-shadow: var(--sys-shadow-overlay);
+}
+
+/* ── 暖纸阁楼（无四面边框暖色块 + 交替暖宣纸/浅豆绿/暖杏桃 + 顶置纸胶带 + 暖纸展台） ── */
+body[data-scene="attic"] .cx-page {
+  gap: 28px 24px;
+  padding-top: 14px;
+}
+body[data-scene="attic"] .cx-section {
+  border: 0;
+  border-radius: var(--ref-radius-sm);
+  background: var(--sys-surface-raised);
+  padding: 24px 22px 18px;
+  overflow: visible;
+}
+body[data-scene="attic"][data-theme="light"] .cx-section:nth-child(3n+2) {
+  background: var(--sys-color-brand-primary-soft);
+}
+body[data-scene="attic"][data-theme="light"] .cx-section:nth-child(3n) {
+  background: var(--ref-color-warning-50);
+}
+body[data-scene="attic"] .cx-section::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 86px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: repeating-linear-gradient(100deg, color-mix(in srgb, var(--sys-surface-raised) 22%, transparent) 1px 3px, transparent 3px 5px),
+    color-mix(in srgb, var(--ref-color-warning-300) 62%, transparent);
+  clip-path: polygon(0 0,100% 0,98% 22%,100% 44%,98% 66%,100% 84%,98% 100%,0 100%,2% 76%,0 56%,2% 38%,0 18%);
+  pointer-events: none;
+}
+body[data-scene="attic"] .cx-section:nth-child(even)::before {
+  transform: translateX(-50%) rotate(1.6deg);
+  background: repeating-linear-gradient(100deg, color-mix(in srgb, var(--sys-surface-raised) 22%, transparent) 1px 3px, transparent 3px 5px),
+    color-mix(in srgb, var(--sys-color-brand-primary) 28%, transparent);
+}
+body[data-scene="attic"] .cx-section__num {
+  border: 0;
+  border-radius: 4px 8px 5px 7px;
+  background: var(--sys-surface-sunken);
+  font-family: var(--font-pen);
+}
+body[data-scene="attic"] .cx-stage {
+  background-color: var(--sys-surface-page);
+  background-image: none;
+  border: 0;
+  border-radius: var(--ref-radius-xs);
+}
+body[data-scene="attic"] .cx-section summary {
+  border-radius: 4px 9px 5px 7px;
+  font-family: var(--font-pen);
+  font-size: .9rem;
+}
+body[data-scene="attic"] .app-card {
+  border: 0;
+  background: var(--sys-surface-raised);
+  box-shadow: var(--sys-shadow-item);
+}
+body[data-scene="attic"] .app-card--subtle {
+  background: var(--sys-surface-sunken);
+  box-shadow: none;
+}
+body[data-scene="attic"] .app-card--soft {
+  background: var(--sys-color-brand-primary-soft);
+  box-shadow: none;
+}
+body[data-scene="attic"] .app-button--primary {
+  border-radius: 28px 30px 27px 32px;
+  letter-spacing: .08em;
+}
+body[data-scene="attic"] .app-button--secondary {
+  border: 0;
+  border-radius: 4px 9px 5px 7px;
+  background: var(--sys-surface-sunken);
+}
+body .cx-section--wide { grid-column: 1 / -1; }
+body .cx-section[hidden] { display: none !important; }
+
+body .cx-section__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--sys-border-subtle) 90%, transparent);
+}
+.cx-section__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--ref-radius-pill);
+  font: 700 11px/1 var(--font-family-mono);
+  letter-spacing: .04em;
+  color: var(--sys-text-link);
+  background: var(--sys-color-brand-primary-soft);
+  border: 1px solid color-mix(in srgb, var(--sys-color-brand-primary) 18%, transparent);
+}
+body .cx-section__title {
+  font-family: var(--font-song);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  color: var(--sys-text-default);
+}
+body .cx-section__hint {
+  font-family: var(--font-pen);
+  font-size: .88rem;
+  color: var(--sys-text-muted);
+  margin-left: auto;
+}
+
+/* LottieFiles 风格画板展台区 */
+.cx-stage {
+  background-color: color-mix(in srgb, var(--sys-surface-page) 84%, var(--sys-surface-sunken));
+  background-image: radial-gradient(color-mix(in srgb, var(--sys-border-strong) 26%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid color-mix(in srgb, var(--sys-border-subtle) 65%, transparent);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+body[data-theme="dark"] .cx-stage {
+  background-color: color-mix(in srgb, var(--sys-surface-page) 78%, #000);
+  background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+}
+.cx-stage > .app-button { align-self: flex-start; }
+
+.cx-grid-2 > * { min-width: 0; }
+body .cx-row, body .cx-stack { gap: var(--ref-space-3); }
+body .app-button--primary { color: var(--comp-button-primary-text); }
+body .app-button--md { padding: var(--comp-button-padding-y) var(--comp-button-padding-x); }
+body .app-modal, body .app-card--surface, body .login-card,
+body .app-input, body .dash-sidebar { background: var(--sys-surface-raised); color: var(--sys-text-default); }
+
+/* 折叠代码示例条 */
+body .cx-section details {
+  border-top: 1px solid color-mix(in srgb, var(--sys-border-subtle) 65%, transparent);
+  padding-top: 12px;
+  margin-top: auto;
+}
+body .cx-section summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--sys-text-link);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sys-color-brand-primary-soft) 72%, transparent);
+  list-style: none;
+  transition: background 160ms ease, transform 160ms ease;
+}
+body .cx-section summary::-webkit-details-marker { display: none; }
+body .cx-section summary::before { content: "⟨/⟩"; font-family: ui-monospace, monospace; font-size: .75rem; opacity: .85; }
+body .cx-section summary:hover { background: var(--sys-color-brand-primary-soft); transform: translateY(-1px); }
+body .cx-section pre {
+  margin: 10px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--sys-surface-page);
+  border: 1px solid var(--sys-border-subtle);
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: .8rem;
+  line-height: 1.6;
+  color: var(--sys-text-default);
+}
+
+.cx-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 24px;
+  font: 18px/1.6 var(--font-pen);
+  color: var(--sys-text-muted);
+  background: var(--sys-surface-raised);
+  border: 1px dashed var(--sys-border-subtle);
+  border-radius: 22px;
+}
+
+/* 组件卡片与标题沿用统一宋体变量 */
+.app-card__title {
+  font-family: var(--font-song);
+  letter-spacing: .04em;
+}
+
+dialog { padding: 0; border: 0; border-radius: var(--radius-lg); background: transparent; width: min(440px, 95%); }
+dialog .app-modal-stage { padding: 0; background: transparent; border: 0; min-height: 0; }
+dialog .app-modal-stage__backdrop { display: none; }
+dialog::backdrop { background: var(--sys-surface-overlay); backdrop-filter: blur(4px); }
+body .app-tooltip { margin-inline-start: min(22vw, 110px); }
+
+@media (max-width: 960px) {
+  body .cx-page { grid-template-columns: 1fr; gap: 18px; }
+  body .cx-section__hint { margin-left: 0; width: 100%; }
+}
+@media (max-width: 600px) {
+  body .cx-grid-2 { grid-template-columns: 1fr; }
+  body .cx-page { padding: 4px 0 20px; gap: 14px; }
+  body .cx-section { padding: 16px; border-radius: 18px; }
+  .cx-stage { padding: 14px; border-radius: 14px; }
+  body .cx-icon-grid { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+  body .cx-space-demo { overflow: auto; }
+}
+`;
 
   // src/comp-tokens.ts
   var COMP_VARIANT_SLOTS = [
@@ -94,10 +431,14 @@ var XqStudio = (() => {
     .app-button--sm { padding: 6px 12px; }
     .app-button--md { padding: 8px 16px; }
     .app-button--primary {
-      background: var(--color-brand-500, #4f6df5); color: var(--comp-button-primary-text);
-      border-color: var(--color-brand-500, #4f6df5);
+      background: var(--color-brand-500, #c93636); color: var(--comp-button-primary-text);
+      border-color: var(--color-brand-500, #c93636);
     }
-    .app-button--primary:hover:not(:disabled) { background: var(--comp-button-primary-bg-hover); border-color: var(--comp-button-primary-bg-hover); }
+    .app-button--primary:hover:not(:disabled) {
+      background: var(--comp-button-primary-bg-hover);
+      border-color: var(--comp-button-primary-bg-hover);
+      transform: translateY(-1px);
+    }
     /*
      * secondary：默认底色取 neutral-200，比 pattern-bg-page 的 neutral-50
      * 至少深一档，避免按钮完全融进页面背景（动森配色下 neutral-100 与
@@ -357,11 +698,14 @@ var XqStudio = (() => {
     .app-card {
       border-radius: var(--radius-lg, 16px); overflow: hidden;
       border: 1px solid var(--color-neutral-200, #e7edf6);
-      background: var(--color-neutral-50, #f8faff);
-      box-shadow: 0 1px 2px rgba(20,27,39,0.05), 0 2px 6px rgba(20,27,39,0.06);
+      background: var(--sys-surface-raised, #ffffff);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--sys-text-default, #2b1b17) 5%, transparent);
     }
-    .app-card--subtle { background: var(--color-neutral-100, #eff3f9); box-shadow: none; }
-    .app-card--soft { background: rgba(79,109,245,0.04); border-color: rgba(79,109,245,0.15); }
+    .app-card--subtle { background: var(--color-neutral-100, #fff2e3); box-shadow: none; }
+    .app-card--soft {
+      background: color-mix(in srgb, var(--sys-color-brand-primary, #fa5c5c) 7%, var(--sys-surface-raised, #ffffff));
+      border-color: color-mix(in srgb, var(--sys-color-brand-primary, #fa5c5c) 24%, var(--sys-border-subtle, #f2dcc6));
+    }
     .app-card--overlay { background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     body[data-theme='dark'] .app-card { background: var(--sys-surface-raised); border-color: rgba(255,255,255,0.08); }
     body[data-theme='dark'] .app-card--subtle { background: rgba(255,255,255,0.04); }
@@ -1774,1459 +2118,56 @@ var XqStudio = (() => {
     container.appendChild(page);
   }
 
-  // src/pages/login.ts
-  var _stylesInjected12 = false;
-  function injectStyles12() {
-    if (_stylesInjected12) return;
-    _stylesInjected12 = true;
-    const s = document.createElement("style");
-    s.textContent = `
-    .login-page {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: var(--color-neutral-50, #f8faff); padding: 24px;
-    }
-    .login-card {
-      width: 100%; max-width: 420px;
-      background: var(--sys-surface-raised); border: 1px solid var(--color-neutral-200, #e7edf6);
-      border-radius: var(--radius-lg, 16px); padding: 40px;
-      box-shadow: 0 4px 24px rgba(20,27,39,0.08);
-    }
-    body[data-theme='dark'] .login-card { background: var(--sys-surface-raised); border-color: rgba(255,255,255,0.08); }
-    .login-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
-    .login-brand__logo {
-      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-      background: var(--color-brand-500, #4f6df5); display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 1rem; font-weight: 700;
-    }
-    .login-brand__name { font-size: 1.0625rem; font-weight: 700; color: var(--color-neutral-900, #141b27); }
-    .login-heading { font-size: 1.375rem; font-weight: 700; color: var(--color-neutral-900, #141b27); margin: 0 0 6px; }
-    .login-subheading { font-size: 0.875rem; color: var(--color-neutral-500, #7b8799); margin: 0 0 28px; }
-    .login-form { display: flex; flex-direction: column; gap: 16px; }
-    .login-form-meta {
-      display: flex; justify-content: space-between; align-items: center; margin-top: -4px;
-    }
-    .login-remember {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 0.875rem; color: var(--color-neutral-700, #516072); cursor: pointer;
-    }
-    .login-remember input[type=checkbox] {
-      width: 16px; height: 16px; border-radius: 4px;
-      accent-color: var(--color-brand-500, #4f6df5); cursor: pointer;
-    }
-    .login-forgot {
-      font-size: 0.875rem; color: var(--color-brand-600, #4562ea);
-      background: none; border: none; cursor: pointer; padding: 0; font-family: inherit;
-      text-decoration: none;
-    }
-    .login-forgot:hover { text-decoration: underline; }
-    .login-forgot:focus-visible {
-      outline: 3px solid var(--color-brand-300, #9aadff); outline-offset: 2px; border-radius: 4px;
-    }
-    .login-cta { margin-top: 4px; }
-    .login-cta .app-button { width: 100%; justify-content: center; padding: 11px 16px; font-size: 0.9375rem; }
-    .login-divider {
-      display: flex; align-items: center; gap: 12px; margin: 20px 0;
-      font-size: 0.75rem; color: var(--color-neutral-400, #a7b3c4);
-    }
-    .login-divider::before, .login-divider::after {
-      content: ''; flex: 1; height: 1px; background: var(--color-neutral-200, #e7edf6);
-    }
-    .login-sso .app-button { width: 100%; justify-content: center; }
-    .login-footer {
-      margin-top: 20px; text-align: center;
-      font-size: 0.8125rem; color: var(--color-neutral-500, #7b8799);
-    }
-    .login-footer-link {
-      color: var(--color-brand-600, #4562ea); background: none; border: none;
-      cursor: pointer; font-family: inherit; font-size: inherit; padding: 0; text-decoration: none;
-    }
-    .login-footer-link:hover { text-decoration: underline; }
-    .login-footer-link:focus-visible { outline: 3px solid var(--color-brand-300, #9aadff); outline-offset: 2px; border-radius: 4px; }
-  `;
-    document.head.appendChild(s);
-  }
-  function renderLogin(container) {
-    injectStyles12();
-    const page = document.createElement("div");
-    page.className = "login-page";
-    page.setAttribute("data-rule-id", "patterns.page.login");
-    const card = document.createElement("div");
-    card.className = "login-card";
-    const brand = document.createElement("div");
-    brand.className = "login-brand";
-    const logo = document.createElement("div");
-    logo.className = "login-brand__logo";
-    logo.setAttribute("aria-hidden", "true");
-    logo.textContent = "小";
-    const brandName = document.createElement("span");
-    brandName.className = "login-brand__name";
-    brandName.textContent = "小晴设计工作台";
-    brand.appendChild(logo);
-    brand.appendChild(brandName);
-    card.appendChild(brand);
-    const h1 = document.createElement("h1");
-    h1.className = "login-heading";
-    h1.textContent = "欢迎回来";
-    card.appendChild(h1);
-    const sub = document.createElement("p");
-    sub.className = "login-subheading";
-    sub.textContent = "使用企业账号登录您的工作台";
-    card.appendChild(sub);
-    const form = document.createElement("form");
-    form.className = "login-form";
-    form.setAttribute("novalidate", "");
-    form.setAttribute("aria-label", "账号登录表单");
-    form.setAttribute("data-rule-id", "patterns.form.04a");
-    form.appendChild(createInput({
-      id: "login-email",
-      label: "邮箱地址",
-      type: "email",
-      placeholder: "name@company.com",
-      required: true,
-      helper: "使用企业邮箱地址"
-    }));
-    form.appendChild(createInput({
-      id: "login-password",
-      label: "密码",
-      type: "password",
-      placeholder: "请输入密码",
-      required: true
-    }));
-    const meta = document.createElement("div");
-    meta.className = "login-form-meta";
-    const rememberLabel = document.createElement("label");
-    rememberLabel.className = "login-remember";
-    rememberLabel.setAttribute("for", "login-remember");
-    const rememberCb = document.createElement("input");
-    rememberCb.type = "checkbox";
-    rememberCb.id = "login-remember";
-    const rememberText = document.createElement("span");
-    rememberText.textContent = "记住我";
-    rememberLabel.appendChild(rememberCb);
-    rememberLabel.appendChild(rememberText);
-    const forgotBtn = document.createElement("button");
-    forgotBtn.type = "button";
-    forgotBtn.className = "login-forgot";
-    forgotBtn.textContent = "忘记密码？";
-    meta.appendChild(rememberLabel);
-    meta.appendChild(forgotBtn);
-    form.appendChild(meta);
-    const ctaWrap = document.createElement("div");
-    ctaWrap.className = "login-cta";
-    ctaWrap.appendChild(createButton({ variant: "primary", type: "submit", label: "登录" }));
-    form.appendChild(ctaWrap);
-    card.appendChild(form);
-    const divider = document.createElement("div");
-    divider.className = "login-divider";
-    divider.setAttribute("aria-hidden", "true");
-    divider.textContent = "或";
-    card.appendChild(divider);
-    const ssoWrap = document.createElement("div");
-    ssoWrap.className = "login-sso";
-    const ssoBtn = createButton({ variant: "secondary", type: "button", label: "使用 SSO 单点登录" });
-    ssoWrap.appendChild(ssoBtn);
-    card.appendChild(ssoWrap);
-    const footer = document.createElement("p");
-    footer.className = "login-footer";
-    const footerText = document.createTextNode("还没有账号？");
-    const trialBtn = document.createElement("button");
-    trialBtn.type = "button";
-    trialBtn.className = "login-footer-link";
-    trialBtn.textContent = "申请免费试用";
-    footer.appendChild(footerText);
-    footer.appendChild(trialBtn);
-    card.appendChild(footer);
-    page.appendChild(card);
-    container.appendChild(page);
-  }
-
-  // src/components/nav.ts
-  var _stylesInjected13 = false;
-  function injectStyles13() {
-    if (_stylesInjected13) return;
-    _stylesInjected13 = true;
-    const s = document.createElement("style");
-    s.textContent = `
-    .app-nav--rail ul { list-style: none; margin: 0; padding: 4px; display: flex; flex-direction: column; gap: 2px; }
-    .app-nav--rail .app-nav__item {
-      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-      border-radius: var(--radius-md, 12px); text-decoration: none;
-      color: var(--color-neutral-700, #516072); font-size: var(--font-size-label, 0.875rem);
-      font-weight: 500; cursor: pointer; transition: background 0.15s; background: none; border: none; width: 100%; text-align: left; font-family: inherit;
-    }
-    .app-nav--rail .app-nav__item:hover:not([aria-disabled='true']) { background: var(--color-neutral-100, #eff3f9); }
-    .app-nav--rail .app-nav__item[aria-current='page'] {
-      background: var(--color-brand-50, #eef2ff); color: var(--color-brand-600, #4562ea);
-      box-shadow: inset 2px 0 0 var(--color-brand-500, #4f6df5);
-    }
-    .app-nav--tabs { border-bottom: 1px solid var(--color-neutral-200, #e7edf6); }
-    .app-nav--tabs ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; }
-    .app-nav--tabs .app-nav__item {
-      padding: 8px 16px; text-decoration: none; color: var(--color-neutral-600, #626d7e);
-      font-size: var(--font-size-label, 0.875rem); font-weight: 500; cursor: pointer;
-      border-bottom: 2px solid transparent; transition: color 0.15s; background: none; border-left: none; border-right: none; border-top: none; font-family: inherit;
-    }
-    .app-nav--tabs .app-nav__item:hover:not([aria-disabled='true']) { color: var(--color-neutral-800, #2e3847); }
-    .app-nav--tabs .app-nav__item[aria-current='page'] { color: var(--color-brand-600, #4562ea); border-bottom-color: var(--color-brand-500, #4f6df5); }
-    .app-nav--breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
-    .app-nav--breadcrumb li { display: flex; align-items: center; gap: 4px; }
-    .app-nav--breadcrumb .app-nav__item { text-decoration: none; color: var(--color-neutral-600, #626d7e); font-size: var(--font-size-label, 0.875rem); background: none; border: none; cursor: pointer; font-family: inherit; padding: 0; }
-    .app-nav--breadcrumb .app-nav__item:hover { color: var(--color-neutral-800, #2e3847); text-decoration: underline; }
-    .app-nav--breadcrumb .app-nav__item[aria-current='location'] { color: var(--color-neutral-900, #141b27); font-weight: 500; cursor: default; }
-    .app-nav--breadcrumb .app-nav__sep { color: var(--color-neutral-400, #a7b3c4); font-size: 0.75rem; }
-    .app-nav__item:focus-visible { outline: 3px solid var(--color-brand-300, #9aadff); outline-offset: 2px; border-radius: var(--radius-sm, 8px); }
-    .app-nav__item[aria-disabled='true'] { opacity: 0.4; pointer-events: none; }
-    .app-nav__icon { width: 18px; height: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-
-    /* ── comp.nav.itemStyle ── */
-    body[data-comp-nav-item-style='lifted'] .app-nav--rail .app-nav__item[aria-current='page'] {
-      background: var(--color-brand-50, #eef2ff);
-      box-shadow: 0 3px 0 rgba(0,0,0,0.12), inset 0 0 0 1px var(--color-brand-200, #c5d0ff);
-      transform: translateY(-1px);
-    }
-    body[data-comp-nav-item-style='lifted'] .app-nav--tabs .app-nav__item[aria-current='page'] {
-      background: var(--color-brand-50, #eef2ff);
-      border-radius: var(--radius-md, 12px) var(--radius-md, 12px) 0 0;
-      box-shadow: 0 -2px 0 var(--color-brand-500, #4f6df5) inset;
-      border-bottom-color: transparent;
-    }
-    body[data-comp-nav-item-style='underline'] .app-nav--rail .app-nav__item[aria-current='page'] {
-      background: transparent;
-      box-shadow: inset 0 -2px 0 var(--color-brand-500, #4f6df5);
-      border-radius: 0;
-    }
-  `;
-    document.head.appendChild(s);
-  }
-  function makeNavEl(item, isCurrent, isBreadcrumb, onNavigate) {
-    const tag = item.href ? "a" : "button";
-    const el = document.createElement(tag);
-    el.className = "app-nav__item";
-    if (item.href && el instanceof HTMLAnchorElement) el.href = item.href;
-    if (el instanceof HTMLButtonElement) el.type = "button";
-    if (isCurrent) el.setAttribute("aria-current", isBreadcrumb ? "location" : "page");
-    if (item.disabled) el.setAttribute("aria-disabled", "true");
-    if (item.icon) {
-      const iconSpan = document.createElement("span");
-      iconSpan.setAttribute("aria-hidden", "true");
-      iconSpan.className = "app-nav__icon";
-      iconSpan.innerHTML = item.icon;
-      el.appendChild(iconSpan);
-    }
-    const labelSpan = document.createElement("span");
-    labelSpan.textContent = item.label;
-    el.appendChild(labelSpan);
-    if (onNavigate) {
-      el.addEventListener("click", (e) => {
-        e.preventDefault();
-        onNavigate(item.id);
-      });
-    }
-    return el;
-  }
-  function createNav(options) {
-    injectStyles13();
-    const { variant, items, currentId, ariaLabel, onNavigate } = options;
-    const isBreadcrumb = variant === "breadcrumb";
-    const nav = document.createElement("nav");
-    nav.setAttribute("aria-label", ariaLabel);
-    nav.className = `app-nav app-nav--${variant}`;
-    nav.setAttribute("data-rule-id", `components.nav.${variant}`);
-    const list = document.createElement(isBreadcrumb ? "ol" : "ul");
-    items.forEach((item, idx) => {
-      const li = document.createElement("li");
-      if (isBreadcrumb && idx > 0) {
-        const sep = document.createElement("span");
-        sep.className = "app-nav__sep";
-        sep.setAttribute("aria-hidden", "true");
-        sep.textContent = "/";
-        li.appendChild(sep);
-      }
-      li.appendChild(makeNavEl(item, item.id === currentId, isBreadcrumb, onNavigate));
-      list.appendChild(li);
-    });
-    nav.appendChild(list);
-    return nav;
-  }
-
-  // src/pages/dashboard.ts
-  var _stylesInjected14 = false;
-  function injectStyles14() {
-    if (_stylesInjected14) return;
-    _stylesInjected14 = true;
-    const s = document.createElement("style");
-    s.textContent = `
-    .dash-shell { display: flex; min-height: 100vh; background: var(--color-neutral-50, #f8faff); }
-    .dash-sidebar {
-      width: 220px; flex-shrink: 0; background: var(--sys-surface-raised);
-      border-right: 1px solid var(--color-neutral-200, #e7edf6);
-      display: flex; flex-direction: column; padding: 16px 0;
-    }
-    body[data-theme='dark'] .dash-sidebar { background: var(--sys-surface-raised); border-right-color: rgba(255,255,255,0.06); }
-    .dash-sidebar-brand {
-      display: flex; align-items: center; gap: 10px; padding: 8px 16px 16px;
-      border-bottom: 1px solid var(--color-neutral-200, #e7edf6); margin-bottom: 8px;
-    }
-    .dash-brand-logo {
-      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
-      background: var(--color-brand-500, #4f6df5); display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 0.875rem; font-weight: 700;
-    }
-    .dash-brand-name { font-size: 0.9375rem; font-weight: 700; color: var(--color-neutral-900, #141b27); }
-    .dash-main { flex: 1; display: flex; flex-direction: column; padding: 32px; gap: 24px; min-width: 0; overflow: auto; }
-    .dash-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-    .dash-header__text { flex: 1; }
-    .dash-title { font-size: 1.375rem; font-weight: 700; color: var(--color-neutral-900, #141b27); margin: 0 0 4px; }
-    .dash-subtitle { font-size: 0.8125rem; color: var(--color-neutral-500, #7b8799); margin: 0; }
-    .dash-header__actions { display: flex; gap: 8px; flex-shrink: 0; padding-top: 4px; }
-    .dash-stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;
-    }
-    .dash-stat-value {
-      font-size: 1.875rem; font-weight: 700; color: var(--color-neutral-900, #141b27); margin: 0 0 4px;
-      line-height: 1;
-    }
-    .dash-stat-change { font-size: 0.75rem; margin: 0; }
-    .dash-stat-change--up   { color: var(--color-success-700, #2d7d56); }
-    .dash-stat-change--down { color: var(--color-danger-600, #b64734); }
-    .dash-stat-change--neutral { color: var(--color-neutral-500, #7b8799); }
-    .dash-content-row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
-    .dash-chart-card { flex: 1; min-width: 280px; }
-    .dash-activity-card { width: 280px; flex-shrink: 0; }
-    @media (max-width: 900px) {
-      .dash-activity-card { width: 100%; }
-    }
-  `;
-    document.head.appendChild(s);
-  }
-  function createBarChart() {
-    const wrap = document.createElement("div");
-    wrap.setAttribute("data-rule-id", "components.dataviz.bar");
-    wrap.setAttribute("role", "img");
-    wrap.setAttribute("aria-label", "近 7 天项目完成趋势柱状图：周一 5，周二 8，周三 3，周四 12，周五 9，周六 14，周日 7");
-    const data = [5, 8, 3, 12, 9, 14, 7];
-    const labels = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
-    const maxVal = Math.max(...data);
-    const W = 400, H = 160;
-    const BAR_W = 36, GAP = 12;
-    const CHART_TOP = 20, LABEL_AREA = 28;
-    const CHART_H = H - CHART_TOP - LABEL_AREA;
-    const TOTAL_W = data.length * (BAR_W + GAP) - GAP;
-    const X0 = (W - TOTAL_W) / 2;
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("width", "100%");
-    svg.setAttribute("height", String(H));
-    svg.style.display = "block";
-    data.forEach((val, i) => {
-      const barH = Math.max(val / maxVal * CHART_H, 4);
-      const x = X0 + i * (BAR_W + GAP);
-      const y = CHART_TOP + CHART_H - barH;
-      const isCurrent = i === data.length - 1;
-      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-      rect.setAttribute("x", String(x));
-      rect.setAttribute("y", String(y));
-      rect.setAttribute("width", String(BAR_W));
-      rect.setAttribute("height", String(barH));
-      rect.setAttribute("rx", "6");
-      rect.setAttribute("fill", isCurrent ? "var(--color-brand-300, #9aadff)" : "var(--color-brand-500, #4f6df5)");
-      svg.appendChild(rect);
-      const valText = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      valText.setAttribute("x", String(x + BAR_W / 2));
-      valText.setAttribute("y", String(y - 5));
-      valText.setAttribute("text-anchor", "middle");
-      valText.setAttribute("font-size", "10");
-      valText.setAttribute("font-weight", "600");
-      valText.setAttribute("fill", "var(--color-neutral-600, #626d7e)");
-      valText.textContent = String(val);
-      svg.appendChild(valText);
-      const dayText = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      dayText.setAttribute("x", String(x + BAR_W / 2));
-      dayText.setAttribute("y", String(H - 6));
-      dayText.setAttribute("text-anchor", "middle");
-      dayText.setAttribute("font-size", "11");
-      dayText.setAttribute("fill", "var(--color-neutral-500, #7b8799)");
-      dayText.textContent = labels[i];
-      svg.appendChild(dayText);
-    });
-    wrap.appendChild(svg);
-    return wrap;
-  }
-  function renderDashboard(container) {
-    injectStyles14();
-    const shell = document.createElement("div");
-    shell.className = "dash-shell";
-    shell.setAttribute("data-rule-id", "patterns.page.app-shell");
-    const sidebar = document.createElement("aside");
-    sidebar.className = "dash-sidebar";
-    sidebar.setAttribute("aria-label", "主导航侧边栏");
-    const brandRow = document.createElement("div");
-    brandRow.className = "dash-sidebar-brand";
-    const logoEl = document.createElement("div");
-    logoEl.className = "dash-brand-logo";
-    logoEl.setAttribute("aria-hidden", "true");
-    logoEl.textContent = "小";
-    const nameEl = document.createElement("span");
-    nameEl.className = "dash-brand-name";
-    nameEl.textContent = "小晴";
-    brandRow.appendChild(logoEl);
-    brandRow.appendChild(nameEl);
-    sidebar.appendChild(brandRow);
-    sidebar.appendChild(createNav({
-      variant: "rail",
-      ariaLabel: "主菜单",
-      currentId: "overview",
-      items: [
-        { id: "overview", label: "概览", icon: "▦" },
-        { id: "projects", label: "项目", icon: "◻" },
-        { id: "members", label: "成员", icon: "○" },
-        { id: "reports", label: "报表", icon: "≡" },
-        { id: "settings", label: "设置", icon: "⚙", disabled: true }
-      ]
-    }));
-    const main = document.createElement("main");
-    main.className = "dash-main";
-    main.setAttribute("aria-label", "主内容区");
-    main.id = "main-content";
-    const header = document.createElement("div");
-    header.className = "dash-header";
-    const textGroup = document.createElement("div");
-    textGroup.className = "dash-header__text";
-    const h1 = document.createElement("h1");
-    h1.className = "dash-title";
-    h1.textContent = "概览";
-    const subtitle = document.createElement("p");
-    subtitle.className = "dash-subtitle";
-    subtitle.textContent = "上次更新：今天 09:32";
-    textGroup.appendChild(h1);
-    textGroup.appendChild(subtitle);
-    const actions = document.createElement("div");
-    actions.className = "dash-header__actions";
-    actions.appendChild(createButton({ variant: "secondary", size: "sm", label: "导出报告" }));
-    actions.appendChild(createButton({ variant: "primary", size: "sm", label: "新建项目" }));
-    header.appendChild(textGroup);
-    header.appendChild(actions);
-    main.appendChild(header);
-    const statsGrid = document.createElement("div");
-    statsGrid.className = "dash-stats-grid";
-    const stats = [
-      { title: "活跃项目", value: "24", change: "↑ +3 本周", trend: "up" },
-      { title: "团队成员", value: "12", change: "本月无变化", trend: "neutral" },
-      { title: "任务完成率", value: "87%", change: "↑ +5% 较上周", trend: "up" },
-      { title: "待处理事项", value: "7", change: "↓ -2 较昨天", trend: "down" }
-    ];
-    stats.forEach((stat) => {
-      statsGrid.appendChild(createCard({
-        variant: "surface",
-        header: { title: stat.title },
-        body: `<p class="dash-stat-value">${stat.value}</p><p class="dash-stat-change dash-stat-change--${stat.trend}">${stat.change}</p>`
-      }));
-    });
-    main.appendChild(statsGrid);
-    const contentRow = document.createElement("div");
-    contentRow.className = "dash-content-row";
-    const chartCard = createCard({
-      variant: "surface",
-      header: { title: "项目完成趋势", meta: "近 7 天" },
-      body: createBarChart()
-    });
-    chartCard.className += " dash-chart-card";
-    contentRow.appendChild(chartCard);
-    const activityList = document.createElement("div");
-    activityList.setAttribute("aria-label", "最近动态列表");
-    const activities = [
-      { title: "设计规范已更新", description: "Rulebook v2 正式发布", meta: "2 分钟前" },
-      { title: "新成员加入团队", description: "designer@example.com", meta: "1 小时前" },
-      { title: "项目已完成", description: "产品路线图 2026", meta: "今天" },
-      { title: "高优任务已分配", description: "移动端适配 · 截止本周", meta: "昨天" }
-    ];
-    activities.forEach((a) => activityList.appendChild(createListItem({ ...a, interactive: true })));
-    const activityCard = createCard({
-      variant: "surface",
-      header: { title: "最近动态" },
-      body: activityList
-    });
-    activityCard.className += " dash-activity-card";
-    contentRow.appendChild(activityCard);
-    main.appendChild(contentRow);
-    main.appendChild(createBanner({
-      variant: "warning",
-      title: "API 凭证即将过期",
-      description: "请在 3 天内更新 API 密钥，否则项目同步将中断。",
-      dismissible: true
-    }));
-    shell.appendChild(sidebar);
-    shell.appendChild(main);
-    container.appendChild(shell);
-  }
-
-  // src/pages/list.ts
-  var _stylesInjected15 = false;
-  function injectStyles15() {
-    if (_stylesInjected15) return;
-    _stylesInjected15 = true;
-    const s = document.createElement("style");
-    s.textContent = `
-    .list-page {
-      min-height: 100vh; background: var(--color-neutral-50, #f8faff);
-      padding: 32px; box-sizing: border-box;
-    }
-    .list-page-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
-    .list-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .list-title { font-size: 1.375rem; font-weight: 700; color: var(--color-neutral-900, #141b27); margin: 0; }
-    .list-subtitle { font-size: 0.8125rem; color: var(--color-neutral-500, #7b8799); margin: 4px 0 0; }
-    .list-toolbar {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
-    .list-toolbar .app-field { min-width: 220px; flex: 1; max-width: 360px; }
-    .list-filter-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; background: var(--sys-surface-raised); border: 1px solid var(--color-neutral-300, #d4deed);
-      border-radius: var(--radius-md, 12px); font-size: 0.875rem; font-weight: 500;
-      color: var(--color-neutral-700, #516072); cursor: pointer; font-family: inherit;
-      transition: background 0.12s; white-space: nowrap;
-    }
-    .list-filter-btn:hover { background: var(--color-neutral-100, #eff3f9); }
-    .list-filter-btn:focus-visible { outline: 3px solid var(--color-brand-300, #9aadff); outline-offset: 2px; }
-    .list-filter-btn--active { background: var(--color-brand-50, #eef2ff); border-color: var(--color-brand-300, #9aadff); color: var(--color-brand-700, #3f5ddd); }
-    .list-bulk-bar {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      background: var(--color-brand-50, #eef2ff); border: 1px solid var(--color-brand-200, #c5d0ff);
-      border-radius: var(--radius-md, 12px); padding: 10px 16px;
-    }
-    .list-bulk-count {
-      font-size: 0.875rem; font-weight: 600; color: var(--color-brand-700, #3f5ddd); margin-right: auto;
-    }
-    .list-table-card {
-      background: var(--sys-surface-raised); border: 1px solid var(--color-neutral-200, #e7edf6);
-      border-radius: var(--radius-lg, 16px); overflow: hidden;
-    }
-    body[data-theme='dark'] .list-table-card { background: var(--sys-surface-raised); border-color: rgba(255,255,255,0.08); }
-    .list-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-body, 0.9375rem); }
-    .list-table thead { background: var(--color-neutral-50, #f8faff); }
-    .list-table th {
-      padding: 10px 14px; font-size: var(--font-size-label, 0.875rem); font-weight: 600;
-      color: var(--color-neutral-600, #626d7e); text-align: left;
-      border-bottom: 1px solid var(--color-neutral-200, #e7edf6); white-space: nowrap;
-    }
-    .list-table td {
-      padding: 10px 14px; color: var(--color-neutral-800, #2e3847);
-      border-bottom: 1px solid var(--color-neutral-100, #eff3f9); vertical-align: middle;
-    }
-    .list-table tbody tr:last-child td { border-bottom: none; }
-    .list-table tbody tr:hover td { background: rgba(79,109,245,0.025); }
-    .list-table tbody tr.list-row--selected td { background: var(--color-brand-50, #eef2ff); }
-    .list-table th:first-child, .list-table td:first-child { width: 40px; padding-right: 0; }
-    .list-cb { width: 16px; height: 16px; accent-color: var(--color-brand-500, #4f6df5); cursor: pointer; }
-    .list-sort-btn {
-      background: none; border: none; cursor: pointer; display: inline-flex; align-items: center;
-      gap: 4px; font: inherit; font-size: 0.875rem; font-weight: 600; color: inherit; padding: 0;
-    }
-    .list-sort-btn:focus-visible { outline: 3px solid var(--color-brand-300, #9aadff); outline-offset: 2px; border-radius: 4px; }
-    .list-sort-icon { opacity: 0.35; font-size: 0.7em; }
-    .list-sort-icon--active { opacity: 1; color: var(--color-brand-500, #4f6df5); }
-    .list-status-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 500;
-    }
-    .list-status-badge--active   { background: var(--color-success-50, #eefaf2);  color: var(--color-success-700, #2d7d56); }
-    .list-status-badge--pending  { background: var(--color-warning-50, #fff4de);  color: var(--color-warning-700, #7a4408); }
-    .list-status-badge--inactive { background: var(--color-neutral-100, #eff3f9); color: var(--color-neutral-600, #626d7e); }
-    .list-table-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px; border-top: 1px solid var(--color-neutral-100, #eff3f9);
-      font-size: 0.8125rem; color: var(--color-neutral-500, #7b8799);
-    }
-    .list-page-nav { display: flex; gap: 6px; }
-    .list-page-btn {
-      width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
-      border-radius: var(--radius-sm, 8px); border: 1px solid var(--color-neutral-300, #d4deed);
-      background: var(--sys-surface-raised); cursor: pointer; font-size: 0.8125rem; font-family: inherit;
-      color: var(--color-neutral-700, #516072); transition: background 0.1s;
-    }
-    .list-page-btn:hover { background: var(--color-neutral-100, #eff3f9); }
-    .list-page-btn--active { background: var(--color-brand-500, #4f6df5); border-color: var(--color-brand-500, #4f6df5); color: #fff; }
-    .list-page-btn:focus-visible { outline: 3px solid var(--color-brand-300, #9aadff); outline-offset: 2px; }
-  `;
-    document.head.appendChild(s);
-  }
-  var STATUS_LABELS = { active: "进行中", pending: "待开始", inactive: "已归档" };
-  function renderList(container) {
-    injectStyles15();
-    const page = document.createElement("div");
-    page.className = "list-page";
-    page.setAttribute("data-rule-id", "patterns.page.list");
-    const inner = document.createElement("div");
-    inner.className = "list-page-inner";
-    const header = document.createElement("div");
-    header.className = "list-header";
-    const titleGroup = document.createElement("div");
-    const h1 = document.createElement("h1");
-    h1.className = "list-title";
-    h1.textContent = "项目列表";
-    const subtitle = document.createElement("p");
-    subtitle.className = "list-subtitle";
-    subtitle.textContent = "共 12 个项目 · 3 个进行中";
-    titleGroup.appendChild(h1);
-    titleGroup.appendChild(subtitle);
-    header.appendChild(titleGroup);
-    header.appendChild(createButton({ variant: "primary", size: "sm", label: "+ 新建项目" }));
-    inner.appendChild(header);
-    const toolbar = document.createElement("div");
-    toolbar.className = "list-toolbar";
-    toolbar.setAttribute("data-rule-id", "patterns.search-filter");
-    const searchWrap = document.createElement("div");
-    searchWrap.style.cssText = "flex: 1; min-width: 200px; max-width: 340px;";
-    searchWrap.appendChild(createInput({
-      id: "list-search",
-      label: "搜索项目",
-      placeholder: "输入项目名称或负责人",
-      prefix: "⌕"
-    }));
-    const searchLabel = searchWrap.querySelector("label");
-    if (searchLabel) searchLabel.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;";
-    toolbar.appendChild(searchWrap);
-    const filterBtn = document.createElement("button");
-    filterBtn.type = "button";
-    filterBtn.className = "list-filter-btn list-filter-btn--active";
-    filterBtn.textContent = "⊞ 进行中";
-    filterBtn.setAttribute("aria-pressed", "true");
-    toolbar.appendChild(filterBtn);
-    const clearBtn = document.createElement("button");
-    clearBtn.type = "button";
-    clearBtn.className = "list-filter-btn";
-    clearBtn.textContent = "全部";
-    clearBtn.setAttribute("aria-pressed", "false");
-    toolbar.appendChild(clearBtn);
-    inner.appendChild(toolbar);
-    const bulkBar = document.createElement("div");
-    bulkBar.className = "list-bulk-bar";
-    bulkBar.hidden = true;
-    bulkBar.setAttribute("role", "toolbar");
-    bulkBar.setAttribute("aria-label", "批量操作");
-    bulkBar.setAttribute("data-rule-id", "patterns.bulk-action");
-    const bulkCount = document.createElement("span");
-    bulkCount.className = "list-bulk-count";
-    bulkCount.setAttribute("aria-live", "polite");
-    bulkCount.textContent = "已选 0 项";
-    bulkBar.appendChild(bulkCount);
-    bulkBar.appendChild(createButton({ variant: "secondary", size: "sm", label: "导出所选" }));
-    bulkBar.appendChild(createButton({ variant: "destructive", size: "sm", label: "删除所选" }));
-    inner.appendChild(bulkBar);
-    const tableCard = document.createElement("div");
-    tableCard.className = "list-table-card";
-    tableCard.setAttribute("data-rule-id", "components.table.plain");
-    const table = document.createElement("table");
-    table.className = "list-table";
-    table.setAttribute("aria-label", "项目列表");
-    const thead = document.createElement("thead");
-    const headerRow = document.createElement("tr");
-    const rows = [
-      { id: "r1", name: "产品路线图 2026", type: "规划", status: "active", owner: "小晴", updated: "刚刚" },
-      { id: "r2", name: "移动端适配", type: "开发", status: "active", owner: "张三", updated: "1 小时前" },
-      { id: "r3", name: "设计规范 v2", type: "设计", status: "active", owner: "李四", updated: "今天" },
-      { id: "r4", name: "后端 API 文档", type: "文档", status: "pending", owner: "王五", updated: "昨天" },
-      { id: "r5", name: "用户调研报告", type: "调研", status: "inactive", owner: "赵六", updated: "上周" }
-    ];
-    const selectedRows = /* @__PURE__ */ new Set();
-    function updateBulkBar() {
-      const n = selectedRows.size;
-      bulkBar.hidden = n === 0;
-      bulkCount.textContent = `已选 ${n} 项`;
-    }
-    const thCb = document.createElement("th");
-    thCb.scope = "col";
-    const selectAllCb = document.createElement("input");
-    selectAllCb.type = "checkbox";
-    selectAllCb.className = "list-cb";
-    selectAllCb.setAttribute("aria-label", "全选");
-    selectAllCb.addEventListener("change", () => {
-      const checked = selectAllCb.checked;
-      rows.forEach((r) => {
-        if (checked) selectedRows.add(r.id);
-        else selectedRows.delete(r.id);
-      });
-      table.querySelectorAll("tbody .list-cb").forEach((cb) => {
-        cb.checked = checked;
-      });
-      table.querySelectorAll("tbody tr").forEach((tr) => {
-        tr.classList.toggle("list-row--selected", checked);
-      });
-      updateBulkBar();
-    });
-    thCb.appendChild(selectAllCb);
-    headerRow.appendChild(thCb);
-    [
-      { key: "name", title: "项目名称", sortable: true },
-      { key: "type", title: "类型", sortable: false },
-      { key: "status", title: "状态", sortable: false },
-      { key: "owner", title: "负责人", sortable: false },
-      { key: "updated", title: "更新时间", sortable: true }
-    ].forEach((col) => {
-      const th = document.createElement("th");
-      th.scope = "col";
-      if (col.sortable) {
-        const sortBtn = document.createElement("button");
-        sortBtn.type = "button";
-        sortBtn.className = "list-sort-btn";
-        sortBtn.textContent = col.title;
-        const sortIcon = document.createElement("span");
-        sortIcon.className = `list-sort-icon${col.key === "name" ? " list-sort-icon--active" : ""}`;
-        sortIcon.setAttribute("aria-hidden", "true");
-        sortIcon.textContent = col.key === "name" ? "↑" : "↕";
-        sortBtn.appendChild(sortIcon);
-        th.appendChild(sortBtn);
-        th.setAttribute("aria-sort", col.key === "name" ? "ascending" : "none");
-      } else {
-        th.textContent = col.title;
-      }
-      headerRow.appendChild(th);
-    });
-    thead.appendChild(headerRow);
-    table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    rows.forEach((row2) => {
-      const tr = document.createElement("tr");
-      tr.setAttribute("data-id", row2.id);
-      const tdCb = document.createElement("td");
-      const rowCb = document.createElement("input");
-      rowCb.type = "checkbox";
-      rowCb.className = "list-cb";
-      rowCb.setAttribute("aria-label", `选择 ${row2.name}`);
-      rowCb.addEventListener("change", () => {
-        if (rowCb.checked) selectedRows.add(row2.id);
-        else selectedRows.delete(row2.id);
-        tr.classList.toggle("list-row--selected", rowCb.checked);
-        selectAllCb.checked = selectedRows.size === rows.length;
-        selectAllCb.indeterminate = selectedRows.size > 0 && selectedRows.size < rows.length;
-        updateBulkBar();
-      });
-      tdCb.appendChild(rowCb);
-      tr.appendChild(tdCb);
-      const tdName = document.createElement("td");
-      const nameLink = document.createElement("button");
-      nameLink.type = "button";
-      nameLink.style.cssText = "background:none;border:none;cursor:pointer;font:inherit;color:var(--color-brand-600,#4562ea);padding:0;font-weight:500;text-align:left;";
-      nameLink.textContent = row2.name;
-      nameLink.addEventListener("focus", () => {
-      });
-      nameLink.style.cssText += "outline:none;";
-      nameLink.setAttribute("class", "");
-      nameLink.addEventListener("focus", () => {
-        nameLink.style.outline = "3px solid var(--color-brand-300,#9aadff)";
-        nameLink.style.outlineOffset = "2px";
-        nameLink.style.borderRadius = "4px";
-      });
-      nameLink.addEventListener("blur", () => {
-        nameLink.style.outline = "";
-      });
-      tdName.appendChild(nameLink);
-      tr.appendChild(tdName);
-      const tdType = document.createElement("td");
-      tdType.style.cssText = "color: var(--color-neutral-600, #626d7e); font-size: 0.875rem;";
-      tdType.textContent = row2.type;
-      tr.appendChild(tdType);
-      const tdStatus = document.createElement("td");
-      const badge = document.createElement("span");
-      badge.className = `list-status-badge list-status-badge--${row2.status}`;
-      badge.textContent = STATUS_LABELS[row2.status] ?? row2.status;
-      tdStatus.appendChild(badge);
-      tr.appendChild(tdStatus);
-      const tdOwner = document.createElement("td");
-      tdOwner.textContent = row2.owner;
-      tr.appendChild(tdOwner);
-      const tdUpdated = document.createElement("td");
-      tdUpdated.style.cssText = "color: var(--color-neutral-500, #7b8799); font-size: 0.875rem;";
-      tdUpdated.textContent = row2.updated;
-      tr.appendChild(tdUpdated);
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    tableCard.appendChild(table);
-    const tableFooter = document.createElement("div");
-    tableFooter.className = "list-table-footer";
-    tableFooter.setAttribute("aria-label", "分页");
-    const pageInfo = document.createElement("span");
-    pageInfo.textContent = "显示 1–5 条，共 12 条";
-    tableFooter.appendChild(pageInfo);
-    const pageNav = document.createElement("nav");
-    pageNav.className = "list-page-nav";
-    pageNav.setAttribute("aria-label", "分页导航");
-    [
-      { label: "‹", ariaLabel: "上一页", active: false },
-      { label: "1", ariaLabel: "第 1 页", active: true },
-      { label: "2", ariaLabel: "第 2 页", active: false },
-      { label: "3", ariaLabel: "第 3 页", active: false },
-      { label: "›", ariaLabel: "下一页", active: false }
-    ].forEach((p) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `list-page-btn${p.active ? " list-page-btn--active" : ""}`;
-      btn.setAttribute("aria-label", p.ariaLabel);
-      if (p.active) btn.setAttribute("aria-current", "page");
-      btn.textContent = p.label;
-      pageNav.appendChild(btn);
-    });
-    tableFooter.appendChild(pageNav);
-    tableCard.appendChild(tableFooter);
-    inner.appendChild(tableCard);
-    page.appendChild(inner);
-    container.appendChild(page);
-  }
-
-  // src/components/form-field.ts
-  var _stylesInjected16 = false;
-  function injectStyles16() {
-    if (_stylesInjected16) return;
-    _stylesInjected16 = true;
-    const s = document.createElement("style");
-    s.textContent = `
-    .app-form-field { display: flex; flex-direction: column; gap: 4px; }
-    .app-form-field__label {
-      font-size: var(--font-size-label, 0.875rem); font-weight: 500;
-      color: var(--color-neutral-800, #2e3847);
-    }
-    .app-form-field__required { color: var(--color-danger-500, #c95a49); margin-left: 2px; }
-    .app-form-field__helper {
-      font-size: var(--font-size-caption, 0.75rem); color: var(--color-neutral-500, #7b8799); margin: 0;
-    }
-    .app-form-field__error {
-      font-size: var(--font-size-caption, 0.75rem); color: var(--color-danger-600, #b64734); margin: 0;
-    }
-    .app-form-field--invalid .app-form-field__label { color: var(--color-danger-700, #8f3526); }
-  `;
-    document.head.appendChild(s);
-  }
-  function createFormField(options) {
-    injectStyles16();
-    const { id, label, required = false, helper, error, invalid = false, children } = options;
-    const field = document.createElement("div");
-    field.className = `app-form-field${invalid ? " app-form-field--invalid" : ""}`;
-    field.setAttribute("data-rule-id", "components.form-field.default");
-    const lbl = document.createElement("label");
-    lbl.setAttribute("for", id);
-    lbl.className = "app-form-field__label";
-    lbl.textContent = label;
-    if (required) {
-      const req = document.createElement("span");
-      req.className = "app-form-field__required";
-      req.setAttribute("aria-hidden", "true");
-      req.textContent = "*";
-      lbl.appendChild(req);
-    }
-    field.appendChild(lbl);
-    field.appendChild(children);
-    if (helper && !error) {
-      const helperEl = document.createElement("p");
-      helperEl.id = `${id}-helper`;
-      helperEl.className = "app-form-field__helper";
-      helperEl.textContent = helper;
-      field.appendChild(helperEl);
-    }
-    if (error) {
-      const errorEl = document.createElement("p");
-      errorEl.id = `${id}-error`;
-      errorEl.className = "app-form-field__error";
-      errorEl.setAttribute("role", "alert");
-      errorEl.textContent = error;
-      field.appendChild(errorEl);
-    }
-    return field;
-  }
-
-  // src/pages/detail.ts
-  var _stylesInjected17 = false;
-  function injectStyles17() {
-    if (_stylesInjected17) return;
-    _stylesInjected17 = true;
-    const s = document.createElement("style");
-    s.textContent = `
-    .detail-page {
-      min-height: 100vh; display: flex; background: var(--color-neutral-50, #f8faff);
-    }
-    /* Left list panel */
-    .detail-left {
-      width: 280px; flex-shrink: 0;
-      border-right: 1px solid var(--color-neutral-200, #e7edf6);
-      background: var(--sys-surface-raised); display: flex; flex-direction: column;
-    }
-    body[data-theme='dark'] .detail-left { background: var(--sys-surface-raised); border-right-color: rgba(255,255,255,0.08); }
-    .detail-left-header {
-      padding: 20px 16px 12px; border-bottom: 1px solid var(--color-neutral-100, #eff3f9);
-    }
-    .detail-left-title { font-size: 1rem; font-weight: 700; color: var(--color-neutral-900, #141b27); margin: 0 0 12px; }
-    .detail-left-search .app-field { margin: 0; }
-    .detail-list { flex: 1; overflow-y: auto; padding: 8px; }
-    /* Right detail panel */
-    .detail-right { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: auto; }
-    .detail-right-header {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-      padding: 28px 32px 20px; border-bottom: 1px solid var(--color-neutral-200, #e7edf6);
-      background: var(--sys-surface-raised);
-    }
-    .detail-right-header__text { flex: 1; }
-    .detail-item-title { font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900, #141b27); margin: 0 0 4px; }
-    .detail-item-meta { font-size: 0.8125rem; color: var(--color-neutral-500, #7b8799); margin: 0; }
-    .detail-right-header__actions { display: flex; gap: 8px; padding-top: 2px; }
-    .detail-right-body { padding: 28px 32px; display: flex; flex-direction: column; gap: 24px; flex: 1; }
-    .detail-meta-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0;
-      border: 1px solid var(--color-neutral-200, #e7edf6); border-radius: var(--radius-md, 12px); overflow: hidden;
-      background: var(--sys-surface-raised);
-    }
-    .detail-meta-item {
-      padding: 14px 18px; border-right: 1px solid var(--color-neutral-100, #eff3f9);
-      border-bottom: 1px solid var(--color-neutral-100, #eff3f9);
-    }
-    .detail-meta-item:last-child { border-right: none; }
-    .detail-meta-label { font-size: 0.75rem; color: var(--color-neutral-500, #7b8799); margin: 0 0 4px; }
-    .detail-meta-value { font-size: 0.9375rem; font-weight: 500; color: var(--color-neutral-900, #141b27); margin: 0; }
-    /* Drawer */
-    .detail-drawer-overlay {
-      position: fixed; inset: 0; background: rgba(20,27,39,0.35);
-      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 200;
-    }
-    .detail-drawer-overlay--open { opacity: 1; pointer-events: auto; }
-    .detail-drawer-panel {
-      position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100vw;
-      background: var(--sys-surface-raised); border-left: 1px solid var(--color-neutral-200, #e7edf6);
-      box-shadow: -4px 0 24px rgba(20,27,39,0.10);
-      transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
-      z-index: 201; display: flex; flex-direction: column; overflow: hidden;
-    }
-    body[data-theme='dark'] .detail-drawer-panel { background: var(--sys-surface-raised); border-left-color: rgba(255,255,255,0.08); }
-    .detail-drawer-panel--open { transform: translateX(0); }
-    .detail-drawer-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 24px; border-bottom: 1px solid var(--color-neutral-200, #e7edf6); flex-shrink: 0;
-    }
-    .detail-drawer-title { font-size: 1.0625rem; font-weight: 700; color: var(--color-neutral-900, #141b27); margin: 0; }
-    .detail-drawer-close {
-      width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
-      background: none; border: none; cursor: pointer; font-size: 1.25rem; line-height: 1;
-      color: var(--color-neutral-500, #7b8799); border-radius: var(--radius-sm, 8px);
-      font-family: inherit; transition: background 0.1s;
-    }
-    .detail-drawer-close:hover { background: var(--color-neutral-100, #eff3f9); color: var(--color-neutral-800, #2e3847); }
-    .detail-drawer-close:focus-visible { outline: 3px solid var(--color-brand-300, #9aadff); outline-offset: 2px; }
-    .detail-drawer-body { flex: 1; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
-    .detail-drawer-footer {
-      padding: 16px 24px; border-top: 1px solid var(--color-neutral-200, #e7edf6);
-      display: flex; justify-content: flex-end; gap: 10px; flex-shrink: 0;
-    }
-    .app-select {
-      width: 100%; padding: 8px 12px;
-      font-size: var(--font-size-body, 0.9375rem); font-family: inherit;
-      background: var(--color-neutral-50, #f8faff); color: var(--color-neutral-900, #141b27);
-      border: 1px solid var(--color-neutral-300, #d4deed);
-      border-radius: var(--radius-md, 12px); outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s; cursor: pointer;
-    }
-    .app-select:focus-visible {
-      border-color: var(--color-brand-500, #4f6df5);
-      box-shadow: 0 0 0 3px var(--color-brand-100, #e2e8ff);
-    }
-  `;
-    document.head.appendChild(s);
-  }
-  var PROJECTS = [
-    { id: "p1", title: "产品路线图 2026", description: "年度规划", owner: "小晴", status: "进行中", priority: "高", deadline: "2026-12-31", progress: "42%" },
-    { id: "p2", title: "移动端适配", description: "响应式改造", owner: "张三", status: "进行中", priority: "高", deadline: "2026-05-15", progress: "67%" },
-    { id: "p3", title: "设计规范 v2", description: "Rulebook 升级", owner: "李四", status: "审核中", priority: "中", deadline: "2026-04-30", progress: "88%" },
-    { id: "p4", title: "后端 API 文档", description: "OpenAPI 3.0", owner: "王五", status: "待开始", priority: "低", deadline: "2026-06-01", progress: "0%" }
-  ];
-  function renderDetail(container) {
-    injectStyles17();
-    const page = document.createElement("div");
-    page.className = "detail-page";
-    page.setAttribute("data-rule-id", "patterns.page.list-detail");
-    let selectedId = PROJECTS[0].id;
-    const leftPanel = document.createElement("aside");
-    leftPanel.className = "detail-left";
-    leftPanel.setAttribute("aria-label", "项目列表");
-    const leftHeader = document.createElement("div");
-    leftHeader.className = "detail-left-header";
-    const leftTitle = document.createElement("h1");
-    leftTitle.className = "detail-left-title";
-    leftTitle.textContent = "项目";
-    leftHeader.appendChild(leftTitle);
-    const searchWrap = document.createElement("div");
-    searchWrap.className = "detail-left-search";
-    searchWrap.appendChild(createInput({ id: "detail-search", label: "搜索项目", placeholder: "搜索…", prefix: "⌕" }));
-    const sLabel = searchWrap.querySelector("label");
-    if (sLabel) sLabel.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;";
-    leftHeader.appendChild(searchWrap);
-    leftPanel.appendChild(leftHeader);
-    const listEl = document.createElement("nav");
-    listEl.className = "detail-list";
-    listEl.setAttribute("aria-label", "项目导航");
-    const rightPanel = document.createElement("main");
-    rightPanel.className = "detail-right";
-    rightPanel.id = "detail-main";
-    const overlay = document.createElement("div");
-    overlay.className = "detail-drawer-overlay";
-    overlay.setAttribute("aria-hidden", "true");
-    const drawerPanel = document.createElement("div");
-    drawerPanel.className = "detail-drawer-panel";
-    drawerPanel.setAttribute("role", "dialog");
-    drawerPanel.setAttribute("aria-modal", "true");
-    drawerPanel.setAttribute("aria-labelledby", "drawer-title");
-    drawerPanel.setAttribute("data-rule-id", "patterns.drawer.edit");
-    function openDrawer() {
-      overlay.classList.add("detail-drawer-overlay--open");
-      drawerPanel.classList.add("detail-drawer-panel--open");
-      overlay.removeAttribute("aria-hidden");
-      const firstInput = drawerPanel.querySelector("input, select, button");
-      if (firstInput) firstInput.focus();
-    }
-    function closeDrawer() {
-      overlay.classList.remove("detail-drawer-overlay--open");
-      drawerPanel.classList.remove("detail-drawer-panel--open");
-      overlay.setAttribute("aria-hidden", "true");
-    }
-    overlay.addEventListener("click", closeDrawer);
-    const drawerHeader = document.createElement("div");
-    drawerHeader.className = "detail-drawer-header";
-    const drawerTitleEl = document.createElement("h2");
-    drawerTitleEl.id = "drawer-title";
-    drawerTitleEl.className = "detail-drawer-title";
-    drawerTitleEl.textContent = "编辑项目";
-    const closeBtn = document.createElement("button");
-    closeBtn.type = "button";
-    closeBtn.className = "detail-drawer-close";
-    closeBtn.setAttribute("aria-label", "关闭编辑面板");
-    closeBtn.textContent = "×";
-    closeBtn.addEventListener("click", closeDrawer);
-    drawerHeader.appendChild(drawerTitleEl);
-    drawerHeader.appendChild(closeBtn);
-    drawerPanel.appendChild(drawerHeader);
-    const drawerBody = document.createElement("div");
-    drawerBody.className = "detail-drawer-body";
-    drawerBody.appendChild(createInput({ id: "draw-name", label: "项目名称", required: true, value: "" }));
-    drawerBody.appendChild(createInput({ id: "draw-owner", label: "负责人", required: true, value: "" }));
-    drawerBody.appendChild(createInput({ id: "draw-deadline", label: "截止日期", type: "date", required: true }));
-    const prioritySelect = document.createElement("select");
-    prioritySelect.id = "draw-priority";
-    prioritySelect.className = "app-select";
-    ["高", "中", "低"].forEach((p) => {
-      const opt = document.createElement("option");
-      opt.value = p;
-      opt.textContent = p;
-      prioritySelect.appendChild(opt);
-    });
-    drawerBody.appendChild(createFormField({ id: "draw-priority", label: "优先级", required: true, children: prioritySelect }));
-    drawerPanel.appendChild(drawerBody);
-    const drawerFooter = document.createElement("div");
-    drawerFooter.className = "detail-drawer-footer";
-    drawerFooter.appendChild(createButton({ variant: "ghost", type: "button", label: "取消", onClick: closeDrawer }));
-    drawerFooter.appendChild(createButton({ variant: "primary", type: "button", label: "保存更改" }));
-    drawerPanel.appendChild(drawerFooter);
-    function renderRightPanel(project) {
-      rightPanel.innerHTML = "";
-      const rHeader = document.createElement("div");
-      rHeader.className = "detail-right-header";
-      const breadcrumbWrap = document.createElement("div");
-      breadcrumbWrap.style.cssText = "display: flex; flex-direction: column; gap: 8px; flex: 1;";
-      breadcrumbWrap.appendChild(createNav({
-        variant: "breadcrumb",
-        ariaLabel: "当前位置",
-        currentId: "detail",
-        items: [
-          { id: "projects", label: "项目" },
-          { id: "detail", label: project.title }
-        ]
-      }));
-      const rHeaderText = document.createElement("div");
-      rHeaderText.className = "detail-right-header__text";
-      const rTitle = document.createElement("h2");
-      rTitle.className = "detail-item-title";
-      rTitle.textContent = project.title;
-      const rMeta = document.createElement("p");
-      rMeta.className = "detail-item-meta";
-      rMeta.textContent = `负责人：${project.owner} · 截止：${project.deadline}`;
-      rHeaderText.appendChild(rTitle);
-      rHeaderText.appendChild(rMeta);
-      breadcrumbWrap.appendChild(rHeaderText);
-      const rActions = document.createElement("div");
-      rActions.className = "detail-right-header__actions";
-      rActions.appendChild(createButton({ variant: "secondary", size: "sm", label: "分享" }));
-      rActions.appendChild(createButton({
-        variant: "primary",
-        size: "sm",
-        label: "编辑",
-        onClick: () => {
-          const nameInput = drawerBody.querySelector("#draw-name");
-          const ownerInput = drawerBody.querySelector("#draw-owner");
-          if (nameInput) nameInput.value = project.title;
-          if (ownerInput) ownerInput.value = project.owner;
-          const pSelect = drawerBody.querySelector("#draw-priority");
-          if (pSelect) pSelect.value = project.priority;
-          openDrawer();
-        }
-      }));
-      rHeader.appendChild(breadcrumbWrap);
-      rHeader.appendChild(rActions);
-      rightPanel.appendChild(rHeader);
-      const rBody = document.createElement("div");
-      rBody.className = "detail-right-body";
-      const metaGrid = document.createElement("div");
-      metaGrid.className = "detail-meta-grid";
-      metaGrid.setAttribute("data-rule-id", "patterns.detail.meta-grid");
-      [
-        { label: "状态", value: project.status },
-        { label: "优先级", value: project.priority },
-        { label: "进度", value: project.progress },
-        { label: "截止日期", value: project.deadline }
-      ].forEach((item) => {
-        const cell = document.createElement("div");
-        cell.className = "detail-meta-item";
-        const labelEl = document.createElement("p");
-        labelEl.className = "detail-meta-label";
-        labelEl.textContent = item.label;
-        const valueEl = document.createElement("p");
-        valueEl.className = "detail-meta-value";
-        valueEl.textContent = item.value;
-        cell.appendChild(labelEl);
-        cell.appendChild(valueEl);
-        metaGrid.appendChild(cell);
-      });
-      rBody.appendChild(metaGrid);
-      const tabs = createNav({
-        variant: "tabs",
-        ariaLabel: "详情页标签",
-        currentId: "overview",
-        items: [
-          { id: "overview", label: "概览" },
-          { id: "history", label: "动态历史" },
-          { id: "members", label: "成员（3）" }
-        ]
-      });
-      rBody.appendChild(tabs);
-      rBody.appendChild(createCard({
-        variant: "subtle",
-        header: { title: "项目描述" },
-        body: `<p style="font-size:0.9375rem;color:var(--color-neutral-700,#516072);margin:0;line-height:1.6;">${project.description}。本项目旨在提升团队协作效率，建立统一的工作流规范，覆盖设计、开发与测试全链路。</p>`
-      }));
-      rightPanel.appendChild(rBody);
-    }
-    function buildList() {
-      listEl.innerHTML = "";
-      PROJECTS.forEach((project) => {
-        const item = createListItem({
-          title: project.title,
-          description: project.description,
-          meta: project.status,
-          selected: project.id === selectedId,
-          interactive: true,
-          onClick: () => {
-            selectedId = project.id;
-            buildList();
-            renderRightPanel(project);
-          }
-        });
-        listEl.appendChild(item);
-      });
-    }
-    buildList();
-    leftPanel.appendChild(listEl);
-    const initialProject = PROJECTS.find((p) => p.id === selectedId) ?? PROJECTS[0];
-    renderRightPanel(initialProject);
-    page.appendChild(leftPanel);
-    page.appendChild(rightPanel);
-    document.body.appendChild(overlay);
-    document.body.appendChild(drawerPanel);
-    const observer = new MutationObserver(() => {
-      if (!document.body.contains(page)) {
-        overlay.remove();
-        drawerPanel.remove();
-        observer.disconnect();
-      }
-    });
-    observer.observe(container, { childList: true });
-    container.appendChild(page);
-  }
-
-  // src/pages/form.ts
-  var _stylesInjected18 = false;
-  function injectStyles18() {
-    if (_stylesInjected18) return;
-    _stylesInjected18 = true;
-    const s = document.createElement("style");
-    s.textContent = `
-    .form-page {
-      min-height: 100vh; background: var(--color-neutral-50, #f8faff);
-      padding: 32px; box-sizing: border-box;
-    }
-    .form-page-inner { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
-    .form-page-header { display: flex; flex-direction: column; gap: 4px; }
-    .form-page-title { font-size: 1.375rem; font-weight: 700; color: var(--color-neutral-900, #141b27); margin: 0; }
-    .form-page-desc { font-size: 0.875rem; color: var(--color-neutral-500, #7b8799); margin: 0; }
-    .form-section {
-      background: var(--sys-surface-raised); border: 1px solid var(--color-neutral-200, #e7edf6);
-      border-radius: var(--radius-lg, 16px); padding: 24px;
-      display: flex; flex-direction: column; gap: 20px;
-    }
-    body[data-theme='dark'] .form-section { background: var(--sys-surface-raised); border-color: rgba(255,255,255,0.08); }
-    .form-section-heading {
-      font-size: 1rem; font-weight: 600; color: var(--color-neutral-900, #141b27); margin: 0 0 4px;
-      padding-bottom: 12px; border-bottom: 1px solid var(--color-neutral-100, #eff3f9);
-    }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 540px) { .form-row-2 { grid-template-columns: 1fr; } }
-    .app-select {
-      width: 100%; padding: 8px 12px;
-      font-size: var(--font-size-body, 0.9375rem); font-family: inherit;
-      background: var(--color-neutral-50, #f8faff); color: var(--color-neutral-900, #141b27);
-      border: 1px solid var(--color-neutral-300, #d4deed);
-      border-radius: var(--radius-md, 12px); outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s; cursor: pointer;
-    }
-    .app-select:hover { border-color: var(--color-neutral-400, #a7b3c4); }
-    .app-select:focus-visible {
-      border-color: var(--color-brand-500, #4f6df5);
-      box-shadow: 0 0 0 3px var(--color-brand-100, #e2e8ff);
-    }
-    .app-textarea {
-      width: 100%; padding: 8px 12px; box-sizing: border-box;
-      font-size: var(--font-size-body, 0.9375rem); font-family: inherit;
-      background: var(--color-neutral-50, #f8faff); color: var(--color-neutral-900, #141b27);
-      border: 1px solid var(--color-neutral-300, #d4deed);
-      border-radius: var(--radius-md, 12px); outline: none; resize: vertical;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .app-textarea:hover { border-color: var(--color-neutral-400, #a7b3c4); }
-    .app-textarea:focus-visible {
-      border-color: var(--color-brand-500, #4f6df5);
-      box-shadow: 0 0 0 3px var(--color-brand-100, #e2e8ff);
-    }
-    .form-fieldset {
-      border: 1px solid var(--color-neutral-200, #e7edf6);
-      border-radius: var(--radius-md, 12px); padding: 16px 20px;
-      margin: 0; display: flex; flex-direction: column; gap: 10px;
-      background: var(--color-neutral-50, #f8faff);
-    }
-    .form-fieldset__legend {
-      font-size: 0.875rem; font-weight: 600; color: var(--color-neutral-800, #2e3847); padding: 0 4px;
-    }
-    .form-checkbox-label {
-      display: flex; align-items: center; gap: 10px; cursor: pointer;
-      font-size: 0.875rem; color: var(--color-neutral-700, #516072);
-      border-radius: var(--radius-sm, 8px); padding: 4px 2px;
-    }
-    .form-checkbox-label input[type=checkbox] {
-      width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
-      accent-color: var(--color-brand-500, #4f6df5); cursor: pointer;
-    }
-    .form-checkbox-label:focus-within { outline: 3px solid var(--color-brand-300, #9aadff); outline-offset: 2px; }
-    .form-actions {
-      display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;
-      padding: 16px 0 0; border-top: 1px solid var(--color-neutral-200, #e7edf6);
-    }
-    .form-error-count {
-      font-size: 0.8125rem; color: var(--color-danger-700, #8f3526);
-      background: var(--color-danger-50, #fdf1ef);
-      border-radius: var(--radius-sm, 8px); padding: 2px 8px; font-weight: 500;
-      align-self: center; margin-right: auto;
-    }
-  `;
-    document.head.appendChild(s);
-  }
-  function renderForm(container) {
-    injectStyles18();
-    const page = document.createElement("div");
-    page.className = "form-page";
-    page.setAttribute("data-rule-id", "patterns.page.form");
-    const inner = document.createElement("div");
-    inner.className = "form-page-inner";
-    inner.appendChild(createNav({
-      variant: "breadcrumb",
-      ariaLabel: "当前位置",
-      currentId: "new-member",
-      items: [
-        { id: "home", label: "首页" },
-        { id: "members", label: "成员管理" },
-        { id: "new-member", label: "新增成员" }
-      ]
-    }));
-    const pageHeader = document.createElement("div");
-    pageHeader.className = "form-page-header";
-    const h1 = document.createElement("h1");
-    h1.className = "form-page-title";
-    h1.textContent = "新增成员";
-    const desc = document.createElement("p");
-    desc.className = "form-page-desc";
-    desc.textContent = "填写成员信息后发送邀请，成员接受后自动加入工作台。";
-    pageHeader.appendChild(h1);
-    pageHeader.appendChild(desc);
-    inner.appendChild(pageHeader);
-    inner.appendChild(createBanner({
-      variant: "danger",
-      title: "提交失败，请修正以下错误",
-      description: "手机号格式不正确。请检查并重新填写。",
-      dismissible: false
-    }));
-    const sec1 = document.createElement("section");
-    sec1.className = "form-section";
-    sec1.setAttribute("aria-labelledby", "sec1-heading");
-    sec1.setAttribute("data-rule-id", "patterns.form.04a-section");
-    const sec1Heading = document.createElement("h2");
-    sec1Heading.id = "sec1-heading";
-    sec1Heading.className = "form-section-heading";
-    sec1Heading.textContent = "基本信息";
-    sec1.appendChild(sec1Heading);
-    sec1.appendChild(createInput({
-      id: "f-name",
-      label: "姓名",
-      placeholder: "请输入真实姓名",
-      required: true,
-      value: "张晓明"
-    }));
-    const row1 = document.createElement("div");
-    row1.className = "form-row-2";
-    row1.appendChild(createInput({
-      id: "f-email",
-      label: "邮箱地址",
-      type: "email",
-      placeholder: "name@company.com",
-      required: true,
-      value: "zhang@company.com",
-      helper: "邀请链接将发送至此邮箱"
-    }));
-    row1.appendChild(createInput({
-      id: "f-phone",
-      label: "手机号",
-      type: "tel",
-      placeholder: "138 0000 0000",
-      required: true,
-      value: "1380000",
-      invalid: true,
-      error: "手机号格式不正确，请输入 11 位有效手机号"
-    }));
-    sec1.appendChild(row1);
-    inner.appendChild(sec1);
-    const sec2 = document.createElement("section");
-    sec2.className = "form-section";
-    sec2.setAttribute("aria-labelledby", "sec2-heading");
-    const sec2Heading = document.createElement("h2");
-    sec2Heading.id = "sec2-heading";
-    sec2Heading.className = "form-section-heading";
-    sec2Heading.textContent = "组织信息";
-    sec2.appendChild(sec2Heading);
-    const row2 = document.createElement("div");
-    row2.className = "form-row-2";
-    const deptSelect = document.createElement("select");
-    deptSelect.id = "f-dept";
-    deptSelect.className = "app-select";
-    deptSelect.setAttribute("aria-required", "true");
-    ["设计部门", "工程部门", "产品部门", "市场部门", "运营部门"].forEach((d, i) => {
-      const opt = document.createElement("option");
-      opt.value = String(i + 1);
-      opt.textContent = d;
-      if (i === 0) opt.selected = true;
-      deptSelect.appendChild(opt);
-    });
-    row2.appendChild(createFormField({
-      id: "f-dept",
-      label: "所属部门",
-      required: true,
-      children: deptSelect
-    }));
-    const roleSelect = document.createElement("select");
-    roleSelect.id = "f-role";
-    roleSelect.className = "app-select";
-    ["普通成员", "项目负责人", "部门管理员", "超级管理员"].forEach((r, i) => {
-      const opt = document.createElement("option");
-      opt.value = String(i + 1);
-      opt.textContent = r;
-      if (i === 0) opt.selected = true;
-      roleSelect.appendChild(opt);
-    });
-    row2.appendChild(createFormField({
-      id: "f-role",
-      label: "角色权限",
-      required: true,
-      helper: "管理员可修改工作台设置",
-      children: roleSelect
-    }));
-    sec2.appendChild(row2);
-    const bio = document.createElement("textarea");
-    bio.id = "f-bio";
-    bio.className = "app-textarea";
-    bio.rows = 3;
-    bio.placeholder = "请简要介绍该成员的职责范围（可选）";
-    sec2.appendChild(createFormField({
-      id: "f-bio",
-      label: "职责描述",
-      children: bio,
-      helper: "最多 200 字"
-    }));
-    inner.appendChild(sec2);
-    const sec3 = document.createElement("section");
-    sec3.className = "form-section";
-    sec3.setAttribute("aria-labelledby", "sec3-heading");
-    const sec3Heading = document.createElement("h2");
-    sec3Heading.id = "sec3-heading";
-    sec3Heading.className = "form-section-heading";
-    sec3Heading.textContent = "通知设置";
-    sec3.appendChild(sec3Heading);
-    const fieldset = document.createElement("fieldset");
-    fieldset.className = "form-fieldset";
-    fieldset.setAttribute("data-rule-id", "components.form-field.group");
-    const legend = document.createElement("legend");
-    legend.className = "form-fieldset__legend";
-    legend.textContent = "接收通知方式";
-    fieldset.appendChild(legend);
-    [
-      { id: "f-notify-email", label: "邮件通知（推荐）", checked: true },
-      { id: "f-notify-system", label: "系统内消息", checked: true },
-      { id: "f-notify-sms", label: "短信提醒（仅重要事项）", checked: false }
-    ].forEach((opt) => {
-      const label = document.createElement("label");
-      label.className = "form-checkbox-label";
-      label.setAttribute("for", opt.id);
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.id = opt.id;
-      cb.checked = opt.checked;
-      const text = document.createTextNode(opt.label);
-      label.appendChild(cb);
-      label.appendChild(text);
-      fieldset.appendChild(label);
-    });
-    sec3.appendChild(fieldset);
-    inner.appendChild(sec3);
-    const actionsBar = document.createElement("div");
-    actionsBar.className = "form-actions";
-    const errorCount = document.createElement("span");
-    errorCount.className = "form-error-count";
-    errorCount.setAttribute("role", "status");
-    errorCount.textContent = "1 处错误";
-    actionsBar.appendChild(errorCount);
-    actionsBar.appendChild(createButton({ variant: "ghost", type: "button", label: "取消" }));
-    actionsBar.appendChild(createButton({ variant: "secondary", type: "button", label: "存为草稿" }));
-    actionsBar.appendChild(createButton({ variant: "primary", type: "submit", label: "发送邀请" }));
-    inner.appendChild(actionsBar);
-    page.appendChild(inner);
-    container.appendChild(page);
-  }
-
   // src/gallery.ts
-  var pages = {
-    components: renderComponents,
-    login: renderLogin,
-    dashboard: renderDashboard,
-    list: renderList,
-    detail: renderDetail,
-    form: renderForm
-  };
+  var pages = { components: renderComponents };
   var app = document.getElementById("app");
   var styles = document.createElement("style");
   document.head.append(styles);
   document.addEventListener("submit", (e) => e.preventDefault());
-  function update(page, css, theme, density) {
+  var currentPage = "components";
+  var ro = null;
+  function notifyHeight() {
+    if (currentPage !== "components") return;
+    const h = Math.max(480, Math.ceil(app.scrollHeight + 24));
+    try {
+      window.parent.postMessage({ type: "xq-studio-height", height: h }, "*");
+    } catch {
+    }
+  }
+  function filter(query, categoryIndex) {
+    if (currentPage !== "components") return;
+    const q = query.trim().toLowerCase();
+    const sections = [...document.querySelectorAll(".cx-section")];
+    let visible = 0;
+    sections.forEach((sec, idx) => {
+      const matchCat = categoryIndex === "all" || String(idx) === categoryIndex;
+      const text = (sec.textContent || "").toLowerCase();
+      const matchQuery = !q || text.includes(q);
+      const show = matchCat && matchQuery;
+      sec.hidden = !show;
+      if (show) visible++;
+    });
+    let empty = document.querySelector(".cx-empty");
+    if (!visible) {
+      if (!empty) {
+        empty = document.createElement("div");
+        empty.className = "cx-empty";
+        empty.textContent = "没有找到匹配的组件，试试清空筛选或切换分类";
+        app.querySelector(".cx-page")?.append(empty);
+      }
+      empty.hidden = false;
+    } else if (empty) {
+      empty.hidden = true;
+    }
+    requestAnimationFrame(notifyHeight);
+  }
+  function update(page, css, theme, density, scene = "blue") {
+    currentPage = page;
     for (const el of [document.documentElement, document.body]) {
       el.dataset.theme = theme;
       el.dataset.density = density;
+      el.dataset.page = page;
+      el.dataset.scene = scene;
     }
     styles.textContent = base_default + "\n" + css;
     hydrateCompTokens();
@@ -3237,17 +2178,40 @@ var XqStudio = (() => {
         const modal = document.querySelector(".app-modal-stage");
         const open = document.createElement("button");
         open.className = "app-button app-button--primary app-button--md";
-        open.textContent = "打开对话框";
+        open.textContent = "打开交互对话框";
         open.onclick = () => dialog.showModal();
         modal.before(open);
         dialog.append(modal);
         modal.querySelectorAll("button").forEach((button) => button.onclick = () => dialog.close());
         document.body.append(dialog);
+        const wideIndices = /* @__PURE__ */ new Set([2, 3, 4, 5, 6, 7, 10]);
         document.querySelectorAll(".cx-section").forEach((section2, index) => {
           section2.id = "group-" + index;
+          section2.dataset.index = String(index + 1).padStart(2, "0");
+          if (wideIndices.has(index)) section2.classList.add("cx-section--wide");
+          const heading = section2.querySelector(".cx-section__heading");
+          if (heading && !heading.querySelector(".cx-section__num")) {
+            const badge = document.createElement("span");
+            badge.className = "cx-section__num";
+            badge.textContent = section2.dataset.index;
+            heading.prepend(badge);
+          }
+          const children = [...section2.children].filter((el) => el !== heading && el.tagName !== "DETAILS");
+          if (children.length && !section2.querySelector(".cx-stage")) {
+            const stage = document.createElement("div");
+            stage.className = "cx-stage";
+            children.forEach((c) => stage.append(c));
+            section2.append(stage);
+          }
         });
+        if (!ro && typeof ResizeObserver !== "undefined") {
+          ro = new ResizeObserver(() => notifyHeight());
+          ro.observe(app);
+        }
+        document.addEventListener("toggle", () => requestAnimationFrame(notifyHeight), true);
       }
     }
+    requestAnimationFrame(notifyHeight);
   }
   return __toCommonJS(gallery_exports);
 })();

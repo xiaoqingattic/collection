@@ -13,17 +13,24 @@ const groups = [
   ['对话框','createModal({ title: "删除草稿？" }, [createButton({ label: "取消" })])'],
   ['设计令牌','color: var(--sys-text-default);\nbackground: var(--sys-surface-raised);']
 ];
-const demos = {login:'登录',dashboard:'仪表盘',list:'数据列表',detail:'详情',form:'表单'};
-let pageId = 'login';
-let chapter = '01-principles';
-const checked = new Set();
+let activeCategory = 'all';
+let componentQuery = '';
+
+window.addEventListener('message', event => {
+  if (event.data?.type === 'xq-studio-height' && typeof event.data.height === 'number') {
+    const frame = document.querySelector('#components iframe');
+    if (frame) frame.style.height = Math.max(520, event.data.height) + 'px';
+  }
+});
 
 function toolbar(labels, selected, click) {
   const bar = document.createElement('div');
   bar.className = 'studio-menu';
-  for (const [id,label] of Object.entries(labels)) {
+  const list = Array.isArray(labels) ? labels : Object.entries(labels);
+  for (const [id,label] of list) {
     const btn = document.createElement('button');
     btn.type = 'button';
+    btn.dataset.value = id;
     btn.textContent = label;
     btn.setAttribute('aria-pressed',String(id===selected));
     btn.onclick = () => {
@@ -35,112 +42,72 @@ function toolbar(labels, selected, click) {
   return bar;
 }
 
-function preview(section, page) {
+function applyComponentFilter() {
+  const frame = document.querySelector('#components iframe');
+  if (frame?.contentWindow?.XqStudio?.filter) {
+    frame.contentWindow.XqStudio.filter(componentQuery, activeCategory);
+  }
+  const menu = document.querySelector('#components .studio-menu');
+  if (menu) {
+    for (const btn of menu.children) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.value === activeCategory));
+    }
+  }
+}
+
+function setComponentSearch(query, category) {
+  if (typeof query === 'string') componentQuery = query;
+  if (typeof category === 'string') activeCategory = category;
+  applyComponentFilter();
+}
+
+function preview(section) {
   let frame = section.querySelector('iframe');
   const update = () => {
     const doc = frame.contentDocument;
     const data = samples[active.id];
-    frame.contentWindow.XqStudio.update(page,data.tokens+'\n'+data.density,root.dataset.theme,root.dataset.density);
+    frame.contentWindow.XqStudio.update(
+      'components',
+      data.tokens + '\n' + data.density,
+      root.dataset.theme,
+      root.dataset.density,
+      active.key || 'blue'
+    );
     doc.querySelectorAll('.cx-section').forEach((group,i) => {
       if (group.querySelector('details')) return;
       const code = doc.createElement('details');
-      code.innerHTML = '<summary>使用示例</summary><pre></pre>';
+      code.innerHTML = '<summary>查看使用示例</summary><pre></pre>';
       code.querySelector('pre').textContent = groups[i][1];
       group.append(code);
     });
+    applyComponentFilter();
   };
-  if (frame?.dataset.page === page) {
+  if (frame?.dataset.page === 'components') {
     if (frame.contentWindow.XqStudio) update();
     return;
   }
   frame = document.createElement('iframe');
-  frame.title = page === 'components' ? '组件示例' : demos[page];
-  frame.dataset.page = page;
+  frame.title = '组件示例';
+  frame.dataset.page = 'components';
   frame.onload = update;
   frame.srcdoc = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"></head>'+
     '<body><main id="app"></main><script src="studio/gallery.js"></script></body></html>';
   section.querySelector('.studio-view').replaceChildren(frame);
 }
 
-function renderRules(section) {
-  const data = samples[active.id];
-  const renderer = new XqStudio.Rules(data.sections,data.dataviz);
-  const titles = {};
-  for (const part of Object.values(data.sections)) titles[part.id] = part.id.split('-')[0]+'　'+part.title;
-  titles.checks = '自检清单';
-  titles.charts = '数据可视化';
-  const article = document.createElement('article');
-  const menu = toolbar(titles,chapter,id=>{
-    chapter = id;
-    renderRules(section);
-    window.scrollTo(0,0);
-  });
-  const previous = section.querySelector('.studio-menu');
-  const left = previous?.scrollLeft || 0;
-  const top = previous?.scrollTop || 0;
-  section.replaceChildren(menu,article);
-  menu.scrollTo(left,top);
-  const title = document.createElement('h2');
-  title.textContent = titles[chapter];
-  article.append(title);
-  if (chapter === 'checks') {
-    for (const group of data.checklists) {
-      const header = document.createElement('h3');
-      header.textContent = titles[group.sectionId] || group.sectionId;
-      article.append(header);
-      for (const item of group.items) {
-        const key = [active.id,group.sectionId,item.check].join('/');
-        const label = document.createElement('label');
-        const input = document.createElement('input');
-        input.type = 'checkbox';
-        input.checked = checked.has(key);
-        input.onchange = ()=> input.checked ? checked.add(key) : checked.delete(key);
-        label.append(input,item.check+' · '+item.how);
-        article.append(label);
-      }
-    }
-    return;
-  }
-  if (chapter === 'charts') {
-    article.insertAdjacentHTML('beforeend',renderer.renderDataviz());
-    return;
-  }
-  const part = data.sections[chapter];
-  article.insertAdjacentHTML('beforeend',renderer.renderStructured(chapter));
-  if (part.body) {
-    const copy = document.createElement('div');
-    copy.className = 'rule-copy';
-    copy.textContent = part.body.replace(/^#+ /gm,'').replaceAll('**','').replaceAll(String.fromCharCode(96),'');
-    article.append(copy);
-  }
-}
-
 function refreshStudio() {
-  const section = document.querySelector('main > section:not([hidden])');
-  if (section.id === 'rules') return renderRules(section);
-  if (!['components','pages'].includes(section.id)) return;
-  const gallery = section.id === 'components';
+  const section = document.querySelector('main > section:not(.studio-hero):not([hidden])');
+  if (!section || section.id !== 'components') return;
   if (!section.firstElementChild) {
     const view = document.createElement('div');
     view.className = 'studio-view';
-    if (gallery) {
-      const menu = toolbar(groups.map(g=>g[0]),'0',id=>{
-        const frame = view.querySelector('iframe');
-        const group = frame.contentDocument.getElementById('group-'+id);
-        if (group) frame.contentWindow.scrollTo(0,group.offsetTop-16);
-      });
-      section.append(menu,view);
-    } else {
-      const pages = toolbar(demos,pageId,id=>{
-        pageId = id;
-        preview(section,id);
-      });
-      const sizes = toolbar({full:'自适应',tablet:'平板',mobile:'手机'},'full',id=>view.dataset.size=id);
-      const tools = document.createElement('div');
-      tools.className = 'page-tools';
-      tools.append(pages,sizes);
-      section.append(tools,view);
-    }
+    const labels = [['all', '全部组件'], ...groups.map((g, i) => [String(i), g[0]])];
+    const menu = toolbar(labels, activeCategory, id => {
+      activeCategory = id;
+      applyComponentFilter();
+      if (typeof syncHeroChips === 'function') syncHeroChips();
+    });
+    section.append(menu, view);
   }
-  preview(section,gallery?'components':pageId);
+  preview(section);
 }

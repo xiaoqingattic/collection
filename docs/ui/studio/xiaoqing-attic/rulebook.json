@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "templateId": "xiaoqing-baseline",
+  "templateId": "xiaoqing-attic",
   "templateVersion": 2,
   "brief": {
-    "tone": "小晴通用模板",
+    "tone": "暖纸阁楼",
     "audience": "个人与开发者",
-    "density": "cozy",
-    "industry": "小晴应用",
+    "density": "comfortable",
+    "industry": "站点",
     "theme": "both"
   },
   "sections": {
@@ -16,61 +16,57 @@
       "frontmatter": {
         "cards": [
           {
-            "title": "克制",
-            "description": "不过度装饰，避免营销页语气，保持专业工作台感。"
+            "title": "暖纸手帐阁楼",
+            "description": "忠实按「小晴的阁楼」真实页面规范设计：1120px 宽松版心、暖光宣纸（#FFFBF1）与双层麻纸点纹、通栏底线纯文字导航、左文右画阁楼实绘首屏，以及暖宣纸/浅豆绿/暖杏桃无四面框暖色块与纸胶带。"
           },
           {
-            "title": "稳定",
-            "description": "通过半透明表面、细边框和轻阴影建立层级。"
+            "title": "展陈优先",
+            "description": "主题氛围与组件零件在同一画布里呈现，切换主题即切换整套界面语言。"
           },
           {
-            "title": "现代",
-            "description": "允许玻璃态质感，但 blur 和渐变必须服务信息结构。"
+            "title": "易读可及",
+            "description": "艺术色彩负责氛围与情绪，正文、操作和焦点严格满足明暗双模式对比度。"
           },
           {
-            "title": "专业",
-            "description": "中高信息密度优先，界面要帮助用户更快进入动作。"
+            "title": "连贯一致",
+            "description": "字体、圆角、边框、密度与组件形态全部受规范驱动，切换不丢层级。"
           }
         ],
         "do": [
           {
-            "title": "通过透明度和边框建立层级",
-            "description": "优先使用 overlay surface、细亮边和轻阴影，而不是厚色块堆叠。"
+            "title": "整页按阁楼手帐规范构建",
+            "description": "顶栏为通栏细底线 + 纯文字宽字距导航（无实色方块/胶囊框），首屏开放式直排配阁楼实绘插画，卡片采用无四面硬框暖色块加顶置纸胶带，语义色用松针绿/旧黄铜/书脊暖红/青花瓷蓝手帐颜料，默认 comfortable 宽松密度。"
           },
           {
-            "title": "主色只用于关键强调",
-            "description": "品牌蓝只留给选中态、主动作和关键信息，保持克制。"
+            "title": "让图标与文字互相补充",
+            "description": "导航图标跟随文字色；单独出现的图标按钮必须提供可读名称。"
           },
           {
-            "title": "保持工作台密度",
-            "description": "合理压缩间距，提高屏效，避免营销页式大留白。"
+            "title": "给作品与组件留出呼吸感",
+            "description": "卡片内保持充裕留白和轻盈悬停反馈，避免密集边框堆砌。"
           },
           {
-            "title": "状态矩阵保持一致",
-            "description": "同一组件同一 state 在不同位置必须呈现相同视觉语言。"
+            "title": "让状态清晰可辨",
+            "description": "选中态同时用色块、底线或对勾表达，错误提示写明原因与恢复方式。"
           }
         ],
         "dont": [
           {
-            "title": "不要做厚重卡片墙",
-            "description": "避免一层层实色背景套娃，破坏内容层次。"
+            "title": "用冷白卡片加四周硬边框或现代大毛玻璃盒",
+            "description": "阁楼坚持暖宣纸直排与无四面边框暖色块，避免冰冷纯白方框。"
           },
           {
-            "title": "不要把 hover 做成 selected",
-            "description": "未选中项不能比当前选中项更亮、更抢。"
+            "title": "给顶栏纯文字菜单叠加深色实心背景块",
+            "description": "阁楼一级菜单选中态只用松墨绿文字与细底线，保持纸面通透可读。"
           },
           {
-            "title": "不要把页面标题和 shell 说明混成一套",
-            "description": "顶部上下文 copy 必须轻于真正页面标题。"
-          },
-          {
-            "title": "不要用颜色作为唯一信号",
-            "description": "状态、错误、选中都必须同时配合 icon / 文字 / 形状变化。"
+            "title": "混入冷荧光辅色",
+            "description": "语义色必须使用松针绿、旧黄铜、书脊暖红、青花瓷蓝等暖系手帐颜料。"
           }
         ]
       },
-      "body": "## 核心理念\n\n小晴的界面定位是**长期陪伴型 AI 工作台**，视觉语言在\"专业工具\"与\"温度陪伴\"之间取平衡。四条核心原则：**克制、稳定、现代、专业**。\n\n这四条同时成立——任何单独强调一条都会失衡。例如只强调\"现代\"会走向炫技浮夸；只强调\"专业\"会走向冷硬不友好。\n\n## 使用边界\n\n- 大部分视觉决策都可以通过\"这样做是否更克制 / 更稳定 / 更现代 / 更专业\"来自检\n- 遇到冲突时，**稳定优先于现代**——宁可少一点装饰，不能牺牲可读性与一致性",
-      "customized": false,
+      "body": "### 暖纸阁楼的使用边界\n\n忠实按「小晴的阁楼」真实页面规范设计：1120px 宽松版心、暖光宣纸（#FFFBF1）与双层麻纸点纹、通栏底线纯文字导航、左文右画阁楼实绘首屏，以及暖宣纸/浅豆绿/暖杏桃无四面框暖色块与纸胶带。 当装饰影响阅读时，先减弱光晕和纹样，再复查文字与底色对比。",
+      "customized": true,
       "stabilityLevel": "stable"
     },
     "02-tokens": {
@@ -106,81 +102,106 @@
         "ref": {
           "color": {
             "brand": {
-              "50": "#eef2ff",
-              "100": "#e2e8ff",
-              "200": "#c5d0ff",
-              "300": "#9aadff",
-              "400": "#738df5",
-              "500": "#4f6df5",
-              "600": "#4562ea",
-              "700": "#3f5ddd",
-              "800": "#2f47a8",
-              "900": "#1f2e70"
+              "50": "#F2F5EC",
+              "100": "#E9EEDE",
+              "200": "#CDD9BE",
+              "300": "#A8BE9B",
+              "400": "#92B49E",
+              "500": "#365B4B",
+              "600": "#2A4A3C",
+              "700": "#223B30",
+              "800": "#22332A",
+              "900": "#15221B"
             },
             "neutral": {
-              "50": "#f8faff",
-              "100": "#eff3f9",
-              "200": "#e7edf6",
-              "300": "#d4deed",
-              "400": "#a7b3c4",
-              "500": "#7b8799",
-              "600": "#626d7e",
-              "700": "#516072",
-              "800": "#2e3847",
-              "900": "#141b27"
+              "50": "#f5f1e6",
+              "100": "#ece6dc",
+              "200": "#d9d2c6",
+              "300": "#c6bdb1",
+              "400": "#b2a89c",
+              "500": "#9f9387",
+              "600": "#8c7f71",
+              "700": "#796a5c",
+              "800": "#665547",
+              "900": "#534032"
             },
             "success": {
-              "50": "#eefaf2",
-              "100": "#d8f2e2",
-              "200": "#c5ead2",
-              "300": "#97d6b1",
-              "400": "#4faf7f",
-              "500": "#2d9462",
-              "600": "#1f7a46",
-              "700": "#155a33",
-              "800": "#0e3f23",
-              "900": "#062817"
+              "50": "#E6F2E8",
+              "100": "#CFE5D3",
+              "200": "#A7CFAF",
+              "300": "#8AC6A5",
+              "400": "#7BC09D",
+              "500": "#3F8663",
+              "600": "#2B6B4D",
+              "700": "#21533B",
+              "800": "#1A3628",
+              "900": "#102319"
             },
             "warning": {
-              "50": "#fff4de",
-              "100": "#ffe6b3",
-              "200": "#f1d6a8",
-              "300": "#e9bc74",
-              "400": "#d49242",
-              "500": "#c37520",
-              "600": "#a85d12",
-              "700": "#7e440d",
-              "800": "#552d08",
-              "900": "#311b04"
+              "50": "#FBF0D9",
+              "100": "#F6E0B5",
+              "200": "#F3BF62",
+              "300": "#EFC06B",
+              "400": "#EAB865",
+              "500": "#C98528",
+              "600": "#9A5B10",
+              "700": "#76450B",
+              "800": "#3E2C12",
+              "900": "#271B0A"
             },
             "danger": {
-              "50": "#fdf1ef",
-              "100": "#fbddd7",
-              "200": "#f4cfc8",
-              "300": "#ebaa9f",
-              "400": "#d87c6c",
-              "500": "#c95a49",
-              "600": "#b64734",
-              "700": "#8f3526",
-              "800": "#5e2218",
-              "900": "#36130d"
+              "50": "#FCECE8",
+              "100": "#F7D6CE",
+              "200": "#F1B4A6",
+              "300": "#EF9A8B",
+              "400": "#EE8776",
+              "500": "#C84E3C",
+              "600": "#B03B2C",
+              "700": "#8B2E22",
+              "800": "#451E19",
+              "900": "#2B120E"
             },
             "info": {
-              "50": "#ecf3fe",
-              "100": "#cfdefc",
-              "200": "#b0c7f8",
-              "300": "#84a7f1",
-              "400": "#5c87e6",
-              "500": "#3d6bd6",
-              "600": "#2f55b8",
-              "700": "#234191",
-              "800": "#172a61",
-              "900": "#0c1736"
+              "50": "#E8F0F5",
+              "100": "#D2E2EC",
+              "200": "#ADC9DB",
+              "300": "#97BED8",
+              "400": "#86B5D4",
+              "500": "#4B7B9B",
+              "600": "#355E7A",
+              "700": "#27485E",
+              "800": "#1B2E3C",
+              "900": "#101D26"
             },
             "theme": {
-              "surface-raised-light": "#ffffff",
-              "text-on-brand-light": "#0a0a0a",
-              "text-on-brand-dark": "#2b2b2b"
+              "color-brand-primary-light": "#365b4b",
+              "color-brand-primary-dark": "#92b49e",
+              "color-brand-primary-hover-light": "#3a5444",
+              "color-brand-primary-hover-dark": "#a3c0ae",
+              "color-brand-primary-soft-light": "#e9eede",
+              "color-brand-primary-soft-dark": "#22332A",
+              "surface-page-light": "#fffbf1",
+              "surface-page-dark": "#1D1712",
+              "surface-raised-light": "#FFF9ED",
+              "surface-raised-dark": "#2A221B",
+              "surface-sunken-light": "#f3ecdc",
+              "surface-sunken-dark": "#241D17",
+              "text-default-light": "#493627",
+              "text-default-dark": "#fffbf1",
+              "text-muted-light": "#766452",
+              "text-muted-dark": "#c8c3b9",
+              "text-subtle-light": "#766452",
+              "text-subtle-dark": "#c8c3b9",
+              "text-on-brand-light": "#FFFBED",
+              "text-on-brand-dark": "#1D1712",
+              "text-link-light": "#365b4b",
+              "text-link-dark": "#92b49e",
+              "border-subtle-light": "#dacbb6",
+              "border-subtle-dark": "#504942",
+              "border-strong-light": "#766452",
+              "border-strong-dark": "#99938a",
+              "border-focus-light": "#365b4b",
+              "border-focus-dark": "#92b49e"
             }
           },
           "fontSize": {
@@ -225,19 +246,19 @@
             "8": "48px"
           },
           "radius": {
-            "xs": "6px",
-            "sm": "8px",
-            "md": "12px",
-            "lg": "16px",
-            "xl": "20px",
-            "2xl": "24px",
+            "xs": "3px",
+            "sm": "5px",
+            "md": "6px",
+            "lg": "8px",
+            "xl": "10px",
+            "2xl": "12px",
             "pill": "999px",
             "bubble": "18px"
           },
           "shadow": {
-            "panel": "0 1px 2px rgba(20,27,39,0.06), 0 8px 24px rgba(20,27,39,0.08)",
-            "item": "0 1px 2px rgba(20,27,39,0.05), 0 2px 6px rgba(20,27,39,0.06)",
-            "overlay": "0 10px 32px rgba(20,27,39,0.16), 0 2px 8px rgba(20,27,39,0.08)"
+            "panel": "1px 4px 12px rgba(118,88,45,0.12), 0 0 0 1px rgba(121,87,45,0.06)",
+            "item": "0 1px 2px rgba(114,73,35,0.12), 1px 4px 12px rgba(118,88,45,0.10)",
+            "overlay": "0 12px 48px rgba(59,43,32,0.22)"
           },
           "duration": {
             "fast": "160ms",
@@ -276,16 +297,16 @@
           "color": {
             "brand": {
               "primary": {
-                "light": "{ref.color.brand.500}",
-                "dark": "{ref.color.brand.400}"
+                "light": "{ref.color.theme.color-brand-primary-light}",
+                "dark": "{ref.color.theme.color-brand-primary-dark}"
               },
               "primaryHover": {
-                "light": "{ref.color.brand.600}",
-                "dark": "{ref.color.brand.300}"
+                "light": "{ref.color.theme.color-brand-primary-hover-light}",
+                "dark": "{ref.color.theme.color-brand-primary-hover-dark}"
               },
               "primarySoft": {
-                "light": "{ref.color.brand.100}",
-                "dark": "{ref.color.brand.800}"
+                "light": "{ref.color.theme.color-brand-primary-soft-light}",
+                "dark": "{ref.color.theme.color-brand-primary-soft-dark}"
               }
             },
             "success": {
@@ -331,16 +352,16 @@
           },
           "surface": {
             "page": {
-              "light": "{ref.color.neutral.50}",
-              "dark": "{ref.color.neutral.900}"
+              "light": "{ref.color.theme.surface-page-light}",
+              "dark": "{ref.color.theme.surface-page-dark}"
             },
             "raised": {
               "light": "{ref.color.theme.surface-raised-light}",
-              "dark": "{ref.color.neutral.800}"
+              "dark": "{ref.color.theme.surface-raised-dark}"
             },
             "sunken": {
-              "light": "{ref.color.neutral.100}",
-              "dark": "{ref.color.neutral.900}"
+              "light": "{ref.color.theme.surface-sunken-light}",
+              "dark": "{ref.color.theme.surface-sunken-dark}"
             },
             "overlay": {
               "light": "rgba(20,27,39,0.5)",
@@ -349,38 +370,38 @@
           },
           "text": {
             "default": {
-              "light": "{ref.color.neutral.900}",
-              "dark": "{ref.color.neutral.50}"
+              "light": "{ref.color.theme.text-default-light}",
+              "dark": "{ref.color.theme.text-default-dark}"
             },
             "muted": {
-              "light": "{ref.color.neutral.700}",
-              "dark": "{ref.color.neutral.300}"
+              "light": "{ref.color.theme.text-muted-light}",
+              "dark": "{ref.color.theme.text-muted-dark}"
             },
             "subtle": {
-              "light": "{ref.color.neutral.500}",
-              "dark": "{ref.color.neutral.400}"
+              "light": "{ref.color.theme.text-subtle-light}",
+              "dark": "{ref.color.theme.text-subtle-dark}"
             },
             "onBrand": {
               "light": "{ref.color.theme.text-on-brand-light}",
               "dark": "{ref.color.theme.text-on-brand-dark}"
             },
             "link": {
-              "light": "{ref.color.brand.600}",
-              "dark": "{ref.color.brand.300}"
+              "light": "{ref.color.theme.text-link-light}",
+              "dark": "{ref.color.theme.text-link-dark}"
             }
           },
           "border": {
             "subtle": {
-              "light": "{ref.color.neutral.200}",
-              "dark": "{ref.color.neutral.700}"
+              "light": "{ref.color.theme.border-subtle-light}",
+              "dark": "{ref.color.theme.border-subtle-dark}"
             },
             "strong": {
-              "light": "{ref.color.neutral.300}",
-              "dark": "{ref.color.neutral.600}"
+              "light": "{ref.color.theme.border-strong-light}",
+              "dark": "{ref.color.theme.border-strong-dark}"
             },
             "focus": {
-              "light": "{ref.color.brand.500}",
-              "dark": "{ref.color.brand.400}"
+              "light": "{ref.color.theme.border-focus-light}",
+              "dark": "{ref.color.theme.border-focus-dark}"
             }
           },
           "shadow": {
@@ -412,51 +433,27 @@
         },
         "comp": {
           "button": {
-            "primaryBg": {
-              "light": "{sys.color.brand.primary}",
-              "dark": "{sys.color.brand.primary}"
-            },
-            "primaryBgHover": {
-              "light": "{sys.color.brand.primaryHover}",
-              "dark": "{sys.color.brand.primaryHover}"
-            },
-            "primaryText": {
-              "light": "{sys.text.onBrand}",
-              "dark": "{sys.text.onBrand}"
-            },
+            "primaryBg": "{sys.color.brand.primary}",
+            "primaryBgHover": "{sys.color.brand.primaryHover}",
+            "primaryText": "{sys.text.onBrand}",
             "radius": "{ref.radius.md}",
             "paddingY": "{ref.spacing.2}",
             "paddingX": "{ref.spacing.4}",
-            "shadowStyle": "soft",
-            "shape": "rounded"
+            "shadowStyle": "flat",
+            "shape": "pill"
           },
           "input": {
-            "bg": {
-              "light": "{sys.surface.raised}",
-              "dark": "{sys.surface.raised}"
-            },
-            "border": {
-              "light": "{sys.border.subtle}",
-              "dark": "{sys.border.subtle}"
-            },
-            "borderFocus": {
-              "light": "{sys.border.focus}",
-              "dark": "{sys.border.focus}"
-            },
+            "bg": "{sys.surface.raised}",
+            "border": "{sys.border.strong}",
+            "borderFocus": "{sys.border.focus}",
             "radius": "{ref.radius.md}",
             "paddingY": "{ref.spacing.2}",
             "paddingX": "{ref.spacing.3}",
-            "shellStyle": "outlined"
+            "shellStyle": "embossed"
           },
           "card": {
-            "bg": {
-              "light": "{sys.surface.raised}",
-              "dark": "{sys.surface.raised}"
-            },
-            "border": {
-              "light": "{sys.border.subtle}",
-              "dark": "{sys.border.subtle}"
-            },
+            "bg": "{sys.surface.raised}",
+            "border": "transparent",
             "radius": "{ref.radius.lg}",
             "paddingY": "{ref.spacing.4}",
             "paddingX": "{ref.spacing.4}",
@@ -464,8 +461,8 @@
               "light": "{sys.shadow.panel}",
               "dark": "{sys.shadow.panel}"
             },
-            "cornerStyle": "uniform",
-            "hoverLift": "shadow"
+            "cornerStyle": "organic",
+            "hoverLift": "translate"
           },
           "dialog": {
             "bg": {
@@ -479,29 +476,29 @@
             }
           },
           "modal": {
-            "frameStyle": "rounded"
+            "frameStyle": "organic"
           },
           "tag": {
             "shape": "pill",
-            "style": "filled"
+            "style": "sticker"
           },
           "banner": {
-            "style": "line"
+            "style": "illustrated"
           },
           "switch": {
-            "visual": "minimal"
+            "visual": "skeuomorphic"
           },
           "focus": {
-            "ringStyle": "solid"
+            "ringStyle": "dashed"
           },
           "nav": {
-            "itemStyle": "flat"
+            "itemStyle": "underline"
           },
           "tooltip": {
-            "style": "plain"
+            "style": "leaf"
           },
           "icon": {
-            "style": "outline"
+            "style": "hand-drawn"
           }
         },
         "state": {
@@ -518,22 +515,13 @@
             }
           },
           "focus": {
-            "ring": {
-              "light": "{sys.border.focus}",
-              "dark": "{sys.border.focus}"
-            },
+            "ring": "{sys.border.focus}",
             "ringOffset": "2px",
             "ringWidth": "2px"
           },
           "selected": {
-            "bg": {
-              "light": "{sys.color.brand.primarySoft}",
-              "dark": "{sys.color.brand.primarySoft}"
-            },
-            "text": {
-              "light": "{sys.color.brand.primary}",
-              "dark": "{sys.color.brand.primary}"
-            }
+            "bg": "{sys.color.brand.primarySoft}",
+            "text": "{sys.text.default}"
           },
           "disabled": {
             "opacity": 0.5,
@@ -564,6 +552,8 @@
         ],
         "fontFamily": {
           "sans": "Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif",
+          "serif": "'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif",
+          "hand": "'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', serif",
           "mono": "'SFMono-Regular', 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Menlo, Consolas, monospace"
         },
         "breakpoint": {
@@ -586,7 +576,7 @@
         }
       },
       "body": "本节的 token 值见 frontmatter。以下是使用规则的文字说明。\n\n## Color 使用边界\n\n- `brand` 色只用于关键操作与当前位置指示；频率 ≤ 15%\n- `neutral` 承担界面 70%+ 面积，保证整体克制感\n- `feedback` 色（success/warning/danger/info）**只出现在状态反馈**，不作品牌色\n\n## Typography 使用边界\n\n- 字号 6 档：`display / headline / title / body / label / caption`\n- `body` 作为正文基准（15px），不得小于 14px\n- 中英混排优先使用 `Inter` + `PingFang SC` 组合\n\n## Spacing 与 Radius\n\n- Spacing 基数 `4px`，阶梯 9 档（0/4/8/12/16/24/32/40/48）\n- Radius 6 档 + pill + bubble；组件映射固定：`button→md`, `card→lg`, `dialog→xl`\n- 禁止自造非阶梯值",
-      "customized": false,
+      "customized": true,
       "stabilityLevel": "stable"
     },
     "03-states": {
@@ -3180,89 +3170,114 @@
     },
     "voice": {
       "tone": "formal",
-      "buttonStyle": "按钮使用清晰动作动词，先事实后动作，不做情绪包装。",
-      "errorPattern": "错误文案按“发生了什么 / 影响什么 / 你可以怎么做”三段式组织。"
+      "buttonStyle": "用动词说清动作，例如“打开网站”“复制代码”“应用主题”。",
+      "errorPattern": "写明失败原因和恢复方式，保留用户输入。"
     }
   },
   "tokens": {
     "color": {
       "scales": {
         "brand": {
-          "50": "#eef2ff",
-          "100": "#e2e8ff",
-          "200": "#c5d0ff",
-          "300": "#9aadff",
-          "400": "#738df5",
-          "500": "#4f6df5",
-          "600": "#4562ea",
-          "700": "#3f5ddd",
-          "800": "#2f47a8",
-          "900": "#1f2e70"
+          "50": "#F2F5EC",
+          "100": "#E9EEDE",
+          "200": "#CDD9BE",
+          "300": "#A8BE9B",
+          "400": "#92B49E",
+          "500": "#365B4B",
+          "600": "#2A4A3C",
+          "700": "#223B30",
+          "800": "#22332A",
+          "900": "#15221B"
         },
         "neutral": {
-          "50": "#f8faff",
-          "100": "#eff3f9",
-          "200": "#e7edf6",
-          "300": "#d4deed",
-          "400": "#a7b3c4",
-          "500": "#7b8799",
-          "600": "#626d7e",
-          "700": "#516072",
-          "800": "#2e3847",
-          "900": "#141b27"
+          "50": "#f5f1e6",
+          "100": "#ece6dc",
+          "200": "#d9d2c6",
+          "300": "#c6bdb1",
+          "400": "#b2a89c",
+          "500": "#9f9387",
+          "600": "#8c7f71",
+          "700": "#796a5c",
+          "800": "#665547",
+          "900": "#534032"
         },
         "success": {
-          "50": "#eefaf2",
-          "100": "#d8f2e2",
-          "200": "#c5ead2",
-          "300": "#97d6b1",
-          "400": "#4faf7f",
-          "500": "#2d9462",
-          "600": "#1f7a46",
-          "700": "#155a33",
-          "800": "#0e3f23",
-          "900": "#062817"
+          "50": "#E6F2E8",
+          "100": "#CFE5D3",
+          "200": "#A7CFAF",
+          "300": "#8AC6A5",
+          "400": "#7BC09D",
+          "500": "#3F8663",
+          "600": "#2B6B4D",
+          "700": "#21533B",
+          "800": "#1A3628",
+          "900": "#102319"
         },
         "warning": {
-          "50": "#fff4de",
-          "100": "#ffe6b3",
-          "200": "#f1d6a8",
-          "300": "#e9bc74",
-          "400": "#d49242",
-          "500": "#c37520",
-          "600": "#a85d12",
-          "700": "#7e440d",
-          "800": "#552d08",
-          "900": "#311b04"
+          "50": "#FBF0D9",
+          "100": "#F6E0B5",
+          "200": "#F3BF62",
+          "300": "#EFC06B",
+          "400": "#EAB865",
+          "500": "#C98528",
+          "600": "#9A5B10",
+          "700": "#76450B",
+          "800": "#3E2C12",
+          "900": "#271B0A"
         },
         "danger": {
-          "50": "#fdf1ef",
-          "100": "#fbddd7",
-          "200": "#f4cfc8",
-          "300": "#ebaa9f",
-          "400": "#d87c6c",
-          "500": "#c95a49",
-          "600": "#b64734",
-          "700": "#8f3526",
-          "800": "#5e2218",
-          "900": "#36130d"
+          "50": "#FCECE8",
+          "100": "#F7D6CE",
+          "200": "#F1B4A6",
+          "300": "#EF9A8B",
+          "400": "#EE8776",
+          "500": "#C84E3C",
+          "600": "#B03B2C",
+          "700": "#8B2E22",
+          "800": "#451E19",
+          "900": "#2B120E"
         },
         "info": {
-          "50": "#ecf3fe",
-          "100": "#cfdefc",
-          "200": "#b0c7f8",
-          "300": "#84a7f1",
-          "400": "#5c87e6",
-          "500": "#3d6bd6",
-          "600": "#2f55b8",
-          "700": "#234191",
-          "800": "#172a61",
-          "900": "#0c1736"
+          "50": "#E8F0F5",
+          "100": "#D2E2EC",
+          "200": "#ADC9DB",
+          "300": "#97BED8",
+          "400": "#86B5D4",
+          "500": "#4B7B9B",
+          "600": "#355E7A",
+          "700": "#27485E",
+          "800": "#1B2E3C",
+          "900": "#101D26"
         },
         "theme": {
-          "surface-raised-light": "#ffffff",
-          "text-on-brand-light": "#0a0a0a",
-          "text-on-brand-dark": "#2b2b2b"
+          "color-brand-primary-light": "#365b4b",
+          "color-brand-primary-dark": "#92b49e",
+          "color-brand-primary-hover-light": "#3a5444",
+          "color-brand-primary-hover-dark": "#a3c0ae",
+          "color-brand-primary-soft-light": "#e9eede",
+          "color-brand-primary-soft-dark": "#22332A",
+          "surface-page-light": "#fffbf1",
+          "surface-page-dark": "#1D1712",
+          "surface-raised-light": "#FFF9ED",
+          "surface-raised-dark": "#2A221B",
+          "surface-sunken-light": "#f3ecdc",
+          "surface-sunken-dark": "#241D17",
+          "text-default-light": "#493627",
+          "text-default-dark": "#fffbf1",
+          "text-muted-light": "#766452",
+          "text-muted-dark": "#c8c3b9",
+          "text-subtle-light": "#766452",
+          "text-subtle-dark": "#c8c3b9",
+          "text-on-brand-light": "#FFFBED",
+          "text-on-brand-dark": "#1D1712",
+          "text-link-light": "#365b4b",
+          "text-link-dark": "#92b49e",
+          "border-subtle-light": "#dacbb6",
+          "border-subtle-dark": "#504942",
+          "border-strong-light": "#766452",
+          "border-strong-dark": "#99938a",
+          "border-focus-light": "#365b4b",
+          "border-focus-dark": "#92b49e"
         }
       }
     },
@@ -3298,12 +3313,12 @@
     },
     "radius": {
       "scale": {
-        "xs": 6,
-        "sm": 8,
-        "md": 12,
-        "lg": 16,
-        "xl": 20,
-        "2xl": 24,
+        "xs": 3,
+        "sm": 5,
+        "md": 6,
+        "lg": 8,
+        "xl": 10,
+        "2xl": 12,
         "pill": 999,
         "bubble": 18
       }
@@ -3313,7 +3328,7 @@
     "stabilityLevel": "stable"
   },
   "governance": {
-    "lastValidatedAt": "2026-12-25T05:59:51.384Z",
+    "lastValidatedAt": "2026-12-25T08:00:49.140Z",
     "fallback": false,
     "violations": [],
     "wcagCheckPassed": true,
@@ -3324,7 +3339,7 @@
         "fg": "text-default",
         "bg": "surface-page",
         "min": 4.5,
-        "ratio": 16.54,
+        "ratio": 11.043,
         "pass": true
       },
       {
@@ -3333,7 +3348,7 @@
         "fg": "text-muted",
         "bg": "surface-page",
         "min": 4.5,
-        "ratio": 6.157,
+        "ratio": 5.47,
         "pass": true
       },
       {
@@ -3342,7 +3357,7 @@
         "fg": "text-on-brand",
         "bg": "color-brand-primary",
         "min": 4.5,
-        "ratio": 4.562,
+        "ratio": 7.359,
         "pass": true
       },
       {
@@ -3351,7 +3366,7 @@
         "fg": "border-focus",
         "bg": "surface-page",
         "min": 3,
-        "ratio": 4.156,
+        "ratio": 7.376,
         "pass": true
       },
       {
@@ -3360,7 +3375,7 @@
         "fg": "text-link",
         "bg": "surface-page",
         "min": 4.5,
-        "ratio": 4.801,
+        "ratio": 7.376,
         "pass": true
       },
       {
@@ -3369,7 +3384,7 @@
         "fg": "text-default",
         "bg": "surface-raised",
         "min": 4.5,
-        "ratio": 17.272,
+        "ratio": 10.882,
         "pass": true
       },
       {
@@ -3378,7 +3393,7 @@
         "fg": "text-default",
         "bg": "surface-page",
         "min": 4.5,
-        "ratio": 16.54,
+        "ratio": 17.17,
         "pass": true
       },
       {
@@ -3387,7 +3402,7 @@
         "fg": "text-muted",
         "bg": "surface-page",
         "min": 4.5,
-        "ratio": 12.725,
+        "ratio": 10.107,
         "pass": true
       },
       {
@@ -3396,7 +3411,7 @@
         "fg": "text-on-brand",
         "bg": "color-brand-primary",
         "min": 4.5,
-        "ratio": 4.624,
+        "ratio": 7.811,
         "pass": true
       },
       {
@@ -3405,7 +3420,7 @@
         "fg": "border-focus",
         "bg": "surface-page",
         "min": 3,
-        "ratio": 5.64,
+        "ratio": 7.811,
         "pass": true
       },
       {
@@ -3414,7 +3429,7 @@
         "fg": "text-link",
         "bg": "surface-page",
         "min": 4.5,
-        "ratio": 8.057,
+        "ratio": 7.811,
         "pass": true
       },
       {
@@ -3423,28 +3438,11 @@
         "fg": "text-default",
         "bg": "surface-raised",
         "min": 4.5,
-        "ratio": 11.343,
+        "ratio": 15.13,
         "pass": true
       }
     ],
-    "adjustments": [
-      {
-        "mode": "light",
-        "token": "--sys-text-on-brand",
-        "from": "#ffffff",
-        "to": "#0a0a0a",
-        "before": 4.34,
-        "after": 4.562
-      },
-      {
-        "mode": "dark",
-        "token": "--sys-text-on-brand",
-        "from": "#ffffff",
-        "to": "#2b2b2b",
-        "before": 3.062,
-        "after": 4.624
-      }
-    ]
+    "adjustments": []
   },
   "checklists": [
     {
@@ -3771,34 +3769,35 @@
   "dataviz": {
     "categorical": {
       "scale": [
-        "#4f6df5",
-        "#2d9462",
-        "#c37520",
-        "#c95a49",
-        "#3d6bd6"
+        "#365B4B",
+        "#3F8663",
+        "#C98528",
+        "#C84E3C",
+        "#8b6ce8",
+        "#4B7B9B"
       ],
-      "note": "从本主题的语义色推导。分类同时用标签或形状标记。"
+      "note": "按本主题配套语义色派生，分类同时用标签或形状标记。"
     },
     "sequential": {
       "scale": [
-        "#eef2ff",
-        "#e2e8ff",
-        "#c5d0ff",
-        "#9aadff",
-        "#4f6df5",
-        "#4562ea",
-        "#3f5ddd",
-        "#2f47a8",
-        "#1f2e70"
+        "#F2F5EC",
+        "#E9EEDE",
+        "#CDD9BE",
+        "#A8BE9B",
+        "#365B4B",
+        "#2A4A3C",
+        "#223B30",
+        "#22332A",
+        "#15221B"
       ]
     },
     "diverging": {
       "scale": [
-        "#b64734",
-        "#fbddd7",
-        "#f8faff",
-        "#e2e8ff",
-        "#4562ea"
+        "#B03B2C",
+        "#F7D6CE",
+        "#f5f1e6",
+        "#E9EEDE",
+        "#2A4A3C"
       ]
     }
   }

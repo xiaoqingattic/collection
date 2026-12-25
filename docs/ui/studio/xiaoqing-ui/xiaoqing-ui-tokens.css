@@ -1,6 +1,6 @@
 /**
  * xiaoqing-ui · Design Tokens (v2 · ref/sys/comp/state)
- * Generated at 2026-12-25T05:59:51.384Z
+ * Generated at 2026-12-25T08:00:49.140Z
  * Template: xiaoqing-ui v2
  *
  * ADR-008: ref 只读；换主题改 sys；组件 token 通过 sys 语义层
@@ -9,16 +9,16 @@
 
 :root {
   /* ─────── ref：底层物理数值（只读） ─────── */
-  --ref-color-brand-50: #eef0fc;
-  --ref-color-brand-100: #dce2f9;
-  --ref-color-brand-200: #b9c4f3;
-  --ref-color-brand-300: #96a7ec;
-  --ref-color-brand-400: #7389e6;
-  --ref-color-brand-500: #3f5ddd;
-  --ref-color-brand-600: #3650b9;
-  --ref-color-brand-700: #2e4394;
-  --ref-color-brand-800: #253570;
-  --ref-color-brand-900: #1d284b;
+  --ref-color-brand-50: #F0F4FF;
+  --ref-color-brand-100: #E5ECFF;
+  --ref-color-brand-200: #C7D6FF;
+  --ref-color-brand-300: #A3BBFF;
+  --ref-color-brand-400: #7592F2;
+  --ref-color-brand-500: #3F5DDD;
+  --ref-color-brand-600: #334EC4;
+  --ref-color-brand-700: #293F9E;
+  --ref-color-brand-800: #202B52;
+  --ref-color-brand-900: #151E3D;
   --ref-color-neutral-50: #eceef4;
   --ref-color-neutral-100: #e0e3e8;
   --ref-color-neutral-200: #c8cbd2;
@@ -29,74 +29,74 @@
   --ref-color-neutral-700: #505660;
   --ref-color-neutral-800: #383e49;
   --ref-color-neutral-900: #202732;
-  --ref-color-success-50: #eefaf2;
-  --ref-color-success-100: #d8f2e2;
-  --ref-color-success-200: #c5ead2;
-  --ref-color-success-300: #97d6b1;
-  --ref-color-success-400: #4faf7f;
-  --ref-color-success-500: #2d9462;
-  --ref-color-success-600: #1f7a46;
-  --ref-color-success-700: #155a33;
-  --ref-color-success-800: #0e3f23;
-  --ref-color-success-900: #062817;
-  --ref-color-warning-50: #fff4de;
-  --ref-color-warning-100: #ffe6b3;
-  --ref-color-warning-200: #f1d6a8;
-  --ref-color-warning-300: #e9bc74;
-  --ref-color-warning-400: #d49242;
-  --ref-color-warning-500: #c37520;
-  --ref-color-warning-600: #a85d12;
-  --ref-color-warning-700: #7e440d;
-  --ref-color-warning-800: #552d08;
-  --ref-color-warning-900: #311b04;
-  --ref-color-danger-50: #fdf1ef;
-  --ref-color-danger-100: #fbddd7;
-  --ref-color-danger-200: #f4cfc8;
-  --ref-color-danger-300: #ebaa9f;
-  --ref-color-danger-400: #d87c6c;
-  --ref-color-danger-500: #c95a49;
-  --ref-color-danger-600: #b64734;
-  --ref-color-danger-700: #8f3526;
-  --ref-color-danger-800: #5e2218;
-  --ref-color-danger-900: #36130d;
-  --ref-color-info-50: #ecf3fe;
-  --ref-color-info-100: #cfdefc;
-  --ref-color-info-200: #b0c7f8;
-  --ref-color-info-300: #84a7f1;
-  --ref-color-info-400: #5c87e6;
-  --ref-color-info-500: #3d6bd6;
-  --ref-color-info-600: #2f55b8;
-  --ref-color-info-700: #234191;
-  --ref-color-info-800: #172a61;
-  --ref-color-info-900: #0c1736;
+  --ref-color-success-50: #e6f8f4;
+  --ref-color-success-100: #ccf1e9;
+  --ref-color-success-200: #9be3d5;
+  --ref-color-success-300: #6bd5c4;
+  --ref-color-success-400: #4bc7b4;
+  --ref-color-success-500: #1b9b87;
+  --ref-color-success-600: #12796a;
+  --ref-color-success-700: #0f5c52;
+  --ref-color-success-800: #103531;
+  --ref-color-success-900: #092220;
+  --ref-color-warning-50: #fff7e5;
+  --ref-color-warning-100: #ffedc2;
+  --ref-color-warning-200: #fdd98a;
+  --ref-color-warning-300: #f7c564;
+  --ref-color-warning-400: #f0b44c;
+  --ref-color-warning-500: #d98a1c;
+  --ref-color-warning-600: #9e5c06;
+  --ref-color-warning-700: #7a4607;
+  --ref-color-warning-800: #3d2a0d;
+  --ref-color-warning-900: #261a08;
+  --ref-color-danger-50: #fff0f3;
+  --ref-color-danger-100: #ffdce4;
+  --ref-color-danger-200: #fdb8c8;
+  --ref-color-danger-300: #f995ac;
+  --ref-color-danger-400: #f57a94;
+  --ref-color-danger-500: #e24669;
+  --ref-color-danger-600: #c52e50;
+  --ref-color-danger-700: #9a223e;
+  --ref-color-danger-800: #451724;
+  --ref-color-danger-900: #2b0e17;
+  --ref-color-info-50: #e6f7fc;
+  --ref-color-info-100: #cceef8;
+  --ref-color-info-200: #99ddf2;
+  --ref-color-info-300: #72cde9;
+  --ref-color-info-400: #56c2e6;
+  --ref-color-info-500: #1f98bd;
+  --ref-color-info-600: #0e7490;
+  --ref-color-info-700: #0c5970;
+  --ref-color-info-800: #113140;
+  --ref-color-info-900: #0a1f29;
   --ref-color-theme-color-brand-primary-light: #3f5ddd;
-  --ref-color-theme-color-brand-primary-dark: #98a8ed;
-  --ref-color-theme-color-brand-primary-hover-light: #3650b9;
-  --ref-color-theme-color-brand-primary-hover-dark: #abb8f1;
-  --ref-color-theme-color-brand-primary-soft-light: #e1eaff;
-  --ref-color-theme-color-brand-primary-soft-dark: #242f53;
+  --ref-color-theme-color-brand-primary-dark: #93a8ff;
+  --ref-color-theme-color-brand-primary-hover-light: #334ec4;
+  --ref-color-theme-color-brand-primary-hover-dark: #a4b6ff;
+  --ref-color-theme-color-brand-primary-soft-light: #E5ECFF;
+  --ref-color-theme-color-brand-primary-soft-dark: #202B52;
   --ref-color-theme-surface-page-light: #f8faff;
-  --ref-color-theme-surface-page-dark: #0e131d;
-  --ref-color-theme-surface-raised-light: #ffffff;
-  --ref-color-theme-surface-raised-dark: #1d222c;
+  --ref-color-theme-surface-page-dark: #0d111b;
+  --ref-color-theme-surface-raised-light: #FFFFFF;
+  --ref-color-theme-surface-raised-dark: #1f222c;
   --ref-color-theme-surface-sunken-light: #e3e7ff;
-  --ref-color-theme-surface-sunken-dark: #0b0e16;
+  --ref-color-theme-surface-sunken-dark: #0a0d15;
   --ref-color-theme-text-default-light: #141b27;
   --ref-color-theme-text-default-dark: #f8faff;
   --ref-color-theme-text-muted-light: #516072;
-  --ref-color-theme-text-muted-dark: #bbbec4;
+  --ref-color-theme-text-muted-dark: #c0c2c8;
   --ref-color-theme-text-subtle-light: #516072;
-  --ref-color-theme-text-subtle-dark: #bbbec4;
-  --ref-color-theme-text-on-brand-light: #ffffff;
-  --ref-color-theme-text-on-brand-dark: #0e131d;
+  --ref-color-theme-text-subtle-dark: #c0c2c8;
+  --ref-color-theme-text-on-brand-light: #FFFFFF;
+  --ref-color-theme-text-on-brand-dark: #0d111b;
   --ref-color-theme-text-link-light: #3f5ddd;
-  --ref-color-theme-text-link-dark: #98a8ed;
+  --ref-color-theme-text-link-dark: #93a8ff;
   --ref-color-theme-border-subtle-light: #c7d1ef;
-  --ref-color-theme-border-subtle-dark: #494d56;
+  --ref-color-theme-border-subtle-dark: #464952;
   --ref-color-theme-border-strong-light: #516072;
-  --ref-color-theme-border-strong-dark: #9599a0;
+  --ref-color-theme-border-strong-dark: #90929a;
   --ref-color-theme-border-focus-light: #3f5ddd;
-  --ref-color-theme-border-focus-dark: #98a8ed;
+  --ref-color-theme-border-focus-dark: #93a8ff;
   --ref-font-display-size: 2.75rem;
   --ref-font-headline-size: 1.75rem;
   --ref-font-title-size: 1.25rem;
@@ -164,24 +164,24 @@
 
   /* ─────── sys：语义层 light 主题 ─────── */
   --sys-color-brand-primary: #3f5ddd;
-  --sys-color-brand-primary-hover: #3650b9;
-  --sys-color-brand-primary-soft: #e1eaff;
-  --sys-color-success-default: #1f7a46;
-  --sys-color-success-soft: #eefaf2;
-  --sys-color-warning-default: #a85d12;
-  --sys-color-warning-soft: #fff4de;
-  --sys-color-danger-default: #b64734;
-  --sys-color-danger-soft: #fdf1ef;
-  --sys-color-info-default: #2f55b8;
-  --sys-color-info-soft: #ecf3fe;
+  --sys-color-brand-primary-hover: #334ec4;
+  --sys-color-brand-primary-soft: #E5ECFF;
+  --sys-color-success-default: #12796a;
+  --sys-color-success-soft: #e6f8f4;
+  --sys-color-warning-default: #9e5c06;
+  --sys-color-warning-soft: #fff7e5;
+  --sys-color-danger-default: #c52e50;
+  --sys-color-danger-soft: #fff0f3;
+  --sys-color-info-default: #0e7490;
+  --sys-color-info-soft: #e6f7fc;
   --sys-surface-page: #f8faff;
-  --sys-surface-raised: #ffffff;
+  --sys-surface-raised: #FFFFFF;
   --sys-surface-sunken: #e3e7ff;
   --sys-surface-overlay: rgba(20,27,39,0.5);
   --sys-text-default: #141b27;
   --sys-text-muted: #516072;
   --sys-text-subtle: #516072;
-  --sys-text-on-brand: #ffffff;
+  --sys-text-on-brand: #FFFFFF;
   --sys-text-link: #3f5ddd;
   --sys-border-subtle: #c7d1ef;
   --sys-border-strong: #516072;
@@ -192,24 +192,24 @@
 
   /* ─────── comp：组件 token（light） ─────── */
   --comp-button-primary-bg: #3f5ddd;
-  --comp-button-primary-bg-hover: #3650b9;
-  --comp-button-primary-text: #ffffff;
+  --comp-button-primary-bg-hover: #334ec4;
+  --comp-button-primary-text: #FFFFFF;
   --comp-button-radius: 12px;
   --comp-button-padding-y: 8px;
   --comp-button-padding-x: 16px;
-  --comp-input-bg: #ffffff;
+  --comp-input-bg: #FFFFFF;
   --comp-input-border: #516072;
   --comp-input-border-focus: #3f5ddd;
   --comp-input-radius: 12px;
   --comp-input-padding-y: 8px;
   --comp-input-padding-x: 12px;
-  --comp-card-bg: #ffffff;
+  --comp-card-bg: #FFFFFF;
   --comp-card-border: #c7d1ef;
   --comp-card-radius: 16px;
   --comp-card-padding-y: 16px;
   --comp-card-padding-x: 16px;
   --comp-card-shadow: 0 1px 2px rgba(20,27,39,0.06), 0 8px 24px rgba(20,27,39,0.08);
-  --comp-dialog-bg: #ffffff;
+  --comp-dialog-bg: #FFFFFF;
   --comp-dialog-radius: 20px;
   --comp-dialog-shadow: 0 10px 32px rgba(20,27,39,0.16), 0 2px 8px rgba(20,27,39,0.08);
 
@@ -221,12 +221,12 @@
   --comp-card-hover-lift: shadow;
   --comp-modal-frame-style: rounded;
   --comp-tag-shape: pill;
-  --comp-tag-style: filled;
+  --comp-tag-style: outlined;
   --comp-banner-style: line;
   --comp-switch-visual: minimal;
   --comp-focus-ring-style: solid;
-  --comp-nav-item-style: flat;
-  --comp-tooltip-style: plain;
+  --comp-nav-item-style: lifted;
+  --comp-tooltip-style: cloud;
   --comp-icon-style: outline;
 
   /* ─────── state：状态 token（light） ─────── */
@@ -235,13 +235,15 @@
   --state-focus-ring: #3f5ddd;
   --state-focus-ring-offset: 2px;
   --state-focus-ring-width: 2px;
-  --state-selected-bg: #e1eaff;
+  --state-selected-bg: #E5ECFF;
   --state-selected-text: #141b27;
   --state-disabled-opacity: 0.5;
   --state-disabled-surface: #e0e3e8;
 
   /* ─────── 非主题化字段 ─────── */
   --font-family-sans: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif;
+  --font-family-hand: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', serif;
   --font-family-mono: 'SFMono-Regular', 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Menlo, Consolas, monospace;
   --breakpoint-sm: 640px;
   --breakpoint-md: 1024px;
@@ -251,51 +253,51 @@
 
 [data-theme="dark"] {
   /* ─────── sys：dark 主题覆盖 ─────── */
-  --sys-color-brand-primary: #98a8ed;
-  --sys-color-brand-primary-hover: #abb8f1;
-  --sys-color-brand-primary-soft: #242f53;
-  --sys-color-success-default: #4faf7f;
-  --sys-color-success-soft: #0e3f23;
-  --sys-color-warning-default: #d49242;
-  --sys-color-warning-soft: #552d08;
-  --sys-color-danger-default: #d87c6c;
-  --sys-color-danger-soft: #5e2218;
-  --sys-color-info-default: #5c87e6;
-  --sys-color-info-soft: #172a61;
-  --sys-surface-page: #0e131d;
-  --sys-surface-raised: #1d222c;
-  --sys-surface-sunken: #0b0e16;
+  --sys-color-brand-primary: #93a8ff;
+  --sys-color-brand-primary-hover: #a4b6ff;
+  --sys-color-brand-primary-soft: #202B52;
+  --sys-color-success-default: #4bc7b4;
+  --sys-color-success-soft: #103531;
+  --sys-color-warning-default: #f0b44c;
+  --sys-color-warning-soft: #3d2a0d;
+  --sys-color-danger-default: #f57a94;
+  --sys-color-danger-soft: #451724;
+  --sys-color-info-default: #56c2e6;
+  --sys-color-info-soft: #113140;
+  --sys-surface-page: #0d111b;
+  --sys-surface-raised: #1f222c;
+  --sys-surface-sunken: #0a0d15;
   --sys-surface-overlay: rgba(0,0,0,0.6);
   --sys-text-default: #f8faff;
-  --sys-text-muted: #bbbec4;
-  --sys-text-subtle: #bbbec4;
-  --sys-text-on-brand: #0e131d;
-  --sys-text-link: #98a8ed;
-  --sys-border-subtle: #494d56;
-  --sys-border-strong: #9599a0;
-  --sys-border-focus: #98a8ed;
+  --sys-text-muted: #c0c2c8;
+  --sys-text-subtle: #c0c2c8;
+  --sys-text-on-brand: #0d111b;
+  --sys-text-link: #93a8ff;
+  --sys-border-subtle: #464952;
+  --sys-border-strong: #90929a;
+  --sys-border-focus: #93a8ff;
   --sys-shadow-panel: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
   --sys-shadow-item: 0 1px 2px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.4);
   --sys-shadow-overlay: 0 10px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
 
   /* ─────── comp：dark 覆盖 ─────── */
-  --comp-button-primary-bg: #98a8ed;
-  --comp-button-primary-bg-hover: #abb8f1;
-  --comp-button-primary-text: #0e131d;
-  --comp-input-bg: #1d222c;
-  --comp-input-border: #9599a0;
-  --comp-input-border-focus: #98a8ed;
-  --comp-card-bg: #1d222c;
-  --comp-card-border: #494d56;
+  --comp-button-primary-bg: #93a8ff;
+  --comp-button-primary-bg-hover: #a4b6ff;
+  --comp-button-primary-text: #0d111b;
+  --comp-input-bg: #1f222c;
+  --comp-input-border: #90929a;
+  --comp-input-border-focus: #93a8ff;
+  --comp-card-bg: #1f222c;
+  --comp-card-border: #464952;
   --comp-card-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
-  --comp-dialog-bg: #1d222c;
+  --comp-dialog-bg: #1f222c;
   --comp-dialog-shadow: 0 10px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
 
   /* ─────── state：dark 覆盖 ─────── */
   --state-hover-surface: #505660;
   --state-pressed-surface: #686d77;
-  --state-focus-ring: #98a8ed;
-  --state-selected-bg: #242f53;
+  --state-focus-ring: #93a8ff;
+  --state-selected-bg: #202B52;
   --state-selected-text: #f8faff;
   --state-disabled-surface: #383e49;
 }

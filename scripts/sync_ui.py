@@ -15,6 +15,8 @@ def public_files():
     library = json.loads((SOURCE / "studio/manifest.json").read_text())
     files.update(library.get("resources", []))
     for theme in library["themes"]:
+        if theme.get("hidden"):
+            continue
         files.update(theme["files"].values())
     files.add(library["icons"])
     manifest = json.loads((SOURCE / library["icons"]).read_text())
