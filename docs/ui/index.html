@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="studio/controls.css">
   <script src="studio/catalog.js" defer></script>
   <script src="studio/bloom.js" defer></script>
+  <link rel="stylesheet" href="studio/workbench.css">
+  <script src="studio/rules.js" defer></script>
+  <script src="studio/workbench.js" defer></script>
   <script src="studio/preview.js" defer></script>
 </head>
 <body>
@@ -18,7 +21,10 @@
       <strong><img class="bloom" src="icons/bloom.svg" alt="" width="35" height="35">小晴 UI</strong>
       <a id="back" href="../?section=explore" hidden>返回探索</a>
       <nav aria-label="视觉资源">
-        <a href="#components">基础组件</a>
+        <a href="#components">组件展示</a>
+        <a href="#pages">页面样例</a>
+        <a href="#rules">V2 规范</a>
+        <a href="#play">控件试用</a>
         <a href="#themes">主题库</a>
         <a href="#icons">图标库</a>
         <a href="#docs">交付规范</a>
@@ -37,7 +43,10 @@
     <div class="heading"><h1></h1><span id="current"></span>
       <select id="choose-theme" aria-label="样张主题"></select>
     </div>
-    <section id="components" aria-label="基础组件">
+    <section id="components" aria-label="组件展示"></section>
+    <section id="pages" aria-label="页面样例"></section>
+    <section id="rules" aria-label="V2 规范"></section>
+    <section id="play" aria-label="控件试用">
       <div class="workbench">
         <form id="playground" class="specimen">
           <div>
@@ -114,7 +123,6 @@
       </div>
       <div id="groups">
         <div id="featured"></div>
-        <div id="others"></div>
       </div>
     </section>
     <section id="icons" hidden aria-label="图标样张">

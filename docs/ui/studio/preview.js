@@ -14,7 +14,7 @@ const sites = [
   {id:'portfolio', name:'Behance', hint:'看品牌从标志到包装的设计', href:'https://www.behance.net/'},
   {id:'ball', name:'Dribbble', hint:'找卡片、按钮的设计灵感', href:'https://dribbble.com/'},
 ];
-if (location.protocol!=='file:') $('#back').hidden = false;
+if (location.pathname.includes('/ui/') && location.protocol!=='file:') $('#back').hidden = false;
 let selectedIcon;
 const kebab = key => key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()).replaceAll('.','-');
 const dark = () => root.dataset.theme==='dark';
@@ -42,14 +42,7 @@ function icon(item,size=20,copy=false,style=iconStyle()) {
 }
 const ui = id => icon(resolveIcon(id),20,false,document.body.dataset.compIconStyle);
 const picker = $('#choose-theme');
-for (const group of grouped(entries,'group')) {
-  const section = document.createElement('optgroup');
-  section.label = group;
-  for (const entry of entries.filter(t=>t.group===group)) {
-    section.append(new Option(entry.name,entry.id));
-  }
-  picker.append(section);
-}
+for (const entry of entries) picker.add(new Option(entry.name,entry.id));
 picker.onchange = ()=>chooseTheme(picker.value);
 
 const form = $('#playground');
@@ -134,7 +127,10 @@ function apply() {
     return `<div><i style="background:${color}"></i><span>${['主色','浅强调','页面','面板','正文','辅助文字'][i]}</span><code>${color}</code></div>`;
   }).join('');
   $('#colors').innerHTML = $('#roles').innerHTML;
+  root.style.setProperty('--site-ink',active.colors[root.dataset.theme][0]);
+  root.style.setProperty('--site-page',active.colors[root.dataset.theme][2]);
   renderThemes();
+  refreshStudio();
   if (!$('#icons').hidden) renderIcons();
   if (!$('#docs').hidden) renderDocs();
 }
@@ -155,30 +151,15 @@ $('#mode').onclick = () => {
 $('#density').onchange = e=>{ root.dataset.density=e.target.value; apply() };
 
 function renderThemes() {
-  const order = ['基础主题','小晴应用','行业模板','手帐'];
-  const featured = entries.filter(t=>t.group==='站点');
-  root.dataset.scene = featured.includes(active) ? active.key : active.key==='apricot' ? 'attic' : 'blue';
-  $('#featured').innerHTML = featured.map(t=>{
+  root.dataset.scene = active.key || 'baseline';
+  $('#featured').innerHTML = entries.map(t=>{
     const colors = t.colors[root.dataset.theme];
     const chips = [0,1,2,4].map(i=>`<i style="background:${colors[i]}"></i>`).join('');
-    return `<button class="choice" data-scene="${t.key}" data-id="${t.id}" aria-pressed="${t===active}">
-      <span class="landscape" aria-hidden="true"></span>
+    return `<button class="choice" data-scene="${t.key || 'baseline'}" data-id="${t.id}" aria-pressed="${t===active}">
+      <span class="landscape" style="--site-ink:${colors[0]};--site-page:${colors[2]}" aria-hidden="true"></span>
       <span class="caption">${safe(t.name)}<span class="samples">${chips}</span></span>
       ${t===active?'<span class="selected">'+ui('check')+'</span>':''}
     </button>`;
-  }).join('');
-  $('#others').innerHTML = order.map(group=>{
-    const buttons = entries.filter(t=>t.group===group).map(t=>{
-      const [brand,soft,page,raised,text] = t.colors[root.dataset.theme];
-      const paint = t.paints?.map(pair=>pair[1]) || [brand,soft,page,raised,text];
-      const swatch = paint.map(c=>`<i style="background:${c}"></i>`).join('');
-      const style = `--label-ink:${text};--tint:${soft}`;
-      return `<button class="choice" style="${style}" data-id="${t.id}" aria-pressed="${t===active}">
-        <span class="mini"><strong>Aa</strong><span class="samples">${swatch}</span></span>
-        <span class="caption">${safe(t.name)}${t===active?ui('check'):''}</span>
-      </button>`;
-    }).join('');
-    return `<h2>${group}</h2><div class="grid" data-count="${buttons.length}">${buttons}</div>`;
   }).join('');
 }
 $('#groups').onclick = e=>{
@@ -187,7 +168,7 @@ $('#groups').onclick = e=>{
   chooseTheme(target.dataset.id);
   const replacement = $('[data-id="'+active.id+'"]');
   replacement.focus({preventScroll:true});
-  if (!replacement.closest('#featured') || matchMedia('(max-width: 900px)').matches) window.scrollTo(0,0);
+  if (matchMedia('(max-width: 900px)').matches) window.scrollTo(0,0);
 };
 function chooseTheme(id) {
   active = entries.find(t=>t.id===id);
@@ -232,7 +213,7 @@ function renderDocs() {
   const labels = {controls:'基础组件样式',design:'设计规则书',tokens:'明暗主题变量',density:'密度变量',rulebook:'结构化规则'};
   $('#files').innerHTML = Object.entries({...active.files, controls:'studio/controls.css'}).map(([key,path])=>
     `<a download href="${path}"><b>${labels[key]} ↓</b><code>${path.split('/').pop()}</code></a>`).join('');
-  $('tbody').innerHTML = active.checks.filter(c=>c.mode==='light').map(c=>{
+  $('#docs tbody').innerHTML = active.checks.filter(c=>c.mode==='light').map(c=>{
     const other = active.checks.find(d=>d.name===c.name && d.mode==='dark');
     return `<tr><td>${c.name}</td><td>${c.ratio.toFixed(2)}</td><td>${other.ratio.toFixed(2)}</td><td>${c.min}</td></tr>`;
   }).join('');
@@ -247,8 +228,7 @@ function navigate() {
     $(a.hash).hidden = a!==link;
   }
   $('h1').textContent = link.textContent;
-  const components = link.hash==='#components';
-  picker.hidden = !components;
+  picker.hidden = ['#themes','#icons','#docs'].includes(link.hash);
   if (dialog.open) dialog.close();
   apply();
   window.scrollTo(0,0);

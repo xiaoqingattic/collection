@@ -3313,7 +3313,7 @@
     "stabilityLevel": "stable"
   },
   "governance": {
-    "lastValidatedAt": "2026-12-25T05:02:52.457Z",
+    "lastValidatedAt": "2026-12-25T05:59:51.384Z",
     "fallback": false,
     "violations": [],
     "wcagCheckPassed": true,
@@ -3768,5 +3768,38 @@
       ]
     }
   ],
-  "dataviz": null
+  "dataviz": {
+    "categorical": {
+      "scale": [
+        "#4f6df5",
+        "#2d9462",
+        "#c37520",
+        "#c95a49",
+        "#3d6bd6"
+      ],
+      "note": "从本主题的语义色推导。分类同时用标签或形状标记。"
+    },
+    "sequential": {
+      "scale": [
+        "#eef2ff",
+        "#e2e8ff",
+        "#c5d0ff",
+        "#9aadff",
+        "#4f6df5",
+        "#4562ea",
+        "#3f5ddd",
+        "#2f47a8",
+        "#1f2e70"
+      ]
+    },
+    "diverging": {
+      "scale": [
+        "#b64734",
+        "#fbddd7",
+        "#f8faff",
+        "#e2e8ff",
+        "#4562ea"
+      ]
+    }
+  }
 }

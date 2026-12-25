@@ -662,6 +662,13 @@
       "label": "太阳"
     },
     {
+      "id": "sunflower",
+      "group": "标识",
+      "box": "0 0 60 60",
+      "href": "icons/sunflower.svg",
+      "label": "太阳花 · 色卡"
+    },
+    {
       "id": "bloom",
       "group": "标识",
       "box": "0 0 60 60",

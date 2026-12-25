@@ -1,6 +1,6 @@
 # xiaoqing-baseline · 设计规范 (design.md)
 
-> 生成时间：2026-12-25T05:02:52.457Z
+> 生成时间：2026-12-25T05:59:51.384Z
 > 基于模板：xiaoqing-baseline v2
 > StyleBrief：小晴通用模板 / 个人与开发者 / 小晴应用 / cozy
 > 稳定性：stable

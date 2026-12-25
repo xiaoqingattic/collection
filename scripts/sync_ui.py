@@ -13,6 +13,7 @@ def public_files():
     files = {"index.html", "studio/preview.css", "studio/controls.css", "studio/bloom.js", "studio/preview.js",
              "studio/lakes.jpg", "studio/catalog.js", "studio/manifest.json"}
     library = json.loads((SOURCE / "studio/manifest.json").read_text())
+    files.update(library.get("resources", []))
     for theme in library["themes"]:
         files.update(theme["files"].values())
     files.add(library["icons"])

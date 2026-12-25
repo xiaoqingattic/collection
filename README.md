@@ -6,7 +6,7 @@ Collection 是个人珍藏。左侧栏切换提示词库、探索和我的作品
 
 首页使用小晴 UI 的图标和主题。保存共享原件后，本机自动更新站内副本和首页缓存版本。发布前在库目录运行 `python3 sync.py --check` 核对，将相关文件随本站一起发布。
 
-在「探索 → 随手逛逛」打开[小晴 UI](https://xiaoqingattic.github.io/collection/ui/)，默认以杏仁暖茶展示可交互的基础组件，可切换主题、查找图标、下载组件样式和规范。在相邻的 xiaoqing-ui 库生成样张后，回到本站运行 `python3 scripts/sync_ui.py` 更新公开文件，追加 `--check` 可核对副本。
+在「探索 → 随手逛逛」打开[小晴 UI](https://xiaoqingattic.github.io/collection/ui/)，默认以晴蓝水彩展示可交互的基础组件，可切换主题、查找图标、下载组件样式和规范。在相邻的 xiaoqing-ui 库生成样张后，回到本站运行 `python3 scripts/sync_ui.py` 更新公开文件，追加 `--check` 可核对副本。
 
 ## 从《光的回声》开始
 
