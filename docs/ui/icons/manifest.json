@@ -660,6 +660,13 @@
       "box": "0 0 60 60",
       "href": "icons/sun.svg",
       "label": "太阳"
+    },
+    {
+      "id": "bloom",
+      "group": "标识",
+      "box": "0 0 60 60",
+      "href": "icons/bloom.svg",
+      "label": "小晴 UI · 三色叶"
     }
   ]
 }

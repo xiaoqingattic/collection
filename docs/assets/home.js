@@ -22,7 +22,7 @@ function siteLink(site) {
     const icon = document.createElement('img');
     icon.alt = '';
     mark.append(icon);
-    icon.src = site === UI_LIBRARY ? './ui/icons/boat.svg' : './assets/sun.svg' + iconVersion;
+    icon.src = site === UI_LIBRARY ? './ui/icons/bloom.svg' : './assets/sun.svg' + iconVersion;
   } else {
     link.target = '_blank';
     link.rel = 'noreferrer';

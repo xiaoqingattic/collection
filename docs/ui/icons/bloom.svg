@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="blue" x2=".5" y2="1">
+      <stop stop-color="#a1dafe"/><stop offset="1" stop-color="#5263da"/>
+    </linearGradient>
+    <linearGradient id="sage" x2="0" y2="1">
+      <stop stop-color="#bce9ad"/><stop offset="1" stop-color="#429e94"/>
+    </linearGradient>
+    <linearGradient id="rose" x2=".25" y2="1">
+      <stop stop-color="#ffbb85"/><stop offset="1" stop-color="#e76288"/>
+    </linearGradient>
+  </defs>
+  <g stroke-width="2.2">
+    <path fill="url(#rose)" stroke="#933e59" d="M26 37C13 39 3 29 3 14c15-1 24 8 23 23Z"/>
+    <path fill="url(#blue)" stroke="#2b417c" d="M24 41C13 29 17 11 32 3c11 14 6 31-8 38Z"/>
+    <path fill="url(#sage)" stroke="#235763" d="M23 42c4-15 19-22 34-17-4 15-16 23-34 17Z"/>
+    <path fill="#ffbf47" stroke="#aa591d" stroke-width="1.7" d="M49 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/>
+    <path stroke="#244758" stroke-width="2.8" d="M11 56Q24 46 29 20m-6 23q7-6 20-10"/>
+    <path stroke="#fff4d8" stroke-width="1.9" d="M22 22q1-6 7-12M34 32q6-5 15-5"/>
+  </g>
+</svg>
