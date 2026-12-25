@@ -1,10 +1,5 @@
 const iconVersion = new URL(document.currentScript.src).search;
-const sections = document.querySelectorAll('.sections a');
-const views = document.querySelectorAll('.views a');
-for (const link of [...sections, ...views]) {
-  for (const [key, value] of new URL(link.href).searchParams) link.dataset[key] = value;
-}
-
+const sections = Array.from(document.querySelectorAll('.sections a'));
 const empty = {
   prompts: '还没有收录提示词',
   works: '还没有放入作品',
@@ -15,14 +10,6 @@ const search = document.querySelector('.search input');
 const categories = { ...CATEGORIES, color: { name: '配色' } };
 const bookmarks = [ATTIC, ...SITES, ...BOOKMARKS];
 const page = document.querySelector('.page');
-
-function selectLink(links, key, params) {
-  const active = Array.from(links).find(link => link.dataset[key] === params.get(key)) || links[0];
-  for (const link of links) {
-    link.setAttribute('aria-current', link === active ? 'page' : 'false');
-  }
-  return active;
-}
 
 function siteLink(site) {
   const link = document.createElement('a');
@@ -51,12 +38,6 @@ function siteLink(site) {
   detail.textContent = site.hint;
   link.title = site.url || new URL(link.href).hostname;
   link.append(mark, name, detail);
-  if (page.dataset.view === 'magazine' && site.desc) {
-    const note = document.createElement('span');
-    note.className = 'note';
-    note.textContent = site.desc;
-    link.append(note);
-  }
   return link;
 }
 
@@ -86,23 +67,21 @@ function showSites() {
 }
 
 function render() {
-  const params = new URLSearchParams(location.search);
-  if (params.get('section') === 'sites') params.set('section', 'explore');
-  const section = selectLink(sections, 'section', params);
-  const view = selectLink(views, 'view', params);
+  const url = new URL(location.href);
+  const params = url.searchParams;
+  if (params.has('view')) {
+    params.delete('view');
+    history.replaceState(history.state, '', url);
+  }
+  const requested = params.get('section');
+  const target = requested === 'sites' ? 'explore' : requested;
+  const section = sections.find(link => link.dataset.section === target) || sections[0];
   const id = section.dataset.section;
-  const layout = view.dataset.view;
-  for (const link of sections) link.href = '?section=' + link.dataset.section + '&view=' + layout;
-  for (const link of views) {
-    const target = new URLSearchParams(params);
-    target.set('section', id);
-    target.set('view', link.dataset.view);
-    link.href = '?' + target;
+  for (const link of sections) {
+    link.setAttribute('aria-current', link === section ? 'page' : 'false');
   }
   document.getElementById('section').textContent = section.textContent;
-  document.title = section.textContent + ' · ' + view.textContent + ' · Collection';
-  page.dataset.section = id;
-  page.dataset.view = layout;
+  document.title = section.textContent + ' · Collection';
   page.querySelector('.empty').hidden = id === 'explore';
   page.querySelector('.empty p').textContent = empty[id] || '';
   document.getElementById('explore').hidden = id !== 'explore';
@@ -124,7 +103,8 @@ legacyFilter.addEventListener('click', () => {
 });
 search.addEventListener('input', showSites);
 
-for (const link of [...sections, ...views]) {
+for (const link of sections) {
+  link.dataset.section = new URL(link.href).searchParams.get('section');
   link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();

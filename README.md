@@ -1,6 +1,6 @@
 # Collection
 
-Collection 是个人珍藏。左侧栏切换提示词库、探索和我的作品，顶部切换图录、灵感墙、专题和图谱。探索收纳小晴的阁楼和收藏的网站，按用途展开，可搜索名称、网址和用途。
+Collection 是个人珍藏。左侧栏切换提示词库、探索和我的作品，统一使用图录版式。探索收纳小晴的阁楼和收藏的网站，按用途展开，可搜索名称、网址和用途。
 
 [浏览首页](https://xiaoqingattic.github.io/collection/) · [体验《一树四季》](https://xiaoqingattic.github.io/collection/webgl-scenes.html)
 

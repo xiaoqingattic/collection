@@ -89,28 +89,9 @@ main {
   flex-direction: column;
 }
 .logo { position: fixed; z-index: 3; top: 16px; left: calc((var(--rail) - 44px) / 2); line-height: 0 }
-.toolbar,.views,.views a { display: flex; align-items: center }
-.toolbar { justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--rule) }
+.toolbar { padding-block: 18px; border-bottom: 1px solid var(--rule) }
 h1,h2,p { margin: 0 }
 h1 { font: 600 clamp(21px,2vw,30px)/1.4 var(--song); letter-spacing: .07em }
-.views { gap: clamp(22px,3vw,52px) }
-.views a {
-  gap: 8px;
-  padding-block: 27px;
-  color: var(--muted);
-  position: relative;
-  white-space: nowrap;
-}
-.views a:hover,.views [aria-current=page] { color: var(--leaf) }
-.views [aria-current=page] { font-weight: 600 }
-.views [aria-current=page]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 3px;
-  background: var(--leaf);
-  border-radius: 2px;
-}
 .page { flex: 1; display: flex; flex-direction: column }
 .empty {
   flex: 1;
@@ -129,8 +110,6 @@ h1 { font: 600 clamp(21px,2vw,30px)/1.4 var(--song); letter-spacing: .07em }
 .page p { margin-top: 22px; font: 18px/1.6 var(--pen); color: var(--muted); letter-spacing: .12em }
 @media (max-width: 800px) {
   :root { --rail: 68px; --gutter: 24px }
-  .views { gap: 18px }
-  .views a { font-size: 14px; gap: 5px }
   .boat { width: 75% }
 }
 @media (max-width: 660px) {
@@ -153,11 +132,7 @@ h1 { font: 600 clamp(21px,2vw,30px)/1.4 var(--song); letter-spacing: .07em }
   main { padding-bottom: calc(67px + env(safe-area-inset-bottom)) }
   .logo { position: absolute; top: 12px; left: auto; right: var(--gutter) }
   .logo img { width: 36px; height: 36px }
-  .toolbar { padding-top: 14px; flex-direction: column; gap: 0; align-items: start }
-  h1 { display: flex; align-items: center; min-height: 34px }
-  .views { width: 100%; justify-content: space-between; gap: 0 }
-  .views a { padding-block: 15px }
-  .views svg:not(.pigment) { width: 16px; height: 16px }
+  .toolbar { padding-block: 13px }
   .boat { width: 94% }
   .empty { padding-bottom: 14vh }
   .page p { font-size: 16px; margin-top: 16px }
@@ -179,15 +154,17 @@ h1 { font: 600 clamp(21px,2vw,30px)/1.4 var(--song); letter-spacing: .07em }
 .search input { width: 167px; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; color: var(--ink) }
 .search input::placeholder { color: var(--muted) }
 #legacy-filter { padding-left: 12px; color: var(--leaf) }
-#directory { --columns: 4; --gap: clamp(16px,2vw,42px) }
+#directory { --columns: 4 }
 #directory section {
   display: grid;
   grid-template-columns: repeat(var(--columns),minmax(0,1fr));
-  gap: 16px var(--gap);
+  gap: 16px clamp(16px,2vw,42px);
   margin-bottom: 32px;
 }
-#directory section:first-child h2 { margin-right: 244px }
-#explore:has(#legacy-filter:not([hidden])) section:first-child h2 { margin-right: 320px }
+@media (min-width: 661px) {
+  #directory section:first-child h2 { margin-right: 244px }
+  #explore:has(#legacy-filter:not([hidden])) section:first-child h2 { margin-right: 320px }
+}
 #directory h2 {
   grid-column: 1/-1;
   display: flex;
@@ -212,39 +189,21 @@ h1 { font: 600 clamp(21px,2vw,30px)/1.4 var(--song); letter-spacing: .07em }
 .mark img,.mark svg { display: block; width: 46px; height: 46px }
 .site:hover .mark { transform: rotate(-6deg) translateY(-2px) }
 .site:hover small { color: var(--copy) }
-[data-view=moodboard] #directory { --columns: 5 }
-[data-view=moodboard] .site { display: flex; flex-direction: column; align-items: center; text-align: center }
-[data-view=moodboard] .mark img,[data-view=moodboard] .mark svg { width: 76px; height: 76px }
-[data-view=moodboard] .mark { margin: 4px auto 10px }
-[data-view=magazine] #directory { --columns: 2; --gap: 5vw }
-[data-view=magazine] .site { border-bottom: 1px solid var(--rule); padding: 15px 0 }
-[data-view=magazine] strong { font-size: 20px; font-family: var(--song) }
-[data-view=magazine] small { font-size: 15px }
-.note { grid-column: 1/-1; margin-top: 10px; font-size: 14px; line-height: 1.8; color: var(--copy) }
-[data-view=atlas] #directory { --columns: 3; --gap: 18px }
-[data-view=atlas] .mark img,[data-view=atlas] .mark svg { width: 30px; height: 30px }
-[data-view=atlas] .site { column-gap: 9px; padding: 0 }
-[data-view=atlas] strong { font-size: 14px }
 @media (max-width: 1230px) {
   #directory { --columns: 3 }
-  [data-view=moodboard] #directory { --columns: 4 }
 }
 @media (max-width: 960px) {
-  #directory,[data-view=atlas] #directory { --columns: 2 }
-  [data-view=moodboard] #directory { --columns: 3 }
+  #directory { --columns: 2 }
 }
 @media (max-width: 660px) {
   #explore { position: relative; padding: 16px 0 20px }
   .filters { position: static; margin-bottom: 15px }
-  #explore #directory section:first-child h2 { margin-right: 0 }
   .search { flex: 1 }
   .search input { flex: 1; width: 100px; font-size: 16px }
-  #directory,[data-view=magazine] #directory,[data-view=atlas] #directory { --columns: 1 }
-  [data-view=moodboard] #directory { --columns: 2 }
+  #directory { --columns: 1 }
   #directory section { row-gap: 6px; margin-bottom: 23px }
   #directory h2 { font-size: 17px }
   .site { gap: 2px 14px; padding: 10px 0 }
   .site strong { font-size: 15px }
   .mark img,.mark svg { width: 42px; height: 42px }
-  [data-view=moodboard] .mark img,[data-view=moodboard] .mark svg { width: 60px; height: 60px }
 }
