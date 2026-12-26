@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-palette="blue">
+<html lang="zh-CN" data-palette="blue" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,10 +7,14 @@
   <title>Collection · 开发珍藏</title>
   <link rel="icon" href="./assets/boat.svg?v=ui-0798d1874a89">
   <link rel="stylesheet" href="./assets/theme.css?v=ui-0798d1874a89">
-  <link rel="stylesheet" href="./assets/home.css?v=ui-bloom">
+  <style id="tokens"></style>
+  <link rel="stylesheet" href="./assets/home.css?v=agent-original-1">
+  <script src="./ui/studio/catalog.js" defer></script>
   <script src="./assets/theme.js?v=ui-0798d1874a89" defer></script>
   <script src="./assets/collection-sites.js?v=ui-blue" defer></script>
   <script src="./ui/studio/bloom.js" defer></script>
+  <script src="./data/collection-picks.js" defer></script>
+  <script src="./assets/picks.js?v=compact-menu-1" defer></script>
   <script src="./assets/home.js?v=ui-0798d1874a89" defer></script>
 </head>
 <body>
@@ -21,25 +25,31 @@
       <a href="?section=explore"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#explore"></use></svg>探索</a>
       <a href="?section=works"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#works"></use></svg>我的作品</a>
     </nav>
-    <div class="switcher">
-      <button id="theme" aria-controls="palettes" aria-expanded="false" aria-label="切换主题">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#palette"></use></svg>
-        主题
-      </button>
-      <div id="palettes" role="group" aria-label="主题" hidden>
-        <button data-palette="blue"><i></i>晴蓝水彩</button>
-        <button data-palette="attic"><i></i>暖纸阁楼</button>
-      </div>
-    </div>
   </aside>
   <main>
-    <header class="toolbar">
-      <h1 id="section">提示词库</h1>
+    <header class="topbar">
+      <div class="title-line">
+        <h1 id="section">提示词库</h1>
+        <span id="current" role="status"></span>
+      </div>
+      <div class="tools">
+        <div id="palette-switcher" role="group" aria-label="切换主题"></div>
+        <button id="mode" type="button" aria-label="切换到深色">◐</button>
+      </div>
     </header>
     <section class="page" aria-labelledby="section">
-      <div class="empty">
-        <img class="boat" src="./assets/paper-boat.jpg" alt="">
-        <p role="status"></p>
+      <div id="picks" hidden>
+        <div class="toolbar">
+          <div id="pick-groups" class="xq-segmented-track" role="tablist" aria-label="按分类筛选"></div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/ui-icons.svg?v=ui-0798d1874a89#search"></use></svg>
+            <input type="search" placeholder="搜效果、作品或技术" aria-label="搜索提示词或作品">
+          </label>
+        </div>
+        <div id="pick-panel" role="tabpanel">
+          <div id="pick-list"></div>
+          <p id="pick-empty" role="status" hidden>没有找到匹配的条目</p>
+        </div>
       </div>
       <div id="explore" hidden>
         <div class="filters">
@@ -54,5 +64,20 @@
       </div>
     </section>
   </main>
+  <dialog id="pick-detail" aria-labelledby="pick-title">
+    <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+    <div id="pick-media"></div>
+    <div class="pick-text">
+      <small id="pick-tech"></small>
+      <h2 id="pick-title"></h2>
+      <p id="pick-prompt"></p>
+      <small id="pick-credit"></small>
+      <div class="pick-actions">
+        <button id="pick-copy">复制提示词</button>
+        <a id="pick-open" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </dialog>
+  <div id="copy-note" role="status"></div>
 </body>
 </html>

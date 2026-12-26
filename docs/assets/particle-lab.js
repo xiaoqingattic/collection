@@ -509,7 +509,7 @@
         this.offCanvas.height = simH;
         this.imgData = this.offCtx.createImageData(simW, simH);
         this.pixels32 = new Uint32Array(this.imgData.data.buffer);
-        this.seedColony('ring');
+        this.seedColony('scatter');
       }
     }
 
@@ -612,12 +612,12 @@
         let y = ay[i];
         let a = aa[i];
 
-        const fx = ((x + Math.cos(a) * sensorDist) | 0 + sw) % sw;
-        const fy = ((y + Math.sin(a) * sensorDist) | 0 + sh) % sh;
-        const lx = ((x + Math.cos(a - sensorAngle) * sensorDist) | 0 + sw) % sw;
-        const ly = ((y + Math.sin(a - sensorAngle) * sensorDist) | 0 + sh) % sh;
-        const rx = ((x + Math.cos(a + sensorAngle) * sensorDist) | 0 + sw) % sw;
-        const ry = ((y + Math.sin(a + sensorAngle) * sensorDist) | 0 + sh) % sh;
+        const fx = (Math.floor(x + Math.cos(a) * sensorDist) + sw) % sw;
+        const fy = (Math.floor(y + Math.sin(a) * sensorDist) + sh) % sh;
+        const lx = (Math.floor(x + Math.cos(a - sensorAngle) * sensorDist) + sw) % sw;
+        const ly = (Math.floor(y + Math.sin(a - sensorAngle) * sensorDist) + sh) % sh;
+        const rx = (Math.floor(x + Math.cos(a + sensorAngle) * sensorDist) + sw) % sw;
+        const ry = (Math.floor(y + Math.sin(a + sensorAngle) * sensorDist) + sh) % sh;
 
         const wF = trail[fy * sw + fx];
         const wL = trail[ly * sw + lx];
@@ -646,7 +646,7 @@
         aa[i] = a;
 
         const idx = (y | 0) * sw + (x | 0);
-        const nv = trail[idx] + 0.115;
+        const nv = trail[idx] + 0.025;
         trail[idx] = nv > 1.25 ? 1.25 : nv;
       }
 

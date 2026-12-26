@@ -1,15 +1,10 @@
 const iconVersion = new URL(document.currentScript.src).search;
 const sections = Array.from(document.querySelectorAll('.sections a'));
-const empty = {
-  prompts: '还没有收录提示词',
-  works: '还没有放入作品',
-};
 const directory = document.getElementById('directory');
 const legacyFilter = document.getElementById('legacy-filter');
-const search = document.querySelector('.search input');
+const search = document.querySelector('#explore .search input');
 const categories = { ...CATEGORIES, color: { name: '配色' } };
 const bookmarks = [ATTIC, UI_LIBRARY, ...SITES, ...BOOKMARKS];
-const page = document.querySelector('.page');
 
 // 搜索会重建目录，复用同一枚标识和换色监听。
 let bloomMark;
@@ -76,6 +71,7 @@ function showSites() {
     return terms.join(' ').toLowerCase().includes(query);
   });
 
+  document.getElementById('current').textContent = matches.length + ' 个网站';
   directory.replaceChildren();
   document.getElementById('no-results').hidden = matches.length > 0;
   const topics = new Map();
@@ -108,8 +104,7 @@ function render() {
   }
   document.getElementById('section').textContent = section.textContent;
   document.title = section.textContent + ' · Collection';
-  page.querySelector('.empty').hidden = id === 'explore';
-  page.querySelector('.empty p').textContent = empty[id] || '';
+  showPicks(id, params);
   document.getElementById('explore').hidden = id !== 'explore';
   if (id === 'explore') {
     const group = params.get('group');
@@ -143,49 +138,54 @@ for (const link of sections) {
 window.addEventListener('popstate', render);
 render();
 
-const theme = XiaoqingTheme.mount({ key: 'collection.palette', fallback: 'blue' });
-const switcher = document.querySelector('.switcher');
-const toggle = document.getElementById('theme');
-const menu = document.getElementById('palettes');
-
-function showMenu(open) {
-  menu.hidden = !open;
-  toggle.setAttribute('aria-expanded', String(open));
+// 与工作台使用同一份主题、色点和密度，同时沿用本站的水彩换色和记忆。
+const pageRoot = document.documentElement;
+const palettes = window.catalog.library.themes.filter(item => !item.hidden);
+const switcher = document.getElementById('palette-switcher');
+for (const item of palettes) {
+  const button = document.createElement('button');
+  button.className = 'palette-btn';
+  button.dataset.palette = item.key;
+  const drops = document.createElement('span');
+  drops.className = 'drops';
+  drops.setAttribute('aria-hidden', 'true');
+  for (const color of item.accents.slice(0, 3)) {
+    const dot = document.createElement('i');
+    dot.style.background = color;
+    drops.append(dot);
+  }
+  button.append(drops, item.name);
+  switcher.append(button);
 }
 
-switcher.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse') showMenu(true);
-});
-switcher.addEventListener('pointerleave', event => {
-  if (event.pointerType !== 'mouse') return;
-  if (!switcher.matches(':has(:focus-visible)')) showMenu(false);
-});
-switcher.addEventListener('focusin', event => {
-  if (event.target.matches(':focus-visible')) showMenu(true);
-});
-switcher.addEventListener('focusout', event => {
-  if (!switcher.contains(event.relatedTarget)) showMenu(false);
-});
-switcher.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    toggle.focus();
-    showMenu(false);
-  }
-});
-document.addEventListener('pointerdown', event => {
-  if (!switcher.contains(event.target)) showMenu(false);
-});
-
-toggle.addEventListener('click', event => {
-  if (event.pointerType === 'touch' || (event.detail && matchMedia('(hover: none)').matches)) {
-    showMenu(menu.hidden);
-    return;
-  }
-  theme.change(event, theme.active === 'blue' ? 'attic' : 'blue');
-});
-for (const button of menu.querySelectorAll('button[data-palette]')) {
-  button.addEventListener('click', () => {
-    toggle.focus({ preventScroll: true });
-    showMenu(false);
-  });
+const modeButton = document.getElementById('mode');
+function applyMode(dark) {
+  pageRoot.dataset.theme = dark ? 'dark' : 'light';
+  modeButton.setAttribute('aria-label', dark ? '切换到浅色' : '切换到深色');
+  if (dark) {
+    const sun = new Image(20, 20);
+    sun.src = './assets/sun.svg' + iconVersion;
+    sun.alt = '';
+    modeButton.replaceChildren(sun);
+  } else modeButton.textContent = '◐';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
 }
+function applyStudioTheme() {
+  const item = palettes.find(item => item.key === pageRoot.dataset.palette) || palettes[0];
+  const css = window.catalog.samples[item.id];
+  document.getElementById('tokens').textContent = css.tokens + '\n' + css.density;
+  pageRoot.dataset.scene = item.key;
+  pageRoot.dataset.density = item.density;
+  applyMode(pageRoot.dataset.theme === 'dark');
+}
+try { pageRoot.dataset.theme = localStorage.getItem('collection.mode') === 'dark' ? 'dark' : 'light'; } catch {}
+XiaoqingTheme.mount({
+  key: 'collection.palette', fallback: 'blue',
+  sheets: palettes.map(item => ({ id: item.key, colors: [] }))
+});
+applyStudioTheme();
+new MutationObserver(applyStudioTheme).observe(pageRoot, { attributeFilter: ['data-palette'] });
+modeButton.onclick = () => {
+  applyMode(pageRoot.dataset.theme !== 'dark');
+  try { localStorage.setItem('collection.mode', pageRoot.dataset.theme); } catch {}
+};

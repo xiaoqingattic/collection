@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>动效预览 · Collection</title>
+  <link rel="stylesheet" href="./assets/motion-lab.css">
+  <link rel="stylesheet" href="./assets/motion-effects-c.css">
+  <link rel="stylesheet" href="./assets/motion-effects-f.css">
+  <link rel="stylesheet" href="./assets/motion-coco-interface.css">
+  <link rel="stylesheet" href="./assets/motion-coco-spatial.css">
+  <style>
+    body { overflow: hidden }
+    body::before, body::after { display: none }
+    .study-stage.stage { height: 100dvh }
+    .mfx-drag-list, .mfx-brush-stage, .mfx-blob-stage { touch-action: none }
+  </style>
+</head>
+<body>
+  <main class="study-stage stage"></main>
+  <script src="./assets/motion-effects-c.js"></script>
+  <script src="./assets/motion-effects-f.js"></script>
+  <script src="./assets/motion-coco-interface.js"></script>
+  <script src="./assets/motion-coco-spatial.js"></script>
+  <script>
+    // 只挂载展开的这一例。各例共用原动效展台的渲染器和控制器。
+    const colors = {
+      shared_element_expand: '#a79dff', filter_reflow: '#75c4fc', drag_reorder_ghost: '#6decca',
+      chart_data_transition: '#86e3c5', brushed_type_reveal: '#f8c989', magnetic_blob_morph: '#bf91fc',
+      coco_path: '', coco_circuit: '', coco_flip: '', coco_parallax: ''
+    };
+    const en = location.hash.slice(1);
+    const stage = document.querySelector('main');
+    if (Object.hasOwn(colors, en)) {
+      const effect = MotionEffects.get(en);
+      const options = {
+        module: { id: en, en }, isModal: true, cat: { color: colors[en] },
+        prefersReducedMotion: matchMedia('(prefers-reduced-motion: reduce)')
+      };
+      stage.style.setProperty('--cc', colors[en]);
+      stage.innerHTML = (effect.modal || effect.card).call(effect, options);
+      const handle = effect.init(stage, options);
+      handle.start();
+      document.addEventListener('visibilitychange', () => document.hidden ? handle.stop() : handle.start());
+    }
+  </script>
+</body>
+</html>
