@@ -2,6 +2,7 @@
 import argparse
 import json
 import shutil
+import runpy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +13,8 @@ DEST = ROOT / "docs/ui"
 def public_files():
     files = {"index.html", "studio/preview.css", "studio/controls.css", "studio/bloom.js", "studio/preview.js",
              "studio/lakes.jpg", "studio/catalog.js", "studio/manifest.json"}
+    companion = runpy.run_path(str(SOURCE / "tools/companion_files.py"))
+    files.update(companion["public_files"]())
     library = json.loads((SOURCE / "studio/manifest.json").read_text())
     files.update(library.get("resources", []))
     for theme in library["themes"]:
