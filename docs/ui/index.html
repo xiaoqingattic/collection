@@ -3,105 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>小晴 UI · 视觉画室</title>
+  <title>小晴 UI</title>
   <link rel="icon" href="icons/bloom.svg">
   <style id="tokens"></style>
-  <link rel="stylesheet" href="studio/preview.css">
-  <script src="studio/catalog.js" defer></script>
-  <script src="studio/bloom.js" defer></script>
-  <link rel="stylesheet" href="studio/workbench.css">
-  <script src="studio/workbench.js" defer></script>
-  <script src="studio/preview.js" defer></script>
+  <link rel="stylesheet" href="studio/controls.css?v=20261226">
+  <link rel="stylesheet" href="studio/preview.css?v=20261226">
+  <link rel="stylesheet" href="studio/workbench.css?v=20261226">
+  <script src="studio/catalog.js?v=20261226" defer></script>
+  <script src="studio/bloom.js?v=20261226" defer></script>
+  <script src="studio/gallery.js?v=20261226" defer></script>
+  <script src="studio/workbench.js?v=20261226" defer></script>
+  <script src="studio/preview.js?v=20261226" defer></script>
 </head>
 <body>
+  <a href="#content" class="skip">跳到内容</a>
   <header class="topbar">
-    <div class="wrap bar">
-      <div class="brand-group">
-        <a class="brand" href="#components">
-          <img class="bloom" src="icons/bloom.svg" alt="" width="34" height="34">
-          <span class="brand-text">
-            <strong>小晴 UI</strong>
-            <small id="brand-sub">视觉画室</small>
-          </span>
-        </a>
-        <a id="back" href="../?section=explore" hidden>← 返回探索</a>
-      </div>
-      <nav aria-label="一级菜单">
-        <a href="#components">组件展示</a>
-        <a href="#icons">图标库</a>
-      </nav>
-      <div class="tools">
-        <div id="palette-switcher" class="palette-switcher" role="group" aria-label="切换主题"></div>
-        <button id="mode" type="button" aria-label="切换到深色"></button>
-      </div>
+    <div class="rail">
+    <a class="brand" href="#components"><img class="bloom" src="icons/bloom.svg" width="40" height="40" alt=""><img class="sun" src="icons/sun.svg" width="40" height="40" alt="">小晴 UI</a>
+    <nav aria-label="一级菜单">
+      <a href="#components"><i id="nav-components"></i>组件展示</a>
+      <a href="#icons"><i id="nav-icons"></i>图标库</a>
+    </nav>
+    <a id="back" href="../?section=explore" hidden>返回探索</a>
+    </div>
+    <div class="tools">
+      <div id="palette-switcher" role="group" aria-label="切换主题"></div>
+      <button id="mode" type="button" aria-label="切换到深色"></button>
     </div>
   </header>
-
-  <main class="wrap">
-    <section class="studio-hero" aria-label="主题与导览">
-      <div class="hero-main">
-        <div class="hero-eyebrow">
-          <span class="eyebrow-mark" aria-hidden="true"></span>
-          <span id="hero-eyebrow-label">XIAOQING UI</span>
-          <span class="eyebrow-sep" aria-hidden="true">·</span>
-          <span id="hero-theme-badge">晴蓝水彩</span>
-          <span id="current" class="hero-count"></span>
-        </div>
-        <div class="hero-title-wrap">
-          <h1>组件展示</h1>
-          <svg class="hero-brush" viewBox="0 0 220 14" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="xq-brush-grad" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="var(--hero-c1)"/>
-                <stop offset="40%" stop-color="var(--hero-c2)"/>
-                <stop offset="75%" stop-color="var(--hero-c3)"/>
-                <stop offset="100%" stop-color="var(--hero-c4)"/>
-              </linearGradient>
-            </defs>
-            <path d="M4 9.5C52 3.5 148 2.5 216 8.5" stroke="url(#xq-brush-grad)" stroke-width="4" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <p id="hero-subtitle" class="hero-sub">把晴空水彩、青瓷与通透留白，收进每一枚可交互的界面零件。</p>
-        <div id="hero-search-wrap" class="hero-search-wrap">
-          <label class="hero-search">
-            <span id="hero-lens" aria-hidden="true"></span>
-            <input id="hero-search" type="search" placeholder="搜索按钮、标签、卡片、表单或设计令牌…" aria-label="在当前栏目中搜索">
-            <button id="hero-clear" type="button" hidden aria-label="清空搜索">×</button>
-          </label>
-          <div id="hero-chips" class="hero-chips" aria-label="快捷筛选"></div>
+  <main id="content" tabindex="-1">
+    <section class="intro" aria-label="当前主题">
+      <div class="intro-copy">
+        <div class="eyebrow">XIAOQING’S ATTIC</div>
+        <div class="title-line"><h1 tabindex="-1">组件展示</h1><span id="current" role="status"></span></div>
+        <div class="pigments">
+          <div id="hero-swatches"></div>
+          <output id="swatch-toast"></output>
         </div>
       </div>
-
-      <aside class="hero-visual" aria-label="当前主题视觉与色卡">
-        <div class="hero-scene-art" aria-hidden="true">
-          <img id="attic-art" src="studio/attic.webp" width="1536" height="1024" alt="" hidden>
-        </div>
-        <div class="hero-palette-card">
-          <div class="hero-palette-head">
-            <span id="palette-card-title" class="palette-card-label">晴蓝水彩 · 情绪板</span>
-            <span id="swatch-toast" class="swatch-toast" role="status" aria-live="polite">点色块复制色值</span>
-          </div>
-          <div id="hero-swatches" class="hero-swatches"></div>
-        </div>
-      </aside>
+      <img id="attic-art" src="studio/attic.webp" width="1536" height="1024" alt="">
     </section>
-
-    <section id="components" aria-label="组件展示"></section>
-
-    <section id="icons" hidden aria-label="图标库">
+    <div class="toolbar">
+      <div class="studio-menu" role="group" aria-label="组件分类"></div>
+      <div id="hero-chips" role="group" aria-label="图标分类" hidden></div>
+      <div class="search-box">
+        <span id="hero-lens" aria-hidden="true"></span>
+        <input id="hero-search" type="search" aria-label="搜索组件">
+        <button id="hero-clear" type="button" hidden aria-label="清空搜索">×</button>
+      </div>
+    </div>
+    <section id="view-components" aria-label="组件展示">
+      <div class="cx-page"></div>
+      <div id="empty" hidden><p>没有匹配的组件，试试其他名称或分类。</p><button class="xq-button">清空筛选</button></div>
+    </section>
+    <section id="view-icons" hidden aria-label="图标库">
       <div class="line filters">
-        <input type="search" id="search" placeholder="搜索图标名称或 ID" aria-label="搜索图标">
-        <select id="style" aria-label="基础图标形态"><option value="">跟随主题</option><option value="outline">线性</option><option value="hand-drawn">手绘</option><option value="filled">实心</option></select>
-        <select id="size" aria-label="图标尺寸"></select>
+        <select id="style" class="xq-select" aria-label="基础图标形态"><option value="">跟随主题</option><option value="outline">线性</option><option value="hand-drawn">手绘</option><option value="filled">实心</option></select>
+        <select id="size" class="xq-select" aria-label="图标尺寸"></select>
       </div>
       <div id="result"></div>
-      <div class="line snippet"><span id="notice" role="status">点选任意图标，获取引用代码</span><input id="snippet" aria-label="图标引用代码" readonly><button id="copy" type="button">复制</button></div>
+      <div class="line snippet"><span id="notice" role="status">选中图标后可复制引用代码</span><input class="xq-input" id="snippet" aria-label="图标引用代码" readonly><button class="xq-button primary" id="copy" type="button">复制</button></div>
     </section>
   </main>
-
-  <footer class="wrap studio-footer">
-    <span id="footer-copy">小晴 UI · 晴蓝水彩与暖纸阁楼共用视觉语法</span>
-    <span class="footer-palette-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  </footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # xiaoqing-ui · 设计规范 (design.md)
 
-> 生成时间：2026-12-25T08:00:49.140Z
+> 生成时间：2026-12-26T01:04:17.272Z
 > 基于模板：xiaoqing-ui v2
 > StyleBrief：晴蓝水彩 / 个人与开发者 / 站点 / cozy
 > 稳定性：stable
@@ -47,25 +47,25 @@
 > 稳定性：`stable`
 
 ### 核心理念
-- **晴空画廊**：取自 Collection 晴蓝水彩：1220px 宽幅与标准密度、轻盈通透的一级菜单、1px 细浅边框、12–24px 均匀柔圆角与线性图标。
+- **晴空画廊**：参考 Collection 探索页的 80px 侧栏、19px 宋体分组标题、1px 延伸线与彩色图标。组件按交互任务分栏，窄屏改用顶部导航。
 - **展陈优先**：主题氛围与组件零件在同一画布里呈现，切换主题即切换整套界面语言。
 - **易读可及**：艺术色彩负责氛围与情绪，正文、操作和焦点严格满足明暗双模式对比度。
 - **连贯一致**：字体、圆角、边框、密度与组件形态全部受规范驱动，切换不丢层级。
 
 ### ✅ MUST（Do）
-- **MUST 保持晴空留白与清透细线**：顶栏一级菜单去臃肿外框，用浅蓝雾底与精细短指示线标明当前页；卡片用 1px 浅蓝灰细边框与 16–24px 均匀柔圆角；输入与标签走 outlined，提示条走 line，图标走 outline。
+- **MUST 保持晴空留白与清透细线**：侧栏一级菜单去臃肿外框，用浅蓝雾底与精细短指示线标明当前页；卡片用 1px 浅蓝灰细边框与 16–24px 均匀柔圆角；输入与标签走 outlined，提示条走 line，图标走 outline。
 - **MUST 让图标与文字互相补充**：导航图标跟随文字色；单独出现的图标按钮必须提供可读名称。
 - **MUST 给作品与组件留出呼吸感**：卡片内保持充裕留白和轻盈悬停反馈，避免密集边框堆砌。
 - **MUST 让状态清晰可辨**：选中态同时用色块、底线或对勾表达，错误提示写明原因与恢复方式。
 
 ### ❌ NEVER（Don't）
-- **NEVER 把顶栏菜单做成沉重深色大块**：晴蓝水彩的一级菜单应保持清透轻盈，避免高饱和渐变大胶囊压重页面。
+- **NEVER 把一级菜单做成沉重深色大块**：晴蓝水彩的一级菜单应保持清透轻盈，避免高饱和渐变大胶囊压重页面。
 - **NEVER 整屏铺满强调色**：正文和大面积底色坚持使用 surface 与 text 语义角色。
 - **NEVER 把装饰当操作**：水彩光晕和色卡服务于氛围，可交互元素始终给出明确反馈。
 
 ### 晴蓝水彩的使用边界
 
-取自 Collection 晴蓝水彩：1220px 宽幅与标准密度、轻盈通透的一级菜单、1px 细浅边框、12–24px 均匀柔圆角与线性图标。 当装饰影响阅读时，先减弱光晕和纹样，再复查文字与底色对比。
+参考 Collection 探索页的 80px 侧栏、19px 宋体分组标题、1px 延伸线与彩色图标。组件按交互任务分栏，窄屏改用顶部导航。 当装饰影响阅读时，先减弱光晕和纹样，再复查文字与底色对比。
 
 ## 02. Token 系统
 
@@ -102,14 +102,21 @@
 | `default` | 初始静止状态 | 基础样式，无额外强调 | 所有可交互组件 |
 | `hover` | 鼠标悬停 | 轻背景、轻边框或轻上浮（translate-y: -1px） | 按钮、列表、导航 |
 | `pressed` | 按下 | 背景略深、回落，不改变骨架 | 按钮、可点击列表项 |
-| `focus-visible` | 键盘焦点 | 清晰 focus ring（3px 宽），不覆盖主语义 | 输入、按钮、导航 |
+| `focus-visible` | 键盘焦点 | 清晰 focus ring（2px 宽，外偏移 2px），不覆盖主语义 | 输入、按钮、导航 |
 | `selected` | 集合中已选中 | 主色边框或品牌胶囊面 | tabs、segmented、list item |
-| `current` | 当前主路由位置 | 左侧指示条（2px）+ 轻品牌面 | 一级导航（限一处） |
+| `current` | 当前主路由位置 | 当前栏目用轻品牌面或文字底线 | 一级导航（限一处） |
 | `open` | 展开或显式打开 | 保持标题稳定，仅通过 disclosure 图标 / 展示区变化表达 | drawer、accordion、popover |
-| `disabled` | 不可交互 | opacity 0.5，禁用 hover / pressed | 按钮、输入、切换 |
+| `disabled` | 不可交互 | 专用中性底与辅助文字，停用 hover / pressed，不对整体降透明度 | 按钮、输入、切换 |
 | `loading` | 等待中 | 保持尺寸稳定，显示占位或 spinner | 按钮、列表、面板 |
 | `error` | 异常状态 | 错误色边框与明确说明文案 | 输入、notice、表单 |
+| `indeterminate` | 部分子项已选 | 实心底配横杠 | checkbox |
+| `readonly` | 只读 | 保留文字与选取能力并标明只读 | input 与 textarea |
+| `empty` | 尚无内容 | 中性文字说明原因并给出入口 | 列表与表格 |
+| `success` | 完成操作 | 对勾与结果文案 | 反馈与进度 |
+| `warning` | 需要留意 | 警示图标与处理时间 | 提示条 |
 
+- **MUST** 禁用优先于按下和悬停。已选保留勾选或底线。错误保留内边线，键盘焦点独立绘制在外侧。
+- **MUST** 状态提示与徽标按语义成对使用 comp.feedback 的前景与同名 Soft 底。实心危险按钮单独使用 destructiveText。
 - **MUST** hover 视觉强度不得高于 selected
 - **MUST** selected 是集合语义（"已选中"），current 是路由语义（"当前所在"），不得互换
 - **MUST** focus-visible 必须显式存在；不能仅靠细微色差
@@ -121,7 +128,7 @@
 
 - **selected vs current**：selected 是集合语义（tabs、列表）；current 是路由语义（一级导航）。**不得互换**
 - **hover vs selected**：hover 视觉强度必须弱于 selected，否则用户会把 hover 误认为已选中
-- **focus-visible 必须存在**：3px ring 宽度是硬约束，不能为了"好看"而省略
+- **focus-visible 必须存在**：焦点环宽度与外偏移分别取 `state.focus.ringWidth` 和 `ringOffset`
 
 ## 04. 组件规范
 
@@ -132,6 +139,8 @@
 
 - **variants**: `primary` · `secondary` · `ghost` · `destructive`
 - **sizes**: `xs` · `sm` · `md`
+- **用色** `comp.button.primaryBg / primaryText`
+- **交互** 主操作依次取 primaryBg、primaryBgHover、primaryBgPressed，危险操作用 destructive 系列。次操作用 secondary 系列，文字按钮用链接色。加载时锁定重复点击。
 - **shape**: `radius-md`
 - **states**: `default` · `hover` · `pressed` · `focus-visible` · `disabled` · `loading`
 - **slots**: `leadingIcon` · `label*` · `trailingIcon`
@@ -155,7 +164,7 @@
 - ❌ **NEVER** 用按钮表达状态（请用 badge）
 
 **A11y**：
-- focus-visible 清晰可见（3px ring）
+- focus-visible 清晰可见（使用 state.focus.ringWidth）
 - 最小触摸目标 36×36
 
 ```html
@@ -173,8 +182,10 @@
 
 - **variants**: `text` · `textarea` · `search`
 - **sizes**: `sm` · `md`
+- **用色** `comp.input.bg / border / borderFocus / placeholder / invalid`
+- **交互** 悬停强调边线，聚焦显示外环，出错保留说明。只读使用下沉底色且允许复制，禁用跳过 Tab。
 - **shape**: `radius-md`
-- **states**: `default` · `hover` · `focus-visible` · `disabled` · `error`
+- **states**: `default` · `hover` · `focus-visible` · `disabled` · `error` · `readonly`
 - **slots**: `label*` · `prefix` · `suffix` · `helper` · `error`
 
 | prop | type | required | description |
@@ -218,8 +229,10 @@
 
 - **variants**: `default` · `searchable`
 - **sizes**: `sm` · `md`
+- **用色** `comp.input.bg / border / invalid`
+- **交互** 点击或键盘展开原生选项，方向键移动，确认后更新字段。错误时保留当前值和修正说明。
 - **shape**: `radius-md`
-- **states**: `default` · `hover` · `focus-visible` · `open` · `disabled`
+- **states**: `default` · `hover` · `focus-visible` · `open` · `disabled` · `error`
 - **slots**: `label*` · `trigger*` · `option*` · `empty`
 
 | prop | type | required | description |
@@ -262,6 +275,8 @@
 
 - **variants**: `surface` · `subtle` · `soft` · `overlay`
 - **sizes**: `padding-none` · `padding-sm` · `padding-md` · `padding-lg`
+- **用色** `comp.card.bg / border / shadow`
+- **交互** 静态内容保持原位，仅可操作卡片悬停提亮或轻移，焦点环包围整卡。
 - **shape**: `radius-lg`
 - **states**: `default` · `emphasized` · `selected-context`
 - **slots**: `header` · `media` · `body*` · `footer`
@@ -297,6 +312,8 @@
 
 - **variants**: `modal` · `confirmation`
 - **sizes**: `sm` · `md` · `lg`
+- **用色** `comp.dialog.bg / shadow + sys.surface.overlay`
+- **交互** 打开后限制焦点在框内，优先聚焦取消。Esc 放弃操作，关闭后焦点回到触发器。
 - **shape**: `radius-xl`
 - **states**: `default` · `open` · `closing`
 - **slots**: `title*` · `description` · `body` · `actions*`
@@ -340,6 +357,8 @@
 
 - **variants**: `plain` · `striped` · `compact`
 - **sizes**: `sm` · `md`
+- **用色** `comp.collection.divider / selected`
+- **交互** 行悬停用 hover.surface，选中行保留勾和浅底，列头用箭头说明排序方向。
 - **shape**: `radius-lg`
 - **states**: `default` · `row-hover` · `row-selected` · `sort-active` · `loading` · `empty`
 - **slots**: `toolbar` · `columnHeader*` · `row*` · `empty` · `pagination`
@@ -382,6 +401,8 @@
 
 - **variants**: `rail` · `tabs` · `breadcrumb`
 - **sizes**: `md`
+- **用色** `state.selected.bg / text + comp.collection.indicator`
+- **交互** 悬停用 hover.surface，按下用 pressed.surface。选择后保留底线、粗体或勾，切换集合时保留键盘焦点。
 - **shape**: `radius-md`
 - **states**: `default` · `hover` · `current` · `focus-visible` · `disabled`
 - **slots**: `brand` · `item*` · `trailing`
@@ -394,7 +415,7 @@
 | `ariaLabel` | `string` | yes | 多导航并存时用于区分（"主导航" / "页内导航"） |
 
 - ✅ **MUST** 使用 current 语义表达"当前位置"，且只在一级导航出现
-- ✅ **MUST** current 同时用指示条（2px）+ 轻品牌面
+- ✅ **MUST** 当前栏目用轻品牌面或文字底线
 - ✅ **MUST** 二级导航使用 selected（集合语义）而非 current
 - ✅ **MUST** 外层用 <nav aria-label="…"> 包裹
 
@@ -421,6 +442,8 @@
 
 - **variants**: `info` · `success` · `warning` · `danger`
 - **sizes**: `md`
+- **用色** `comp.feedback.{success,warning,danger,info} + 同名 Soft`
+- **交互** 中性说明用 info，完成用 success，需注意用 warning，失败用 danger。短消息不抢焦点，需处理的提示保留到关闭。
 - **shape**: `radius-md`
 - **states**: `default` · `dismissible`
 - **slots**: `icon` · `title*` · `description` · `actions`
@@ -460,6 +483,8 @@
 
 - **variants**: `default` · `illustration`
 - **sizes**: `md` · `lg`
+- **用色** `sys.text.default / muted`
+- **交互** 中性说明配一个主操作，筛选为空时提供清空条件。
 - **shape**: `radius-lg`
 - **states**: `default`
 
@@ -474,8 +499,10 @@
 
 - **variants**: `inline` · `skeleton` · `full-panel`
 - **sizes**: `sm` · `md` · `lg`
+- **用色** `comp.progress.fill / track`
+- **交互** 请求期间标注 aria-busy，用静态骨架保留内容尺寸。未知时长配旋转图标和加载说明，减少动态时停止旋转。
 - **shape**: `inherit`
-- **states**: `default`
+- **states**: `default` · `loading`
 
 - ✅ **MUST** 保持容器尺寸不跳动
 - ✅ **MUST** 使用 aria-busy 标记
@@ -489,6 +516,8 @@
 
 - **variants**: `neutral` · `info` · `success` · `warning` · `danger`
 - **sizes**: `sm` · `md`
+- **用色** `comp.feedback.{success,warning,danger,info} + 同名 Soft`
+- **交互** 状态文字配同色圆点。描边型使用 raised 底，贴纸型用同名 Soft 底。静态徽标不参与键盘导航。
 - **shape**: `radius-pill`
 - **states**: `default`
 
@@ -504,8 +533,10 @@
 
 - **variants**: `plain` · `count` · `prominent`
 - **sizes**: `sm` · `md`
+- **用色** `state.selected.bg / text + comp.collection.indicator`
+- **交互** 按下切换 aria-pressed，用背景和勾号标识已选，取消后恢复普通边线，保持焦点。
 - **shape**: `radius-pill`
-- **states**: `default` · `hover` · `selected` · `focus-visible` · `disabled`
+- **states**: `default` · `hover` · `selected` · `focus-visible` · `disabled` · `pressed`
 
 - ✅ **MUST** 使用 role="tablist" / role="tab" 或同等语义
 - ✅ **MUST** aria-selected 标记当前筛选
@@ -519,8 +550,10 @@
 
 - **variants**: `default` · `autosize`
 - **sizes**: `md` · `lg`
+- **用色** `comp.input.bg / border / invalid`
+- **交互** 与单行输入共用边线。允许纵向扩展，保留换行，限长时同步字数，出错不清空内容。
 - **shape**: `radius-md`
-- **states**: `default` · `hover` · `focus-visible` · `disabled` · `error`
+- **states**: `default` · `hover` · `focus-visible` · `disabled` · `error` · `readonly`
 - **slots**: `label*` · `helper`
 
 | prop | type | required | description |
@@ -555,8 +588,10 @@
 
 - **variants**: `default` · `indeterminate`
 - **sizes**: `sm` · `md`
+- **用色** `comp.choice.checked / mark / track`
+- **交互** 点击标签或按空格勾选。部分子项选中时，父项以实底横杠显示半选，禁用子项不参与全选。
 - **shape**: `radius-sm`
-- **states**: `default` · `hover` · `selected` · `focus-visible` · `disabled`
+- **states**: `default` · `hover` · `selected` · `focus-visible` · `disabled` · `indeterminate`
 - **slots**: `label*` · `description`
 
 | prop | type | required | description |
@@ -586,6 +621,8 @@
 
 - **variants**: `default` · `card`
 - **sizes**: `sm` · `md`
+- **用色** `comp.choice.checked / mark / track`
+- **交互** 同组共用名称，Tab 进入当前项，方向键切换唯一选项，以实底圆点标识。
 - **shape**: `radius-md`
 - **states**: `default` · `hover` · `selected` · `focus-visible` · `disabled`
 - **slots**: `label*` · `description`
@@ -616,6 +653,8 @@
 
 - **variants**: `default`
 - **sizes**: `sm` · `md`
+- **用色** `comp.choice.checked / mark / track`
+- **交互** 点击标签或按空格立即切换，滑块左右位置和文字同时说明开关状态。关闭用 track，开启用 checked。
 - **shape**: `radius-pill`
 - **states**: `default` · `hover` · `selected` · `focus-visible` · `disabled`
 - **slots**: `label*` · `helper`
@@ -646,6 +685,8 @@
 
 - **variants**: `info` · `success` · `warning` · `danger`
 - **sizes**: `sm` · `md`
+- **用色** `comp.feedback.{success,warning,danger,info} + 同名 Soft`
+- **交互** 消息出现时不移动焦点。成功短暂显示，需持续处理的错误同时在原处保留说明和重试入口。
 - **shape**: `radius-md`
 - **states**: `default`
 - **slots**: `title*` · `message`
@@ -675,8 +716,10 @@
 
 - **variants**: `linear` · `stepped`
 - **sizes**: `sm` · `md`
+- **用色** `comp.progress.fill / track`
+- **交互** 已知进度同步数值与填充长度。未知进度去掉 value，完成后显示结果。
 - **shape**: `radius-pill`
-- **states**: `default` · `loading`
+- **states**: `default` · `loading` · `success` · `error`
 
 | prop | type | required | description |
 |------|------|----------|-------------|
@@ -701,6 +744,8 @@
 
 - **variants**: `surface` · `bordered` · `overlay`
 - **sizes**: `sm` · `md` · `lg`
+- **用色** `comp.card.bg / border / shadow`
+- **交互** 按内容组织标题与正文，静态区保持原位。可折叠标题显示展开方向，交互遵循 accordion。
 - **shape**: `radius-lg`
 - **states**: `default` · `hover`
 - **slots**: `header` · `body*` · `footer`
@@ -726,6 +771,8 @@
 
 - **variants**: `default` · `inspector`
 - **sizes**: `sm` · `md` · `lg`
+- **用色** `comp.dialog.bg / shadow + sys.surface.overlay`
+- **交互** 从右侧展开，窄屏限制在视口内。聚焦关闭按钮，Esc 收起并返回原处。模态抽屉锁定背景滚动。
 - **shape**: `radius-xl`
 - **states**: `default` · `open` · `closing`
 - **slots**: `header*` · `body*` · `footer`
@@ -750,6 +797,8 @@
 
 - **variants**: `default`
 - **sizes**: `sm`
+- **用色** `comp.popover.bg / text / shadow`
+- **交互** 悬停或键盘聚焦时显示，Esc 关闭。用 aria-describedby 关联触发点，不接收焦点。
 - **shape**: `radius-sm`
 - **states**: `default` · `open`
 
@@ -778,6 +827,8 @@
 
 - **variants**: `default` · `count`
 - **sizes**: `sm` · `md`
+- **用色** `state.selected.bg / text + comp.collection.indicator`
+- **交互** 选中项保留底线，左右键循环切换关联面板，Home / End 跳到两端。Tab 只停在当前项。
 - **shape**: `radius-pill`
 - **states**: `default` · `hover` · `selected` · `focus-visible` · `disabled`
 - **slots**: `label*` · `count`
@@ -808,8 +859,10 @@
 
 - **variants**: `plain` · `divided` · `inset`
 - **sizes**: `sm` · `md`
+- **用色** `state.selected.bg / text + comp.collection.indicator`
+- **交互** 悬停提亮，选中保持底线与浅底，右侧辅助信息保持可读。可操作项使用原生链接或按钮。
 - **shape**: `radius-lg`
-- **states**: `default` · `hover` · `selected` · `loading` · `empty`
+- **states**: `default` · `hover` · `selected` · `loading` · `empty` · `focus-visible` · `disabled`
 
 - ✅ **MUST** item 节奏、截断和 meta 对齐保持一致
 - ✅ **MUST** 选中项与 hover 项使用不同语义信号
@@ -828,6 +881,8 @@
 
 - **variants**: `inline` · `page`
 - **sizes**: `md` · `lg`
+- **用色** `comp.feedback.danger / dangerSoft`
+- **交互** 保留输入并说明恢复路径，重试期间禁止再次提交。
 - **shape**: `radius-lg`
 - **states**: `default`
 
@@ -852,6 +907,8 @@
 
 - **variants**: `circle` · `rounded` · `square`
 - **sizes**: `xs` · `sm` · `md` · `lg`
+- **用色** `comp.feedback.info / infoSoft 等语义色对`
+- **交互** 图片缺失时使用姓名首字。可用信息、警示、成功的成对前景与浅底区分成员，旁边显示全名。
 - **shape**: `radius-full`
 - **states**: `default` · `loading` · `fallback`
 - **slots**: `image` · `fallback` · `statusIndicator`
@@ -904,6 +961,8 @@
 
 - **variants**: `dropdown` · `context`
 - **sizes**: `sm` · `md`
+- **用色** `comp.popover.bg / text / shadow`
+- **交互** 打开聚焦首项，↑ ↓ 移动，Home / End 跳到首尾，Esc 返回触发器。危险项使用 danger 配色。
 - **shape**: `radius-md`
 - **states**: `default` · `open` · `item-hover` · `item-focus` · `item-disabled` · `closing`
 - **slots**: `trigger*` · `item*` · `separator` · `submenu`
@@ -956,6 +1015,8 @@
 
 - **variants**: `standard` · `simple` · `loadMore`
 - **sizes**: `sm` · `md`
+- **用色** `state.selected.bg / text + comp.collection.indicator`
+- **交互** 仅当前页设置 aria-current，保留底线和页码。到达首尾时禁用对应方向键，焦点移回当前页。
 - **shape**: `radius-md`
 - **states**: `default` · `page-hover` · `page-current` · `page-disabled` · `loading`
 - **slots**: `pageButton` · `ellipsis` · `jumpInput`
@@ -1009,6 +1070,8 @@
 
 - **variants**: `single` · `range`
 - **sizes**: `sm` · `md`
+- **用色** `comp.choice.checked / mark + comp.collection.selected`
+- **交互** 方向键按日或周移动，PageUp / PageDown 翻月，按住 Shift 翻年。选中日实底反色，范围用浅底。Esc 取消。
 - **shape**: `radius-md`
 - **states**: `default` · `open` · `date-hover` · `date-selected` · `date-in-range` · `date-disabled` · `focus-visible`
 - **slots**: `trigger*` · `calendar*` · `footer`
@@ -1079,6 +1142,61 @@
   </div>
 </div>
 ```
+
+### accordion
+> 原地展开补充内容，标题始终可见
+
+- **variants**: `single` · `multiple`
+- **用色** `comp.collection.divider / sys.text.default`
+- **交互** 展开时旋转指示箭头，Enter 或空格切换，不移动标题焦点。
+- **states**: `default` · `hover` · `focus-visible` · `open`
+- **slots**: `summary*` · `content*`
+
+| prop | type | required | description |
+|------|------|----------|-------------|
+| `open` | `boolean` | no | 展开状态 |
+
+- ✅ **MUST** 使用原生 details 和 summary 或带 aria-expanded 的按钮
+
+- ❌ **NEVER** 只允许点箭头打开
+
+### slider
+> 在有界区间内调整数值
+
+- **variants**: `continuous` · `stepped`
+- **用色** `comp.progress.fill / track`
+- **交互** 拖动或方向键逐步调整，Home / End 移动到边界。滑块旁同步显示数值，焦点环不被轨道裁切。
+- **states**: `default` · `hover` · `pressed` · `focus-visible` · `disabled`
+- **slots**: `label*` · `output`
+
+| prop | type | required | description |
+|------|------|----------|-------------|
+| `min` | `number` | no |  |
+| `max` | `number` | no |  |
+| `step` | `number` | no |  |
+| `value` | `number` | no |  |
+
+- ✅ **MUST** 同步可读数值和单位，支持键盘方向键
+
+- ❌ **NEVER** 用滑块代替进度条
+
+### icon
+> 与动词或状态配对的图形
+
+- **variants**: `outline` · `hand-drawn` · `filled`
+- **用色** `sys.text.default / comp.feedback`
+- **交互** 默认跟随文字，语义图标跟随同类标签前景。交互焦点由宿主按钮承担。
+- **states**: `default`
+- **slots**: `glyph*`
+
+| prop | type | required | description |
+|------|------|----------|-------------|
+| `name` | `string` | yes |  |
+| `size` | `string` | no |  |
+
+- ✅ **MUST** 有文字时隐藏装饰图标，独立操作由按钮提供名称
+
+- ❌ **NEVER** 依靠颜色传递唯一含义
 
 
 本节 frontmatter 定义了 12 个核心组件的 MUST / NEVER 规则。下面补充通用原则。
@@ -1184,7 +1302,7 @@
 - 错误信息通过 `aria-describedby` 关联到对应字段
 - 必填字段使用 `aria-required="true"` + 视觉 `*` 标记
 - 分组使用 `<fieldset>` + `<legend>`；屏幕阅读器可感知分组语义
-- focus ring 样式：3px solid `var(--sys-focus-ring)`，不得省略
+- focus ring 样式：`var(--state-focus-ring-width)` 和 `var(--state-focus-ring)`，实线或虚线由主题决定，不得省略
 
 ## 预设表单使用指南
 
@@ -1542,7 +1660,7 @@ Phase 6 不要求 SSR，但若后续接入需注意：CSS 变量应在 hydration
 
 ## 晴蓝水彩 · Web 接入
 
-晴蓝水彩 · 清透水彩现代画廊：轻盈一级菜单、1px 细浅边框、均匀柔圆角与方案 A 清透语义色
+晴蓝水彩 · 探索目录的侧栏、彩色图标与细线分组，蓝紫水彩衬底
 
 [打开主题样张](../../index.html?templateId=xiaoqing-ui) · [图标索引](../../icons/manifest.json)
 

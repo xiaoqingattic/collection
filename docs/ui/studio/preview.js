@@ -9,38 +9,6 @@ const resolveIcon = key => icons.find(i=>i.id===key);
 const initial = new URLSearchParams(location.search).get('templateId');
 let active = entries.find(t=>t.id===initial) || entries.find(t=>t.id===library.defaultTheme) || entries[0];
 
-const THEME_META = {
-  blue: {
-    eyebrow: 'XIAOQING UI · GALLERY',
-    brandSub: '晴空画室',
-    sub: '清透留白、1px 细线边框与方案 A 语义色，把晴空水彩收进每一枚界面零件。',
-    swatches: ['晴空蓝', '晴空青', '雾紫云', '青瓷浅'],
-    footer: '小晴 UI · 晴蓝水彩清透画廊 · 与 Collection 共用视觉语法',
-  },
-  attic: {
-    eyebrow: 'XIAOQING’S ATTIC',
-    brandSub: '暖纸手帐',
-    sub: '暖暖的宣纸、浅豆绿与暖杏桃无框色块，完全按小晴的阁楼手帐规范呈现组件。',
-    swatches: ['松墨绿', '暖杏黄', '陶土褐', '暖杏桃'],
-    footer: '小晴 UI · 暖纸阁楼手帐界面 · 与小晴的阁楼共用视觉语法',
-  },
-};
-
-const HERO_COPY = {
-  '#components': {
-    sub: () => THEME_META[active.key]?.sub || active.tagline || '在统一的纸墨、色阶与组件语法里，浏览每一枚可交互零件。',
-    placeholder: '搜索按钮、标签、卡片、表单或设计令牌…',
-    search: true,
-    chips: [['all','全部'], ['0','按钮'], ['1','标签'], ['5','图标'], ['6','表单'], ['7','卡片'], ['9','对话框']],
-  },
-  '#icons': {
-    sub: () => '线性、手绘与实心标识排成图录，轻点任意一枚即可带走引用代码。',
-    placeholder: '搜索图标名称、分类或英文 ID…',
-    search: true,
-    chips: [['','全部'], ['基础','基础'], ['界面','界面'], ['网站','网站'], ['标识','标识']],
-  },
-};
-
 if (location.pathname.includes('/ui/') && location.protocol!=='file:') $('#back').hidden = false;
 let selectedIcon;
 const kebab = key => key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()).replaceAll('.','-');
@@ -95,104 +63,50 @@ switcher.onclick = e => {
   chooseTheme(btn.dataset.themePick);
 };
 
-// ── Hero 四色情绪板（支持点选复制） ──
+const heroSearch = $('#hero-search');
+const heroClear = $('#hero-clear');
+const heroChips = $('#hero-chips');
+const showingIcons = () => location.hash==='#icons';
+let iconQuery = '', iconCategory = '全部';
 let toastTimer;
 function renderHeroSwatches() {
-  const accents = themeAccents(active);
-  const names = THEME_META[active.key]?.swatches || ['主色', '副色', '浅调', '点缀'];
-  $('#palette-card-title').textContent = active.name + ' · 情绪板';
-  $('#hero-swatches').innerHTML = accents.map((hex, i) =>
-    `<button type="button" class="swatch-pill" data-copy-hex="${hex}" title="复制 ${hex}">
-      <i style="background:${hex}"></i>
-      <b>${names[i]}</b>
-      <code>${hex.toUpperCase()}</code>
-    </button>`
-  ).join('');
+  const computed = getComputedStyle(root);
+  const roles = {品牌:'brand-primary',成功:'success-default',警示:'warning-default',危险:'danger-default',信息:'info-default'};
+  $('#hero-swatches').innerHTML = Object.entries(roles).map(([name,key])=>{
+    const hex = computed.getPropertyValue('--sys-color-'+key).trim().toUpperCase();
+    return `<button data-copy-hex="${hex}" title="复制${name}色 ${hex}"><i style="background:var(--sys-color-${key})"></i><span>${name}<code>${hex}</code></span></button>`;
+  }).join('');
 }
 $('#hero-swatches').onclick = async e => {
   const pill = e.target.closest('[data-copy-hex]');
   if (!pill) return;
-  const hex = pill.dataset.copyHex.toUpperCase();
-  try { await navigator.clipboard.writeText(hex); } catch { /* ignore */ }
+  const hex = pill.dataset.copyHex;
   const toast = $('#swatch-toast');
-  toast.textContent = '已复制 ' + hex;
+  try {
+    await navigator.clipboard.writeText(hex);
+    toast.textContent = '已复制 '+hex;
+  } catch { toast.textContent = '请手动复制 '+hex; }
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { toast.textContent = '点色块复制色值'; }, 1800);
+  toastTimer = setTimeout(() => { toast.textContent = ''; }, 2000);
 };
-
-// ── Hero 快捷搜索与胶囊筛选 ──
-const heroSearch = $('#hero-search');
-const heroClear = $('#hero-clear');
-const heroChips = $('#hero-chips');
-
-function currentHash() {
-  const links = [...document.querySelectorAll('nav a')];
-  return (links.find(a => a.hash === location.hash) || links[0]).hash;
+for (const category of ['全部',...grouped(icons,'group')]) {
+  const b = document.createElement('button');
+  b.textContent = category;
+  b.onclick = () => { iconCategory = category; renderIcons(); };
+  heroChips.append(b);
 }
-
-function syncHeroChips() {
-  const hash = currentHash();
-  const cfg = HERO_COPY[hash] || HERO_COPY['#components'];
-  heroChips.innerHTML = cfg.chips.map(([val, label]) => {
-    const pressed = hash === '#components'
-      ? val === activeCategory
-      : hash === '#icons'
-        ? val === $('#search').value.trim()
-        : false;
-    return `<button type="button" class="hero-chip" data-chip="${val}" aria-pressed="${pressed}">${label}</button>`;
-  }).join('');
-}
-
-function updateHeroForSection(hash) {
-  const cfg = HERO_COPY[hash] || HERO_COPY['#components'];
-  $('#hero-subtitle').textContent = typeof cfg.sub === 'function' ? cfg.sub() : cfg.sub;
-  $('#hero-search-wrap').hidden = !cfg.search;
-  heroSearch.placeholder = cfg.placeholder;
-  if (hash === '#components') {
-    heroSearch.value = componentQuery;
-  } else if (hash === '#icons') {
-    heroSearch.value = $('#search').value;
-  } else {
-    heroSearch.value = '';
-  }
-  heroClear.hidden = !heroSearch.value;
-  syncHeroChips();
-}
-
 heroSearch.oninput = () => {
-  const val = heroSearch.value;
-  heroClear.hidden = !val;
-  const hash = currentHash();
-  if (hash === '#components') {
-    setComponentSearch(val, activeCategory);
-  } else if (hash === '#icons') {
-    $('#search').value = val;
-    renderIcons();
-    syncHeroChips();
-  }
+  heroClear.hidden = !heroSearch.value;
+  if (showingIcons()) { iconQuery = heroSearch.value; renderIcons(); }
+  else { componentQuery = heroSearch.value; applyComponentFilter(); }
 };
 heroClear.onclick = () => {
   heroSearch.value = '';
-  heroClear.hidden = true;
-  heroSearch.dispatchEvent(new Event('input'));
+  heroSearch.oninput();
   heroSearch.focus();
 };
-heroChips.onclick = e => {
-  const chip = e.target.closest('[data-chip]');
-  if (!chip) return;
-  const hash = currentHash();
-  const val = chip.dataset.chip;
-  if (hash === '#components') {
-    setComponentSearch(heroSearch.value, val);
-    syncHeroChips();
-  } else if (hash === '#icons') {
-    heroSearch.value = val;
-    $('#search').value = val;
-    heroClear.hidden = !val;
-    renderIcons();
-    syncHeroChips();
-  }
-};
+$('#nav-components').innerHTML=ui('moodboard');
+$('#nav-icons').innerHTML=ui('works');
 
 const blooms = [];
 function apply() {
@@ -200,8 +114,6 @@ function apply() {
   $('#tokens').textContent = css.tokens+'\n'+css.density;
   root.dataset.scene = active.key || 'blue';
   root.dataset.density = active.density || 'cozy';
-  const accents = themeAccents(active);
-  accents.forEach((hex, idx) => root.style.setProperty(`--hero-c${idx + 1}`, hex));
   const computed = getComputedStyle(root);
   for (const slot of library.slots) {
     const key = 'comp-'+kebab(slot);
@@ -210,24 +122,14 @@ function apply() {
   $('#mode').innerHTML = dark() ? icon(resolveIcon('sun'),20) : '<span aria-hidden="true">◐</span>';
   $('#mode').setAttribute('aria-label',dark()?'切换到浅色':'切换到深色');
   for (const recolor of blooms) recolor();
+  const focused = document.activeElement?.dataset.themePick;
   renderPaletteSwitcher();
+  if (focused) switcher.querySelector('[aria-pressed=true]').focus({preventScroll:true});
   renderHeroSwatches();
-  const meta = THEME_META[active.key] || THEME_META.blue;
-  $('#hero-eyebrow-label').textContent = meta.eyebrow;
-  $('#brand-sub').textContent = meta.brandSub;
-  $('#footer-copy').textContent = meta.footer;
-  $('#attic-art').hidden = active.key !== 'attic';
-  const hash = currentHash();
-  const cfg = HERO_COPY[hash] || HERO_COPY['#components'];
-  $('#hero-subtitle').textContent = typeof cfg.sub === 'function' ? cfg.sub() : cfg.sub;
-  $('#hero-theme-badge').textContent = active.name;
   document.title = active.name+' · '+$('h1').textContent+' · 小晴 UI';
-  $('#current').textContent = hash==='#icons' ? icons.length+' 枚' : groups.length+' 组';
-  $('#hero-lens').innerHTML = ui('search');
-  root.style.setProperty('--site-ink',active.colors[root.dataset.theme][0]);
-  root.style.setProperty('--site-page',active.colors[root.dataset.theme][2]);
+  $('#hero-lens').innerHTML = ui('ui-search');
   refreshStudio();
-  if (!$('#icons').hidden) renderIcons();
+  if (!$('#view-icons').hidden) renderIcons();
 }
 
 $('#mode').onclick = () => {
@@ -250,9 +152,10 @@ function chooseTheme(id) {
 }
 
 function renderIcons() {
-  const query = $('#search').value.toLowerCase().trim();
+  const query = iconQuery.toLowerCase().trim();
+  for (const btn of heroChips.children) btn.setAttribute('aria-pressed',String(btn.textContent===iconCategory));
   const size = Number($('#size').value);
-  const matches = icons.filter(item=>(item.id+' '+item.label+' '+item.group).toLowerCase().includes(query));
+  const matches = icons.filter(item=>(iconCategory==='全部' || item.group===iconCategory) && (item.id+' '+item.label+' '+item.group).toLowerCase().includes(query));
   $('#current').textContent = matches.length+' 枚';
   $('#result').innerHTML = grouped(matches,'group').map(group=>{
     const items = matches.filter(item=>item.group===group).map(item=>
@@ -264,14 +167,6 @@ function renderIcons() {
   $('#notice').textContent = selectedIcon?.id || '点选任意图标，获取引用代码';
 }
 for (const n of Object.values(manifest.sizes)) $('#size').add(new Option(n+' px',n,false,n===20));
-$('#search').oninput = () => {
-  if (currentHash() === '#icons') {
-    heroSearch.value = $('#search').value;
-    heroClear.hidden = !heroSearch.value;
-    syncHeroChips();
-  }
-  renderIcons();
-};
 $('#style').onchange = $('#size').onchange = renderIcons;
 $('#result').onclick = e=>{
   const button = e.target.closest('[data-icon]');
@@ -291,18 +186,31 @@ $('#copy').onclick = async()=>{
 };
 
 function navigate() {
-  const links = [...document.querySelectorAll('nav a')];
+  const links = [...document.querySelectorAll('.topbar nav a')];
   const link = links.find(a=>a.hash===location.hash) || links[0];
   for (const a of links) {
     a.setAttribute('aria-current',a===link?'page':'false');
-    $(a.hash).hidden = a!==link;
+    $('#view-'+a.hash.slice(1)).hidden = a!==link;
   }
   $('h1').textContent = link.textContent;
-  updateHeroForSection(link.hash);
+  menu.hidden = showingIcons();
+  heroChips.hidden = !showingIcons();
+  heroSearch.value = showingIcons() ? iconQuery : componentQuery;
+  heroSearch.placeholder = showingIcons() ? '搜索图标名称或 ID' : '搜索组件，如按钮、日期';
+  heroSearch.setAttribute('aria-label',showingIcons()?'搜索图标':'搜索组件');
+  heroClear.hidden = !heroSearch.value;
   apply();
   window.scrollTo(0,0);
 }
-window.onhashchange = navigate;
+window.onhashchange = () => {
+  if(location.hash==='#content') return;
+  navigate();
+  $('h1').focus({preventScroll:true});
+};
+$('.skip').onclick = event => {
+  event.preventDefault();
+  $('#content').focus();
+};
 navigate();
 for (const image of document.querySelectorAll('img.bloom')) {
   blooms.push(mountBloom(image, sprites['icons/bloom.svg']));

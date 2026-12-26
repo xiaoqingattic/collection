@@ -1,6 +1,6 @@
 /**
  * xiaoqing-attic · Design Tokens (v2 · ref/sys/comp/state)
- * Generated at 2026-12-25T08:00:49.140Z
+ * Generated at 2026-12-26T01:04:17.272Z
  * Template: xiaoqing-attic v2
  *
  * ADR-008: ref 只读；换主题改 sys；组件 token 通过 sys 语义层
@@ -81,6 +81,10 @@
   --ref-color-theme-surface-raised-dark: #2A221B;
   --ref-color-theme-surface-sunken-light: #f3ecdc;
   --ref-color-theme-surface-sunken-dark: #241D17;
+  --ref-color-theme-surface-tint-light: #f9ead8;
+  --ref-color-theme-surface-tint-dark: #3b322a;
+  --ref-color-theme-surface-mist-light: #f3ecdc;
+  --ref-color-theme-surface-mist-dark: #2d2d26;
   --ref-color-theme-text-default-light: #493627;
   --ref-color-theme-text-default-dark: #fffbf1;
   --ref-color-theme-text-muted-light: #766452;
@@ -178,6 +182,8 @@
   --sys-surface-raised: #FFF9ED;
   --sys-surface-sunken: #f3ecdc;
   --sys-surface-overlay: rgba(20,27,39,0.5);
+  --sys-surface-tint: #f9ead8;
+  --sys-surface-mist: #f3ecdc;
   --sys-text-default: #493627;
   --sys-text-muted: #766452;
   --sys-text-subtle: #766452;
@@ -193,10 +199,19 @@
   /* ─────── comp：组件 token（light） ─────── */
   --comp-button-primary-bg: #365b4b;
   --comp-button-primary-bg-hover: #3a5444;
+  --comp-button-primary-bg-pressed: #3c5040;
+  --comp-button-destructive-bg: #B03B2C;
+  --comp-button-destructive-hover: #8B2E22;
+  --comp-button-destructive-pressed: #451E19;
+  --comp-button-destructive-text: #ffffff;
+  --comp-button-secondary-bg: #FFF9ED;
+  --comp-button-secondary-text: #493627;
   --comp-button-primary-text: #FFFBED;
-  --comp-button-radius: 6px;
+  --comp-button-radius: 999px;
   --comp-button-padding-y: 8px;
   --comp-button-padding-x: 16px;
+  --comp-input-invalid: #B03B2C;
+  --comp-input-placeholder: #766452;
   --comp-input-bg: #FFF9ED;
   --comp-input-border: #766452;
   --comp-input-border-focus: #365b4b;
@@ -212,6 +227,25 @@
   --comp-dialog-bg: #FFF9ED;
   --comp-dialog-radius: 10px;
   --comp-dialog-shadow: 0 12px 48px rgba(59,43,32,0.22);
+  --comp-choice-checked: #365b4b;
+  --comp-choice-mark: #FFFBED;
+  --comp-choice-track: #766452;
+  --comp-collection-selected: #e9eede;
+  --comp-collection-indicator: #365b4b;
+  --comp-collection-divider: #dacbb6;
+  --comp-progress-fill: #365b4b;
+  --comp-progress-track: #dacbb6;
+  --comp-popover-bg: #FFF9ED;
+  --comp-popover-text: #493627;
+  --comp-popover-shadow: 0 12px 48px rgba(59,43,32,0.22);
+  --comp-feedback-success: #2B6B4D;
+  --comp-feedback-success-soft: #E6F2E8;
+  --comp-feedback-warning: #9A5B10;
+  --comp-feedback-warning-soft: #FBF0D9;
+  --comp-feedback-danger: #B03B2C;
+  --comp-feedback-danger-soft: #FCECE8;
+  --comp-feedback-info: #355E7A;
+  --comp-feedback-info-soft: #E8F0F5;
 
   /* ─────── comp：形态枚举（v3 · 12 项，缺失取 baseline） ─────── */
   --comp-button-shadow-style: flat;
@@ -230,15 +264,16 @@
   --comp-icon-style: hand-drawn;
 
   /* ─────── state：状态 token（light） ─────── */
-  --state-hover-surface: #ece6dc;
-  --state-pressed-surface: #d9d2c6;
+  --state-hover-surface: #f3ece0;
+  --state-pressed-surface: #e6ded1;
   --state-focus-ring: #365b4b;
   --state-focus-ring-offset: 2px;
   --state-focus-ring-width: 2px;
   --state-selected-bg: #e9eede;
   --state-selected-text: #493627;
-  --state-disabled-opacity: 0.5;
-  --state-disabled-surface: #ece6dc;
+  --state-disabled-text: #766452;
+  --state-disabled-opacity: 1;
+  --state-disabled-surface: #eee6da;
 
   /* ─────── 非主题化字段 ─────── */
   --font-family-sans: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -268,6 +303,8 @@
   --sys-surface-raised: #2A221B;
   --sys-surface-sunken: #241D17;
   --sys-surface-overlay: rgba(0,0,0,0.6);
+  --sys-surface-tint: #3b322a;
+  --sys-surface-mist: #2d2d26;
   --sys-text-default: #fffbf1;
   --sys-text-muted: #c8c3b9;
   --sys-text-subtle: #c8c3b9;
@@ -283,7 +320,16 @@
   /* ─────── comp：dark 覆盖 ─────── */
   --comp-button-primary-bg: #92b49e;
   --comp-button-primary-bg-hover: #a3c0ae;
+  --comp-button-primary-bg-pressed: #b4cbbc;
+  --comp-button-destructive-bg: #EE8776;
+  --comp-button-destructive-hover: #EF9A8B;
+  --comp-button-destructive-pressed: #F1B4A6;
+  --comp-button-destructive-text: #1D1712;
+  --comp-button-secondary-bg: #2A221B;
+  --comp-button-secondary-text: #fffbf1;
   --comp-button-primary-text: #1D1712;
+  --comp-input-invalid: #EE8776;
+  --comp-input-placeholder: #c8c3b9;
   --comp-input-bg: #2A221B;
   --comp-input-border: #99938a;
   --comp-input-border-focus: #92b49e;
@@ -291,12 +337,32 @@
   --comp-card-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
   --comp-dialog-bg: #2A221B;
   --comp-dialog-shadow: 0 10px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+  --comp-choice-checked: #92b49e;
+  --comp-choice-mark: #1D1712;
+  --comp-choice-track: #99938a;
+  --comp-collection-selected: #22332A;
+  --comp-collection-indicator: #92b49e;
+  --comp-collection-divider: #504942;
+  --comp-progress-fill: #92b49e;
+  --comp-progress-track: #504942;
+  --comp-popover-bg: #2A221B;
+  --comp-popover-text: #fffbf1;
+  --comp-popover-shadow: 0 10px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+  --comp-feedback-success: #7BC09D;
+  --comp-feedback-success-soft: #1A3628;
+  --comp-feedback-warning: #EAB865;
+  --comp-feedback-warning-soft: #3E2C12;
+  --comp-feedback-danger: #EE8776;
+  --comp-feedback-danger-soft: #451E19;
+  --comp-feedback-info: #86B5D4;
+  --comp-feedback-info-soft: #1B2E3C;
 
   /* ─────── state：dark 覆盖 ─────── */
-  --state-hover-surface: #796a5c;
-  --state-pressed-surface: #8c7f71;
+  --state-hover-surface: #383029;
+  --state-pressed-surface: #484039;
   --state-focus-ring: #92b49e;
   --state-selected-bg: #22332A;
   --state-selected-text: #fffbf1;
-  --state-disabled-surface: #665547;
+  --state-disabled-text: #c8c3b9;
+  --state-disabled-surface: #3e372f;
 }

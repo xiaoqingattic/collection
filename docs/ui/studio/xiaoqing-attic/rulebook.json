@@ -186,6 +186,10 @@
               "surface-raised-dark": "#2A221B",
               "surface-sunken-light": "#f3ecdc",
               "surface-sunken-dark": "#241D17",
+              "surface-tint-light": "#f9ead8",
+              "surface-tint-dark": "#3b322a",
+              "surface-mist-light": "#f3ecdc",
+              "surface-mist-dark": "#2d2d26",
               "text-default-light": "#493627",
               "text-default-dark": "#fffbf1",
               "text-muted-light": "#766452",
@@ -366,6 +370,14 @@
             "overlay": {
               "light": "rgba(20,27,39,0.5)",
               "dark": "rgba(0,0,0,0.6)"
+            },
+            "tint": {
+              "light": "{ref.color.theme.surface-tint-light}",
+              "dark": "{ref.color.theme.surface-tint-dark}"
+            },
+            "mist": {
+              "light": "{ref.color.theme.surface-mist-light}",
+              "dark": "{ref.color.theme.surface-mist-dark}"
             }
           },
           "text": {
@@ -435,14 +447,35 @@
           "button": {
             "primaryBg": "{sys.color.brand.primary}",
             "primaryBgHover": "{sys.color.brand.primaryHover}",
+            "primaryBgPressed": {
+              "light": "#3c5040",
+              "dark": "#b4cbbc"
+            },
+            "destructiveBg": "{sys.color.danger.default}",
+            "destructiveHover": {
+              "light": "{ref.color.danger.700}",
+              "dark": "{ref.color.danger.300}"
+            },
+            "destructivePressed": {
+              "light": "{ref.color.danger.800}",
+              "dark": "{ref.color.danger.200}"
+            },
+            "destructiveText": {
+              "light": "#ffffff",
+              "dark": "{sys.surface.page}"
+            },
+            "secondaryBg": "{sys.surface.raised}",
+            "secondaryText": "{sys.text.default}",
             "primaryText": "{sys.text.onBrand}",
-            "radius": "{ref.radius.md}",
+            "radius": "{ref.radius.pill}",
             "paddingY": "{ref.spacing.2}",
             "paddingX": "{ref.spacing.4}",
             "shadowStyle": "flat",
             "shape": "pill"
           },
           "input": {
+            "invalid": "{sys.color.danger.default}",
+            "placeholder": "{sys.text.muted}",
             "bg": "{sys.surface.raised}",
             "border": "{sys.border.strong}",
             "borderFocus": "{sys.border.focus}",
@@ -499,19 +532,48 @@
           },
           "icon": {
             "style": "hand-drawn"
+          },
+          "choice": {
+            "checked": "{sys.color.brand.primary}",
+            "mark": "{sys.text.onBrand}",
+            "track": "{sys.border.strong}"
+          },
+          "collection": {
+            "selected": "{sys.color.brand.primarySoft}",
+            "indicator": "{sys.color.brand.primary}",
+            "divider": "{sys.border.subtle}"
+          },
+          "progress": {
+            "fill": "{sys.color.brand.primary}",
+            "track": "{sys.border.subtle}"
+          },
+          "popover": {
+            "bg": "{sys.surface.raised}",
+            "text": "{sys.text.default}",
+            "shadow": "{sys.shadow.overlay}"
+          },
+          "feedback": {
+            "success": "{sys.color.success.default}",
+            "successSoft": "{sys.color.success.soft}",
+            "warning": "{sys.color.warning.default}",
+            "warningSoft": "{sys.color.warning.soft}",
+            "danger": "{sys.color.danger.default}",
+            "dangerSoft": "{sys.color.danger.soft}",
+            "info": "{sys.color.info.default}",
+            "infoSoft": "{sys.color.info.soft}"
           }
         },
         "state": {
           "hover": {
             "surface": {
-              "light": "{ref.color.neutral.100}",
-              "dark": "{ref.color.neutral.700}"
+              "light": "#f3ece0",
+              "dark": "#383029"
             }
           },
           "pressed": {
             "surface": {
-              "light": "{ref.color.neutral.200}",
-              "dark": "{ref.color.neutral.600}"
+              "light": "#e6ded1",
+              "dark": "#484039"
             }
           },
           "focus": {
@@ -524,10 +586,11 @@
             "text": "{sys.text.default}"
           },
           "disabled": {
-            "opacity": 0.5,
+            "text": "{sys.text.muted}",
+            "opacity": 1,
             "surface": {
-              "light": "{ref.color.neutral.100}",
-              "dark": "{ref.color.neutral.800}"
+              "light": "#eee6da",
+              "dark": "#3e372f"
             }
           }
         },
@@ -608,7 +671,7 @@
           {
             "name": "focus-visible",
             "trigger": "键盘焦点",
-            "visual": "清晰 focus ring（3px 宽），不覆盖主语义",
+            "visual": "清晰 focus ring（2px 宽，外偏移 2px），不覆盖主语义",
             "usage": "输入、按钮、导航",
             "tokenRef": "{state.focus.ring}"
           },
@@ -622,7 +685,7 @@
           {
             "name": "current",
             "trigger": "当前主路由位置",
-            "visual": "左侧指示条（2px）+ 轻品牌面",
+            "visual": "当前栏目用轻品牌面或文字底线",
             "usage": "一级导航（限一处）",
             "tokenRef": "{sys.color.brand.primary}"
           },
@@ -636,7 +699,7 @@
           {
             "name": "disabled",
             "trigger": "不可交互",
-            "visual": "opacity 0.5，禁用 hover / pressed",
+            "visual": "专用中性底与辅助文字，停用 hover / pressed，不对整体降透明度",
             "usage": "按钮、输入、切换",
             "tokenRef": "{state.disabled.surface}"
           },
@@ -653,9 +716,46 @@
             "visual": "错误色边框与明确说明文案",
             "usage": "输入、notice、表单",
             "tokenRef": "{sys.color.danger.default}"
+          },
+          {
+            "name": "indeterminate",
+            "trigger": "部分子项已选",
+            "visual": "实心底配横杠",
+            "usage": "checkbox",
+            "tokenRef": "{comp.choice.checked}"
+          },
+          {
+            "name": "readonly",
+            "trigger": "只读",
+            "visual": "保留文字与选取能力并标明只读",
+            "usage": "input 与 textarea",
+            "tokenRef": "{sys.surface.sunken}"
+          },
+          {
+            "name": "empty",
+            "trigger": "尚无内容",
+            "visual": "中性文字说明原因并给出入口",
+            "usage": "列表与表格",
+            "tokenRef": "{sys.text.muted}"
+          },
+          {
+            "name": "success",
+            "trigger": "完成操作",
+            "visual": "对勾与结果文案",
+            "usage": "反馈与进度",
+            "tokenRef": "{comp.feedback.success}"
+          },
+          {
+            "name": "warning",
+            "trigger": "需要留意",
+            "visual": "警示图标与处理时间",
+            "usage": "提示条",
+            "tokenRef": "{comp.feedback.warning}"
           }
         ],
         "rules": [
+          "禁用优先于按下和悬停。已选保留勾选或底线。错误保留内边线，键盘焦点独立绘制在外侧。",
+          "状态提示与徽标按语义成对使用 comp.feedback 的前景与同名 Soft 底。实心危险按钮单独使用 destructiveText。",
           "hover 视觉强度不得高于 selected",
           "selected 是集合语义（\"已选中\"），current 是路由语义（\"当前所在\"），不得互换",
           "focus-visible 必须显式存在；不能仅靠细微色差",
@@ -670,7 +770,7 @@
           "列表项删除后焦点移到下一项；若为最后一项则移到前一项或列表容器"
         ]
       },
-      "body": "状态共 10 种：`default / hover / pressed / focus-visible / selected / current / open / disabled / loading / error`。见 frontmatter matrix。\n\n## 关键区分\n\n- **selected vs current**：selected 是集合语义（tabs、列表）；current 是路由语义（一级导航）。**不得互换**\n- **hover vs selected**：hover 视觉强度必须弱于 selected，否则用户会把 hover 误认为已选中\n- **focus-visible 必须存在**：3px ring 宽度是硬约束，不能为了\"好看\"而省略",
+      "body": "状态共 10 种：`default / hover / pressed / focus-visible / selected / current / open / disabled / loading / error`。见 frontmatter matrix。\n\n## 关键区分\n\n- **selected vs current**：selected 是集合语义（tabs、列表）；current 是路由语义（一级导航）。**不得互换**\n- **hover vs selected**：hover 视觉强度必须弱于 selected，否则用户会把 hover 误认为已选中\n- **focus-visible 必须存在**：焦点环宽度与外偏移分别取 `state.focus.ringWidth` 和 `ringOffset`",
       "customized": false,
       "stabilityLevel": "stable"
     },
@@ -679,6 +779,8 @@
       "title": "组件规范",
       "frontmatter": {
         "button": {
+          "colors": "comp.button.primaryBg / primaryText",
+          "interaction": "主操作依次取 primaryBg、primaryBgHover、primaryBgPressed，危险操作用 destructive 系列。次操作用 secondary 系列，文字按钮用链接色。加载时锁定重复点击。",
           "description": "用于提交、确认和启动动作；不承担状态展示和导航职责",
           "variants": [
             "primary",
@@ -760,12 +862,14 @@
             "用按钮表达状态（请用 badge）"
           ],
           "a11y": [
-            "focus-visible 清晰可见（3px ring）",
+            "focus-visible 清晰可见（使用 state.focus.ringWidth）",
             "最小触摸目标 36×36"
           ],
           "codeTemplate": "<button\n  type=\"submit\"\n  class=\"app-button app-button--primary\"\n  data-rule-id=\"components.button.primary\"\n>\n  保存变更\n</button>\n"
         },
         "input": {
+          "colors": "comp.input.bg / border / borderFocus / placeholder / invalid",
+          "interaction": "悬停强调边线，聚焦显示外环，出错保留说明。只读使用下沉底色且允许复制，禁用跳过 Tab。",
           "description": "用于输入文本、搜索与参数配置；错误和说明信息必须近邻呈现",
           "variants": [
             "text",
@@ -782,7 +886,8 @@
             "hover",
             "focus-visible",
             "disabled",
-            "error"
+            "error",
+            "readonly"
           ],
           "slots": [
             {
@@ -861,6 +966,8 @@
           "codeTemplate": "<div class=\"app-field\" data-rule-id=\"components.input.text\">\n  <label for=\"email\" class=\"app-field__label\">邮箱 <span aria-hidden=\"true\">*</span></label>\n  <input\n    id=\"email\"\n    type=\"email\"\n    required\n    aria-required=\"true\"\n    aria-describedby=\"email-helper\"\n    class=\"app-input\"\n  />\n  <p id=\"email-helper\" class=\"app-field__helper\">用于登录与通知，不会对外展示</p>\n</div>\n"
         },
         "select": {
+          "colors": "comp.input.bg / border / invalid",
+          "interaction": "点击或键盘展开原生选项，方向键移动，确认后更新字段。错误时保留当前值和修正说明。",
           "description": "从预定义选项中选择；复杂筛选用 filter chip 或 menu",
           "variants": [
             "default",
@@ -876,7 +983,8 @@
             "hover",
             "focus-visible",
             "open",
-            "disabled"
+            "disabled",
+            "error"
           ],
           "slots": [
             {
@@ -942,6 +1050,8 @@
           "codeTemplate": "<div class=\"app-field\" data-rule-id=\"components.select.default\">\n  <label id=\"region-label\" class=\"app-field__label\">所在地区</label>\n  <button\n    type=\"button\"\n    role=\"combobox\"\n    aria-labelledby=\"region-label\"\n    aria-expanded=\"false\"\n    aria-controls=\"region-listbox\"\n    class=\"app-select__trigger\"\n  >\n    请选择\n  </button>\n  <ul id=\"region-listbox\" role=\"listbox\" hidden>\n    <li role=\"option\">华东</li>\n    <li role=\"option\">华北</li>\n  </ul>\n</div>\n"
         },
         "card": {
+          "colors": "comp.card.bg / border / shadow",
+          "interaction": "静态内容保持原位，仅可操作卡片悬停提亮或轻移，焦点环包围整卡。",
           "description": "承载内容层级，不负责页面主语义；重点是 surface、边界和密度的一致性",
           "variants": [
             "surface",
@@ -1013,6 +1123,8 @@
           "codeTemplate": "<article class=\"app-card app-card--surface\" data-rule-id=\"components.card.surface\">\n  <header class=\"app-card__header\">\n    <h3 class=\"app-card__title\">本周指标</h3>\n    <span class=\"app-card__meta\">周一 00:00 更新</span>\n  </header>\n  <div class=\"app-card__body\">\n    <!-- 主内容 -->\n  </div>\n</article>\n"
         },
         "dialog": {
+          "colors": "comp.dialog.bg / shadow + sys.surface.overlay",
+          "interaction": "打开后限制焦点在框内，优先聚焦取消。Esc 放弃操作，关闭后焦点回到触发器。",
           "description": "打断主流程的关键操作确认；不用于辅助信息展示",
           "variants": [
             "modal",
@@ -1094,6 +1206,8 @@
           "codeTemplate": "<div\n  role=\"dialog\"\n  aria-modal=\"true\"\n  aria-labelledby=\"delete-title\"\n  aria-describedby=\"delete-desc\"\n  data-rule-id=\"components.dialog.confirmation\"\n>\n  <h2 id=\"delete-title\">删除\"产品路线图 2026\"？</h2>\n  <p id=\"delete-desc\">此操作不可撤销，关联的 12 条评论将一并删除。</p>\n  <footer>\n    <button type=\"button\" class=\"app-button app-button--ghost\">保留草稿</button>\n    <button type=\"button\" class=\"app-button app-button--destructive\">确认删除</button>\n  </footer>\n</div>\n"
         },
         "table": {
+          "colors": "comp.collection.divider / selected",
+          "interaction": "行悬停用 hover.surface，选中行保留勾和浅底，列头用箭头说明排序方向。",
           "description": "结构化数据展示；复杂筛选请抽出到顶部工具栏",
           "variants": [
             "plain",
@@ -1185,6 +1299,8 @@
           "codeTemplate": "<table class=\"app-table\" data-rule-id=\"components.table.plain\">\n  <thead>\n    <tr>\n      <th scope=\"col\" aria-sort=\"ascending\">名称</th>\n      <th scope=\"col\">负责人</th>\n      <th scope=\"col\" style=\"width: 120px\">更新时间</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>产品路线图</td><td>小晴</td><td>刚刚</td></tr>\n  </tbody>\n</table>\n"
         },
         "nav": {
+          "colors": "state.selected.bg / text + comp.collection.indicator",
+          "interaction": "悬停用 hover.surface，按下用 pressed.surface。选择后保留底线、粗体或勾，切换集合时保留键盘焦点。",
           "description": "一级导航（shell）或局部导航；不承担 selected 语义",
           "variants": [
             "rail",
@@ -1243,7 +1359,7 @@
           ],
           "must": [
             "使用 current 语义表达\"当前位置\"，且只在一级导航出现",
-            "current 同时用指示条（2px）+ 轻品牌面",
+            "当前栏目用轻品牌面或文字底线",
             "二级导航使用 selected（集合语义）而非 current",
             "外层用 <nav aria-label=\"…\"> 包裹"
           ],
@@ -1255,6 +1371,8 @@
           "codeTemplate": "<nav aria-label=\"主导航\" class=\"app-nav app-nav--rail\" data-rule-id=\"components.nav.rail\">\n  <ul>\n    <li>\n      <a href=\"/dashboard\" aria-current=\"page\" class=\"app-nav__item\">\n        <svg class=\"app-nav__icon\" aria-hidden=\"true\"><!-- … --></svg>\n        <span>概览</span>\n      </a>\n    </li>\n    <li><a href=\"/projects\" class=\"app-nav__item\">项目</a></li>\n  </ul>\n</nav>\n"
         },
         "banner": {
+          "colors": "comp.feedback.{success,warning,danger,info} + 同名 Soft",
+          "interaction": "中性说明用 info，完成用 success，需注意用 warning，失败用 danger。短消息不抢焦点，需处理的提示保留到关闭。",
           "description": "页面级通知 / 状态提示；不用于交互结果反馈（请用 toast）",
           "variants": [
             "info",
@@ -1326,6 +1444,8 @@
           "codeTemplate": "<div\n  role=\"alert\"\n  class=\"app-banner app-banner--danger\"\n  data-rule-id=\"components.banner.danger\"\n>\n  <svg class=\"app-banner__icon\" aria-hidden=\"true\"><!-- … --></svg>\n  <div class=\"app-banner__body\">\n    <strong class=\"app-banner__title\">同步失败</strong>\n    <p class=\"app-banner__description\">最近一次同步在 12 分钟前失败，可能是凭证过期。</p>\n  </div>\n  <button type=\"button\" class=\"app-button app-button--secondary\">重新同步</button>\n</div>\n"
         },
         "emptyState": {
+          "colors": "sys.text.default / muted",
+          "interaction": "中性说明配一个主操作，筛选为空时提供清空条件。",
           "description": "空态页必须同时回答三问：这里是什么 / 为什么现在为空 / 下一步能做什么",
           "variants": [
             "default",
@@ -1349,6 +1469,8 @@
           ]
         },
         "loadingState": {
+          "colors": "comp.progress.fill / track",
+          "interaction": "请求期间标注 aria-busy，用静态骨架保留内容尺寸。未知时长配旋转图标和加载说明，减少动态时停止旋转。",
           "description": "加载中状态：保持骨架稳定，显示占位或 spinner",
           "variants": [
             "inline",
@@ -1362,7 +1484,8 @@
           ],
           "shape": "inherit",
           "states": [
-            "default"
+            "default",
+            "loading"
           ],
           "must": [
             "保持容器尺寸不跳动",
@@ -1375,6 +1498,8 @@
           ]
         },
         "badge": {
+          "colors": "comp.feedback.{success,warning,danger,info} + 同名 Soft",
+          "interaction": "状态文字配同色圆点。描边型使用 raised 底，贴纸型用同名 Soft 底。静态徽标不参与键盘导航。",
           "description": "表达状态、分类和来源；不伪装成按钮或选中态控件",
           "variants": [
             "neutral",
@@ -1402,6 +1527,8 @@
           ]
         },
         "chip": {
+          "colors": "state.selected.bg / text + comp.collection.indicator",
+          "interaction": "按下切换 aria-pressed，用背景和勾号标识已选，取消后恢复普通边线，保持焦点。",
           "description": "筛选切换 / 标签选择，可带计数；不承担 shell 级导航",
           "variants": [
             "plain",
@@ -1418,7 +1545,8 @@
             "hover",
             "selected",
             "focus-visible",
-            "disabled"
+            "disabled",
+            "pressed"
           ],
           "must": [
             "使用 role=\"tablist\" / role=\"tab\" 或同等语义",
@@ -1431,6 +1559,8 @@
           ]
         },
         "textarea": {
+          "colors": "comp.input.bg / border / invalid",
+          "interaction": "与单行输入共用边线。允许纵向扩展，保留换行，限长时同步字数，出错不清空内容。",
           "description": "长文本输入；适合备注、说明和多段内容，不承担结构化表单布局",
           "variants": [
             "default",
@@ -1446,7 +1576,8 @@
             "hover",
             "focus-visible",
             "disabled",
-            "error"
+            "error",
+            "readonly"
           ],
           "slots": [
             {
@@ -1492,6 +1623,8 @@
           "codeTemplate": "<app-textarea\n  label=\"补充说明\"\n  rows=\"5\"\n  helper=\"告诉协作者当前上下文和限制条件\"\n></app-textarea>\n"
         },
         "checkbox": {
+          "colors": "comp.choice.checked / mark / track",
+          "interaction": "点击标签或按空格勾选。部分子项选中时，父项以实底横杠显示半选，禁用子项不参与全选。",
           "description": "多选型开关；用于独立选项勾选或列表批量选择",
           "variants": [
             "default",
@@ -1507,7 +1640,8 @@
             "hover",
             "selected",
             "focus-visible",
-            "disabled"
+            "disabled",
+            "indeterminate"
           ],
           "slots": [
             {
@@ -1547,6 +1681,8 @@
           "codeTemplate": "<label class=\"app-checkbox\">\n  <input type=\"checkbox\" />\n  <span>仅显示未完成项</span>\n</label>\n"
         },
         "radio": {
+          "colors": "comp.choice.checked / mark / track",
+          "interaction": "同组共用名称，Tab 进入当前项，方向键切换唯一选项，以实底圆点标识。",
           "description": "单选项集合；用于 2-5 个互斥选项的显式选择",
           "variants": [
             "default",
@@ -1601,6 +1737,8 @@
           "codeTemplate": "<app-radio-group label=\"默认视图\">\n  <app-radio value=\"list\">列表</app-radio>\n  <app-radio value=\"board\">看板</app-radio>\n</app-radio-group>\n"
         },
         "switch": {
+          "colors": "comp.choice.checked / mark / track",
+          "interaction": "点击标签或按空格立即切换，滑块左右位置和文字同时说明开关状态。关闭用 track，开启用 checked。",
           "description": "立即生效的二元状态切换；适合轻量偏好设置",
           "variants": [
             "default"
@@ -1654,6 +1792,8 @@
           "codeTemplate": "<app-switch\n  label=\"自动刷新日志\"\n  helper=\"开启后每 10 秒拉取一次最新状态\"\n></app-switch>\n"
         },
         "toast": {
+          "colors": "comp.feedback.{success,warning,danger,info} + 同名 Soft",
+          "interaction": "消息出现时不移动焦点。成功短暂显示，需持续处理的错误同时在原处保留说明和重试入口。",
           "description": "轻量结果反馈；适合保存成功、同步完成、轻量失败提醒",
           "variants": [
             "info",
@@ -1703,6 +1843,8 @@
           "codeTemplate": "<app-toast variant=\"success\" title=\"已保存设置\">\n  新规则会在下一次运行时生效\n</app-toast>\n"
         },
         "progress": {
+          "colors": "comp.progress.fill / track",
+          "interaction": "已知进度同步数值与填充长度。未知进度去掉 value，完成后显示结果。",
           "description": "进度反馈；用于上传、生成、迁移或多步执行过程",
           "variants": [
             "linear",
@@ -1715,7 +1857,9 @@
           "shape": "radius-pill",
           "states": [
             "default",
-            "loading"
+            "loading",
+            "success",
+            "error"
           ],
           "props": [
             {
@@ -1743,6 +1887,8 @@
           "codeTemplate": "<app-progress value=\"64\" label=\"正在生成 design.md\"></app-progress>\n"
         },
         "panel": {
+          "colors": "comp.card.bg / border / shadow",
+          "interaction": "按内容组织标题与正文，静态区保持原位。可折叠标题显示展开方向，交互遵循 accordion。",
           "description": "工作台级信息容器；适合 inspector、settings section、tool block",
           "variants": [
             "surface",
@@ -1788,6 +1934,8 @@
           "codeTemplate": "<app-panel>\n  <header>成员权限</header>\n  <div>在这里配置角色、范围与默认权限。</div>\n</app-panel>\n"
         },
         "drawer": {
+          "colors": "comp.dialog.bg / shadow + sys.surface.overlay",
+          "interaction": "从右侧展开，窄屏限制在视口内。聚焦关闭按钮，Esc 收起并返回原处。模态抽屉锁定背景滚动。",
           "description": "侧边抽屉；用于不中断主上下文的编辑、详情查看与批注",
           "variants": [
             "default",
@@ -1834,6 +1982,8 @@
           "codeTemplate": "<app-drawer title=\"编辑成员\">\n  <member-form></member-form>\n</app-drawer>\n"
         },
         "tooltip": {
+          "colors": "comp.popover.bg / text / shadow",
+          "interaction": "悬停或键盘聚焦时显示，Esc 关闭。用 aria-describedby 关联触发点，不接收焦点。",
           "description": "瞬时补充说明；只解释当前控件，不承载关键操作",
           "variants": [
             "default"
@@ -1872,6 +2022,8 @@
           "codeTemplate": "<app-tooltip content=\"只会同步当前 workspace 下的规则文件\">\n  <app-icon name=\"info\"></app-icon>\n</app-tooltip>\n"
         },
         "segmentedControl": {
+          "colors": "state.selected.bg / text + comp.collection.indicator",
+          "interaction": "选中项保留底线，左右键循环切换关联面板，Home / End 跳到两端。Tab 只停在当前项。",
           "description": "局部上下文切换；适合 tab-like 视图切换与轻量过滤",
           "variants": [
             "default",
@@ -1926,6 +2078,8 @@
           "codeTemplate": "<app-segmented-control\n  [options]=\"viewOptions\"\n  value=\"overview\"\n></app-segmented-control>\n"
         },
         "list": {
+          "colors": "state.selected.bg / text + comp.collection.indicator",
+          "interaction": "悬停提亮，选中保持底线与浅底，右侧辅助信息保持可读。可操作项使用原生链接或按钮。",
           "description": "通用内容列表；适合消息、记录、资源卡和轻数据流",
           "variants": [
             "plain",
@@ -1942,7 +2096,9 @@
             "hover",
             "selected",
             "loading",
-            "empty"
+            "empty",
+            "focus-visible",
+            "disabled"
           ],
           "must": [
             "item 节奏、截断和 meta 对齐保持一致",
@@ -1955,6 +2111,8 @@
           "codeTemplate": "<app-list>\n  <app-list-item title=\"设计规范已更新\" meta=\"2 分钟前\"></app-list-item>\n</app-list>\n"
         },
         "errorState": {
+          "colors": "comp.feedback.danger / dangerSoft",
+          "interaction": "保留输入并说明恢复路径，重试期间禁止再次提交。",
           "description": "错误态容器；用于明确说明失败原因、影响范围和恢复动作",
           "variants": [
             "inline",
@@ -1982,6 +2140,8 @@
           "codeTemplate": "<app-error-state\n  title=\"无法加载规则书\"\n  description=\"网络中断，稍后重试或检查后端服务状态。\"\n></app-error-state>\n"
         },
         "avatar": {
+          "colors": "comp.feedback.info / infoSoft 等语义色对",
+          "interaction": "图片缺失时使用姓名首字。可用信息、警示、成功的成对前景与浅底区分成员，旁边显示全名。",
           "description": "用户头像；展示用户身份标识，支持图片、fallback 字母和状态点，不承担按钮或链接语义",
           "variants": [
             "circle",
@@ -2071,6 +2231,8 @@
           "codeTemplate": "<!-- 带 fallback 和状态点的圆形头像 -->\n<span\n  class=\"app-avatar app-avatar--circle app-avatar--md\"\n  data-rule-id=\"components.avatar.circle\"\n>\n  <img\n    src=\"/uploads/avatar/xq.png\"\n    alt=\"小晴\"\n    class=\"app-avatar__image\"\n    onerror=\"this.hidden=true; this.nextElementSibling.hidden=false\"\n  />\n  <span class=\"app-avatar__fallback\" hidden aria-hidden=\"true\">晴</span>\n  <span\n    class=\"app-avatar__status app-avatar__status--online\"\n    aria-label=\"在线\"\n  ></span>\n</span>\n"
         },
         "menu": {
+          "colors": "comp.popover.bg / text / shadow",
+          "interaction": "打开聚焦首项，↑ ↓ 移动，Home / End 跳到首尾，Esc 返回触发器。危险项使用 danger 配色。",
           "description": "下拉菜单 / 上下文菜单，用于收纳一组操作；不等同于导航，不承担页面路由职责",
           "variants": [
             "dropdown",
@@ -2155,6 +2317,8 @@
           "codeTemplate": "<!-- dropdown 菜单 -->\n<div class=\"app-menu\" data-rule-id=\"components.menu.dropdown\">\n  <button\n    type=\"button\"\n    class=\"app-button app-button--ghost\"\n    aria-haspopup=\"menu\"\n    aria-expanded=\"false\"\n    aria-controls=\"actions-menu\"\n  >\n    更多操作\n  </button>\n  <ul id=\"actions-menu\" role=\"menu\" hidden>\n    <li role=\"menuitem\" tabindex=\"-1\">重命名</li>\n    <li role=\"menuitem\" tabindex=\"-1\">复制链接</li>\n    <li role=\"separator\" aria-orientation=\"horizontal\"></li>\n    <li role=\"menuitem\" tabindex=\"-1\" class=\"app-menu__item--danger\">删除</li>\n  </ul>\n</div>\n"
         },
         "pagination": {
+          "colors": "state.selected.bg / text + comp.collection.indicator",
+          "interaction": "仅当前页设置 aria-current，保留底线和页码。到达首尾时禁用对应方向键，焦点移回当前页。",
           "description": "分页控件；用于长列表的分页浏览和跳转，不用于步骤流程导航",
           "variants": [
             "standard",
@@ -2243,6 +2407,8 @@
           "codeTemplate": "<nav\n  role=\"navigation\"\n  aria-label=\"分页\"\n  class=\"app-pagination\"\n  data-rule-id=\"components.pagination.standard\"\n>\n  <button type=\"button\" class=\"app-pagination__prev\" aria-label=\"上一页\">‹</button>\n  <button type=\"button\" class=\"app-pagination__page\">1</button>\n  <button type=\"button\" class=\"app-pagination__page\">2</button>\n  <button\n    type=\"button\"\n    class=\"app-pagination__page app-pagination__page--current\"\n    aria-current=\"page\"\n  >3</button>\n  <span class=\"app-pagination__ellipsis\" aria-hidden=\"true\">…</span>\n  <button type=\"button\" class=\"app-pagination__page\">10</button>\n  <button type=\"button\" class=\"app-pagination__next\" aria-label=\"下一页\">›</button>\n</nav>\n"
         },
         "datepicker": {
+          "colors": "comp.choice.checked / mark + comp.collection.selected",
+          "interaction": "方向键按日或周移动，PageUp / PageDown 翻月，按住 Shift 翻年。选中日实底反色，范围用浅底。Esc 取消。",
           "description": "日期选择器（不含时间），支持单日和日期区间两种模式",
           "variants": [
             "single",
@@ -2339,6 +2505,134 @@
             "Enter / Space 选中当前聚焦日期；Esc 关闭并回到 trigger"
           ],
           "codeTemplate": "<!-- 单日期选择器 -->\n<div class=\"app-datepicker\" data-rule-id=\"components.datepicker.single\">\n  <label id=\"start-date-label\">开始日期</label>\n  <input\n    type=\"text\"\n    role=\"combobox\"\n    aria-labelledby=\"start-date-label\"\n    aria-haspopup=\"dialog\"\n    aria-expanded=\"false\"\n    aria-controls=\"start-date-calendar\"\n    placeholder=\"YYYY-MM-DD\"\n    class=\"app-datepicker__trigger\"\n  />\n  <div\n    id=\"start-date-calendar\"\n    role=\"dialog\"\n    aria-modal=\"true\"\n    aria-label=\"选择日期\"\n    hidden\n  >\n    <div role=\"grid\" aria-labelledby=\"calendar-month-title\">\n      <p id=\"calendar-month-title\" aria-live=\"polite\">2026年4月</p>\n      <div role=\"row\">\n        <span role=\"columnheader\" aria-label=\"周日\">日</span>\n        <!-- ... -->\n      </div>\n      <div role=\"row\">\n        <button\n          type=\"button\"\n          role=\"gridcell\"\n          tabindex=\"0\"\n          aria-selected=\"false\"\n          class=\"app-datepicker__day\"\n        >1</button>\n        <!-- ... -->\n      </div>\n    </div>\n  </div>\n</div>\n"
+        },
+        "accordion": {
+          "colors": "comp.collection.divider / sys.text.default",
+          "interaction": "展开时旋转指示箭头，Enter 或空格切换，不移动标题焦点。",
+          "description": "原地展开补充内容，标题始终可见",
+          "variants": [
+            "single",
+            "multiple"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "focus-visible",
+            "open"
+          ],
+          "slots": [
+            {
+              "name": "summary",
+              "required": true,
+              "description": "可聚焦标题"
+            },
+            {
+              "name": "content",
+              "required": true,
+              "description": "详情"
+            }
+          ],
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "description": "展开状态"
+            }
+          ],
+          "must": [
+            "使用原生 details 和 summary 或带 aria-expanded 的按钮"
+          ],
+          "never": [
+            "只允许点箭头打开"
+          ]
+        },
+        "slider": {
+          "colors": "comp.progress.fill / track",
+          "interaction": "拖动或方向键逐步调整，Home / End 移动到边界。滑块旁同步显示数值，焦点环不被轨道裁切。",
+          "description": "在有界区间内调整数值",
+          "variants": [
+            "continuous",
+            "stepped"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "pressed",
+            "focus-visible",
+            "disabled"
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "required": true,
+              "description": "调整项"
+            },
+            {
+              "name": "output",
+              "description": "当前读数"
+            }
+          ],
+          "props": [
+            {
+              "name": "min",
+              "type": "number"
+            },
+            {
+              "name": "max",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "must": [
+            "同步可读数值和单位，支持键盘方向键"
+          ],
+          "never": [
+            "用滑块代替进度条"
+          ]
+        },
+        "icon": {
+          "colors": "sys.text.default / comp.feedback",
+          "interaction": "默认跟随文字，语义图标跟随同类标签前景。交互焦点由宿主按钮承担。",
+          "description": "与动词或状态配对的图形",
+          "variants": [
+            "outline",
+            "hand-drawn",
+            "filled"
+          ],
+          "states": [
+            "default"
+          ],
+          "slots": [
+            {
+              "name": "glyph",
+              "required": true,
+              "description": "图标图形"
+            }
+          ],
+          "props": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "size",
+              "type": "string"
+            }
+          ],
+          "must": [
+            "有文字时隐藏装饰图标，独立操作由按钮提供名称"
+          ],
+          "never": [
+            "依靠颜色传递唯一含义"
+          ]
         }
       },
       "body": "本节 frontmatter 定义了 12 个核心组件的 MUST / NEVER 规则。下面补充通用原则。\n\n## 组件选型原则\n\n- **不要造平行语义的组件**：不要同时存在 `Button` 和 `ActionBar`；不要同时存在 `Card` 和 `Surface`\n- **变体 ≤ 5 个**：超过 5 个说明组件职责过杂，应拆分\n- **state 覆盖完整**：任何 interactive 组件都必须显式处理 default/hover/focus-visible/disabled 四项\n\n## 组合规则\n\n- Button 不嵌套 Link，Link 不嵌套 Button\n- Card 不嵌套 Card\n- Dialog 不嵌套 Dialog\n- Badge 不作为可点击元素，若需交互请使用 Chip",
@@ -2538,7 +2832,7 @@
           }
         ]
       },
-      "body": "本节 frontmatter 定义了表单级别的全局约定与 3 套预设表单。\n\n## 字段顺序与对齐\n\n- **字段顺序**：按用户认知流排列（先标识性信息，再安全信息，再补充信息）；不按后端字段顺序排列\n- **标签对齐**：默认使用顶部标签（`labelPlacement: top`），扫描效率最高；内联紧凑场景可用左侧标签，但同一表单内只保留一种对齐方式\n- **字段宽度**：单列全宽为默认；两列布局仅用于视觉关联度高的字段对（如姓 / 名、开始 / 结束时间）\n\n## 错误提示与校验\n\n- **校验时机**：`blur` 触发单字段校验，`submit` 触发全表单校验；有异步校验时加 300ms debounce\n- **错误展示位置**：field-inline（字段下方）→ section-banner（表单顶部）→ page-full（页面级），升级条件见 frontmatter errorSeverity\n- **错误文案**：说明原因 + 给出修复建议；避免只说\"格式不正确\"\n- **颜色不是唯一信号**：错误状态必须同时使用边框色变化 + icon + 文字说明\n\n## 键盘行为\n\n- `Tab` 顺序与视觉阅读顺序一致（上到下，左到右）\n- `Enter` 在单行输入框中触发提交；多行 textarea 中 `Enter` 换行，`Cmd+Enter` 提交\n- `Esc` 关闭关联 popover/下拉，不清空输入\n- `Space` 切换 checkbox / radio\n- 提交后焦点自动移到第一个错误字段\n\n## 无障碍（A11y）\n\n- 每个字段必须有 `<label>` 元素或 `aria-label`；不以 `placeholder` 代替 label\n- 错误信息通过 `aria-describedby` 关联到对应字段\n- 必填字段使用 `aria-required=\"true\"` + 视觉 `*` 标记\n- 分组使用 `<fieldset>` + `<legend>`；屏幕阅读器可感知分组语义\n- focus ring 样式：3px solid `var(--sys-focus-ring)`，不得省略\n\n## 预设表单使用指南\n\nfrontmatter `forms` 数组包含 3 套最小预设，Cursor 可直接参考生成表单骨架：\n\n- **simple-login**：邮箱 + 密码，适合登录 / 快速验证场景\n- **multi-field-registration**：注册全套字段，含联合校验（密码一致性）和条款同意\n- **grouped-settings**：使用 fieldset 分组的配置页，适合设置 / 偏好场景",
+      "body": "本节 frontmatter 定义了表单级别的全局约定与 3 套预设表单。\n\n## 字段顺序与对齐\n\n- **字段顺序**：按用户认知流排列（先标识性信息，再安全信息，再补充信息）；不按后端字段顺序排列\n- **标签对齐**：默认使用顶部标签（`labelPlacement: top`），扫描效率最高；内联紧凑场景可用左侧标签，但同一表单内只保留一种对齐方式\n- **字段宽度**：单列全宽为默认；两列布局仅用于视觉关联度高的字段对（如姓 / 名、开始 / 结束时间）\n\n## 错误提示与校验\n\n- **校验时机**：`blur` 触发单字段校验，`submit` 触发全表单校验；有异步校验时加 300ms debounce\n- **错误展示位置**：field-inline（字段下方）→ section-banner（表单顶部）→ page-full（页面级），升级条件见 frontmatter errorSeverity\n- **错误文案**：说明原因 + 给出修复建议；避免只说\"格式不正确\"\n- **颜色不是唯一信号**：错误状态必须同时使用边框色变化 + icon + 文字说明\n\n## 键盘行为\n\n- `Tab` 顺序与视觉阅读顺序一致（上到下，左到右）\n- `Enter` 在单行输入框中触发提交；多行 textarea 中 `Enter` 换行，`Cmd+Enter` 提交\n- `Esc` 关闭关联 popover/下拉，不清空输入\n- `Space` 切换 checkbox / radio\n- 提交后焦点自动移到第一个错误字段\n\n## 无障碍（A11y）\n\n- 每个字段必须有 `<label>` 元素或 `aria-label`；不以 `placeholder` 代替 label\n- 错误信息通过 `aria-describedby` 关联到对应字段\n- 必填字段使用 `aria-required=\"true\"` + 视觉 `*` 标记\n- 分组使用 `<fieldset>` + `<legend>`；屏幕阅读器可感知分组语义\n- focus ring 样式：`var(--state-focus-ring-width)` 和 `var(--state-focus-ring)`，实线或虚线由主题决定，不得省略\n\n## 预设表单使用指南\n\nfrontmatter `forms` 数组包含 3 套最小预设，Cursor 可直接参考生成表单骨架：\n\n- **simple-login**：邮箱 + 密码，适合登录 / 快速验证场景\n- **multi-field-registration**：注册全套字段，含联合校验（密码一致性）和条款同意\n- **grouped-settings**：使用 fieldset 分组的配置页，适合设置 / 偏好场景",
       "customized": false,
       "stabilityLevel": "stable"
     },
@@ -3262,6 +3556,10 @@
           "surface-raised-dark": "#2A221B",
           "surface-sunken-light": "#f3ecdc",
           "surface-sunken-dark": "#241D17",
+          "surface-tint-light": "#f9ead8",
+          "surface-tint-dark": "#3b322a",
+          "surface-mist-light": "#f3ecdc",
+          "surface-mist-dark": "#2d2d26",
           "text-default-light": "#493627",
           "text-default-dark": "#fffbf1",
           "text-muted-light": "#766452",
@@ -3328,7 +3626,7 @@
     "stabilityLevel": "stable"
   },
   "governance": {
-    "lastValidatedAt": "2026-12-25T08:00:49.140Z",
+    "lastValidatedAt": "2026-12-26T01:04:17.272Z",
     "fallback": false,
     "violations": [],
     "wcagCheckPassed": true,

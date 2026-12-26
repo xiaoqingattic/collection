@@ -30,12 +30,12 @@
         "#8B6CE8",
         "#E6F8F4"
       ],
-      "tagline": "清透水彩现代画廊：轻盈一级菜单、1px 细浅边框、均匀柔圆角与方案 A 清透语义色",
+      "tagline": "探索目录的侧栏、彩色图标与细线分组，蓝紫水彩衬底",
       "density": "cozy",
       "borderStrategy": "清透细线框（1px 浅蓝灰细描边 + 柔和弥散阴影）",
       "typographyStyle": "宋体标题 + 楷体轻注脚 + 现代无衬线正文",
       "source": "xiaoqing-baseline",
-      "description": "晴蓝水彩 · 清透水彩现代画廊：轻盈一级菜单、1px 细浅边框、均匀柔圆角与方案 A 清透语义色",
+      "description": "晴蓝水彩 · 探索目录的侧栏、彩色图标与细线分组，蓝紫水彩衬底",
       "adjustments": [],
       "files": {
         "design": "studio/xiaoqing-ui/xiaoqing-ui-design.md",

@@ -1,99 +1,68 @@
-/* 工作台组件画廊分类条与画布容器（晴蓝水彩清透胶囊条 / 暖纸阁楼书签虚线栏） */
-
-#components:not([hidden]) {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+.cx-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ref-space-6) clamp(var(--ref-space-5),4vw,4rem);align-items:start}
+.cx-section{min-width:0}
+.cx-section.wide,.cx-section:only-child{grid-column:1/-1}
+.cx-heading,.cx-row,.cx-inline,.cx-stage label,.cx-cards .app-card__body>div,.cx-samples,.cx-stage fieldset{display:flex;align-items:center;gap:var(--ref-space-2)}
+.cx-heading{gap:var(--ref-space-3);margin-bottom:var(--ref-space-3)}
+.cx-heading h2{color:var(--sys-text-link);font:var(--line-font);letter-spacing:var(--ref-font-caption-letter-spacing)}
+.cx-heading>span{flex:1;border-top:var(--rule)}
+.cx-code{color:var(--sys-text-muted);font:var(--ref-font-label-size) var(--font-family-mono);min-height:max(36px,2.25rem);min-width:2.5rem;border-radius:var(--ref-radius-sm)}
+.cx-code:hover,.cx-code[aria-expanded=true]{color:var(--sys-text-default);background:var(--state-selected-bg)}
+.cx-section pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:var(--ref-space-3);background:var(--sys-surface-sunken);border-radius:var(--ref-radius-md);font:var(--ref-font-label-size)/var(--ref-font-body-line-height) var(--font-family-mono)}
+.cx-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ref-space-3);align-items:start;justify-items:start;padding:var(--ref-space-4);border-radius:var(--ref-radius-lg);background:color-mix(in srgb,var(--sys-surface-raised) 76%,transparent)}
+.cx-stage:has(.cx-cards){background:transparent;padding:0}
+.cx-row,.cx-inline,.cx-stage fieldset{width:100%;min-width:0}
+.cx-row,.cx-stage fieldset{flex-wrap:wrap;gap:var(--ref-space-3)}
+.cx-stage fieldset{border:0;margin:0;padding:0}
+.cx-stage legend,.cx-stage label{font-size:var(--ref-font-label-size);font-weight:var(--ref-font-medium-weight);padding:0}
+.cx-stage label:has(.xq-check){min-height:max(36px,2.25rem);cursor:pointer}
+.cx-stage :is(.cx-field,.app-field){width:100%;min-width:0}
+.cx-stage .cx-field{flex-direction:column;align-items:stretch}
+.cx-stage .app-field__helper,.cx-stage .app-field__error,.cx-stage small,.cx-stage output{font-size:var(--ref-font-caption-size)}
+.cx-stage [aria-invalid=true]~small,.cx-inline:has([aria-invalid=true])+small{color:var(--comp-input-invalid)}
+.cx-anchor{position:relative}
+.cx-cards{align-items:stretch}
+.cx-cards .app-card{flex:1 1 15rem}
+.cx-cards .app-card__title{font:var(--line-font)}
+.cx-cards .app-card__body{font-size:var(--ref-font-label-size)}
+.cx-samples,.cx-scale,.cx-spacing{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));font-size:var(--ref-font-caption-size)}
+.cx-samples>div{display:grid;gap:var(--ref-space-1);padding:var(--ref-space-3);border-radius:var(--ref-radius-sm)}
+.cx-scale{grid-template-columns:repeat(auto-fit,minmax(4rem,1fr));text-align:center}
+.cx-scale i{display:block;height:var(--ref-space-5);border-radius:var(--ref-radius-sm)}
+.cx-radius{padding:var(--ref-space-3);background:var(--state-selected-bg)}
+.cx-spacing{grid-template-columns:repeat(auto-fit,minmax(3rem,1fr))}
+.cx-spacing i{font-style:normal;border-top:var(--ref-space-2) solid var(--sys-color-brand-primary)}
+[data-scene=attic] .cx-heading h2{color:var(--sys-text-default)}
+[data-scene=attic] .cx-heading>span{border-top-style:dashed}
+[data-scene=attic] .cx-stage:not(:has(.cx-cards)){
+  background:var(--sys-surface-raised);box-shadow:var(--sys-shadow-item);position:relative;
+  border-radius:var(--ref-radius-xs);padding:var(--ref-space-4)
 }
-
-.studio-menu {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  align-items: center;
+[data-scene=attic] .cx-section:nth-child(3n+2) .cx-stage:not(:has(.cx-cards)){background:color-mix(in srgb,var(--sys-color-brand-primary-soft) 55%,var(--sys-surface-raised))}
+[data-scene=attic] .cx-section:nth-child(3n) .cx-stage:not(:has(.cx-cards)){background:color-mix(in srgb,var(--sys-surface-tint) 60%,var(--sys-surface-raised))}
+[data-scene=attic] .cx-stage:not(:has(.cx-cards))::before{content:'';position:absolute;right:var(--ref-space-5);top:0;width:4rem;height:var(--ref-space-3);transform:translateY(-50%) rotate(4deg);background:repeating-linear-gradient(90deg,var(--ref-color-warning-200) 0 2px,var(--ref-color-warning-100) 2px 3px);opacity:.63;pointer-events:none}
+[data-scene=attic] .cx-section:nth-child(even) .cx-stage::before{transform:translateY(-50%) rotate(-5deg);background:var(--ref-color-brand-300)}
+@media(max-width:840px){
+  .cx-page{grid-template-columns:minmax(0,1fr);gap:var(--ref-space-5)}
+  .cx-stage{padding:var(--ref-space-3)}
+  .cx-row{gap:var(--ref-space-2)}
 }
-
-/* 晴蓝水彩（默认）：清透画廊分类条，浅蓝雾高亮无沉重深色块 */
-#components .studio-menu {
-  padding: 8px 10px;
-  border-radius: var(--ref-radius-pill);
-  background: color-mix(in srgb, var(--panel) 86%, transparent);
-  border: var(--line);
-  box-shadow: var(--sys-shadow-item);
-  overflow-x: auto;
-  flex-wrap: nowrap;
-  scrollbar-width: none;
+.cx-stage label:has(.xq-check:disabled){color:var(--state-disabled-text);cursor:not-allowed}
+.cx-stage .cx-anchor+small{line-height:var(--ref-font-body-line-height)}
+.cx-stage .app-field__label{align-self:start}
+.cx-row>.app-field{flex:1 1 8rem}
+.cx-stage .app-input-wrap{min-width:0;width:100%}
+.cx-stage .app-input{min-width:0}
+.cx-stage .cx-row:has(.app-field){align-items:end}
+.cx-section:has(.cx-samples) .cx-samples{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+@media(min-width:1100px){.cx-section:has(.cx-samples) .cx-samples{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cx-stage .xq-input[readonly],body .cx-stage .app-input[readonly]:enabled{background:var(--sys-surface-sunken)}
+@media(max-width:520px){
+  .cx-stage:has(.app-button--destructive) .cx-row{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:var(--ref-space-1)}
+  body .cx-stage:has(.app-button--destructive) .app-button{padding-inline:var(--ref-space-1);gap:var(--ref-space-1)}
+  body .cx-stage:has(.app-button--destructive) .app-button--loading{font-size:var(--ref-font-caption-size)}
+  .cx-stage .xq-table+nav{justify-content:space-between;gap:var(--ref-space-1)}
+  .cx-stage .xq-table+nav button{padding-inline:var(--ref-space-1)}
 }
-#components .studio-menu::-webkit-scrollbar { display: none; }
-
-.studio-menu button {
-  justify-content: center;
-  min-height: 34px;
-  padding: 6px 14px;
-  border-radius: var(--ref-radius-pill);
-  border: var(--ref-border-hairline) solid transparent;
-  background: transparent;
-  color: var(--muted);
-  white-space: nowrap;
-  flex-shrink: 0;
-  font-size: 13.5px;
-  font-weight: 500;
-}
-.studio-menu button:hover {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--soft) 60%, transparent);
-  border-color: transparent;
-}
-.studio-menu button[aria-pressed="true"] {
-  color: var(--accent);
-  background: var(--soft);
-  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
-  font-weight: 650;
-}
-
-/* 暖纸阁楼：书签虚线底边分类栏（纯楷体无外框 + 松墨绿下划线） */
-:root[data-scene="attic"] #components .studio-menu {
-  padding: 0 0 10px;
-  border-radius: 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px dashed var(--hair);
-  box-shadow: none;
-  gap: 16px;
-}
-:root[data-scene="attic"] #components .studio-menu button {
-  border-radius: 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  padding: 6px 2px;
-  font-family: var(--pen);
-  font-size: 15.5px;
-  background: transparent;
-  color: var(--muted);
-}
-:root[data-scene="attic"] #components .studio-menu button:hover {
-  background: transparent;
-  color: var(--hero-c3);
-}
-:root[data-scene="attic"] #components .studio-menu button[aria-pressed="true"] {
-  background: transparent;
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  font-weight: 700;
-}
-
-/* 无缝画廊画布 */
-.studio-view {
-  background: transparent;
-  border: 0;
-  border-radius: var(--ref-radius-2xl);
-  overflow: visible;
-}
-.studio-view iframe {
-  display: block;
-  border: 0;
-  width: 100%;
-  height: 1600px;
-  margin: auto;
-  background: transparent;
+@media(max-width:370px){
+  .cx-stage:has(.app-button--destructive) .cx-row{grid-template-columns:1fr 1fr}
 }
