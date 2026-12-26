@@ -6,20 +6,28 @@
   <title>小晴 UI</title>
   <link rel="icon" href="icons/bloom.svg">
   <style id="tokens"></style>
-  <link rel="stylesheet" href="studio/controls.css?v=20261226">
-  <link rel="stylesheet" href="studio/preview.css?v=20261226">
-  <link rel="stylesheet" href="studio/workbench.css?v=20261226">
-  <script src="studio/catalog.js?v=20261226" defer></script>
-  <script src="studio/bloom.js?v=20261226" defer></script>
-  <script src="studio/gallery.js?v=20261226" defer></script>
-  <script src="studio/workbench.js?v=20261226" defer></script>
-  <script src="studio/preview.js?v=20261226" defer></script>
+  <link rel="stylesheet" href="studio/controls.css?v=20261226b">
+  <link rel="stylesheet" href="studio/preview.css?v=20261226b">
+  <link rel="stylesheet" href="studio/workbench.css?v=20261226b">
+  <link rel="stylesheet" href="studio/island.css?v=20261226b">
+  <script src="studio/catalog.js?v=20261226b" defer></script>
+  <script src="studio/bloom.js?v=20261226b" defer></script>
+  <script src="studio/gallery.js?v=20261226b" defer></script>
+  <script src="studio/workbench.js?v=20261226b" defer></script>
+  <script src="studio/preview.js?v=20261226b" defer></script>
 </head>
 <body>
   <a href="#content" class="skip">跳到内容</a>
   <header class="topbar">
     <div class="rail">
-    <a class="brand" href="#components"><img class="bloom" src="icons/bloom.svg" width="40" height="40" alt=""><img class="sun" src="icons/sun.svg" width="40" height="40" alt="">小晴 UI</a>
+    <a class="brand" href="#components"><svg class="post-logo" width="40" height="40" viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="2" y="2" width="40" height="40" rx="14" fill="var(--ref-color-brand-400)"/>
+      <g stroke="var(--ref-color-neutral-900)" stroke-width="2.4" stroke-linejoin="round">
+        <rect x="7" y="12" width="30" height="21" rx="4" fill="var(--ref-color-warning-50)"/>
+        <path d="m9 14 13 10 13-10" fill="none"/>
+      </g>
+      <path d="M22 29C10 21 19 17 22 21 25 17 34 21 22 29Z" fill="var(--ref-color-danger-500)"/>
+    </svg><img class="bloom" src="icons/bloom.svg" width="40" height="40" alt=""><img class="sun" src="icons/sun.svg" width="40" height="40" alt="">小晴 UI</a>
     <nav aria-label="一级菜单">
       <a href="#components"><i id="nav-components"></i>组件展示</a>
       <a href="#icons"><i id="nav-icons"></i>图标库</a>
@@ -34,6 +42,7 @@
   <main id="content" tabindex="-1">
     <section class="intro" aria-label="当前主题">
       <div class="intro-copy">
+        <div class="postmark" aria-hidden="true">SUNNY ISLAND POST</div>
         <div class="eyebrow">XIAOQING’S ATTIC</div>
         <div class="title-line"><h1 tabindex="-1">组件展示</h1><span id="current" role="status"></span></div>
         <div class="pigments">
@@ -41,6 +50,7 @@
           <output id="swatch-toast"></output>
         </div>
       </div>
+      <img id="island-art" src="studio/island.svg" width="540" height="230" alt="">
       <img id="attic-art" src="studio/attic.webp" width="1536" height="1024" alt="">
     </section>
     <div class="toolbar">

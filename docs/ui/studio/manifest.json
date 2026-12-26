@@ -374,6 +374,183 @@
       ]
     },
     {
+      "id": "xiaoqing-island",
+      "name": "晴岛邮局",
+      "group": "站点",
+      "key": "island",
+      "accents": [
+        "#28B69E",
+        "#FF8969",
+        "#FFCF61",
+        "#C6F4E6"
+      ],
+      "tagline": "海盐绿邮局招牌、圆润压感按钮、燕尾邮签与奶油色信纸",
+      "density": "cozy",
+      "borderStrategy": "奶油信纸用细沙色描边和短投影，邮票齿边仅用于页头，标题与内容用邮戳点线分隔",
+      "typographyStyle": "圆体优先，粗体短标题搭配清晰的无衬线正文，色号与代码用等宽字体",
+      "source": "xiaoqing-baseline",
+      "description": "晴岛邮局 · 海盐绿邮局招牌、圆润压感按钮、燕尾邮签与奶油色信纸",
+      "adjustments": [],
+      "files": {
+        "design": "studio/xiaoqing-island/xiaoqing-island-design.md",
+        "tokens": "studio/xiaoqing-island/xiaoqing-island-tokens.css",
+        "density": "studio/xiaoqing-island/xiaoqing-island-tokens-density.css",
+        "rulebook": "studio/xiaoqing-island/rulebook.json"
+      },
+      "checks": [
+        {
+          "mode": "light",
+          "name": "正文 / 页面",
+          "fg": "text-default",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 9.753,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "辅助文字 / 页面",
+          "fg": "text-muted",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 5.433,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "品牌文字 / 主色",
+          "fg": "text-on-brand",
+          "bg": "color-brand-primary",
+          "min": 4.5,
+          "ratio": 5.302,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "焦点 / 页面",
+          "fg": "border-focus",
+          "bg": "surface-page",
+          "min": 3,
+          "ratio": 5.062,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "链接 / 页面",
+          "fg": "text-link",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 5.062,
+          "pass": true
+        },
+        {
+          "mode": "light",
+          "name": "正文 / 面板",
+          "fg": "text-default",
+          "bg": "surface-raised",
+          "min": 4.5,
+          "ratio": 10.215,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "正文 / 页面",
+          "fg": "text-default",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 13.868,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "辅助文字 / 页面",
+          "fg": "text-muted",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 8.579,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "品牌文字 / 主色",
+          "fg": "text-on-brand",
+          "bg": "color-brand-primary",
+          "min": 4.5,
+          "ratio": 9.797,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "焦点 / 页面",
+          "fg": "border-focus",
+          "bg": "surface-page",
+          "min": 3,
+          "ratio": 9.797,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "链接 / 页面",
+          "fg": "text-link",
+          "bg": "surface-page",
+          "min": 4.5,
+          "ratio": 9.797,
+          "pass": true
+        },
+        {
+          "mode": "dark",
+          "name": "正文 / 面板",
+          "fg": "text-default",
+          "bg": "surface-raised",
+          "min": 4.5,
+          "ratio": 11.435,
+          "pass": true
+        }
+      ],
+      "variants": {
+        "button.shadowStyle": "hard-3d",
+        "button.shape": "pill",
+        "input.shellStyle": "organic",
+        "card.cornerStyle": "uniform",
+        "card.hoverLift": "none",
+        "modal.frameStyle": "rounded",
+        "tag.shape": "ribbon",
+        "tag.style": "filled",
+        "banner.style": "filled",
+        "switch.visual": "skeuomorphic",
+        "focus.ringStyle": "glow",
+        "nav.itemStyle": "flat",
+        "tooltip.style": "plain",
+        "icon.style": "filled"
+      },
+      "colors": {
+        "light": [
+          "#08786d",
+          "#CDF3E5",
+          "#FFF8E7",
+          "#FFFEF7",
+          "#503C32",
+          "#776251",
+          "#FFFEF7"
+        ],
+        "dark": [
+          "#7fe5cf",
+          "#19484a",
+          "#112C32",
+          "#1E3A40",
+          "#FFF8E7",
+          "#c5c7bc",
+          "#112C32"
+        ]
+      },
+      "preview": "index.html?templateId=xiaoqing-island",
+      "densities": [
+        "compact",
+        "cozy",
+        "comfortable"
+      ]
+    },
+    {
       "id": "xiaoqing-baseline",
       "name": "小晴通用模板",
       "group": "小晴应用",
@@ -563,6 +740,8 @@
     "studio/gallery.js",
     "studio/workbench.js",
     "studio/workbench.css",
-    "studio/attic.webp"
+    "studio/attic.webp",
+    "studio/island.css",
+    "studio/island.svg"
   ]
 }

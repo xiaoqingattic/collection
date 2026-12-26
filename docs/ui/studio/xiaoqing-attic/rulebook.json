@@ -607,7 +607,7 @@
           "spacing 基数 4px；所有间距必须是 4 的整数倍",
           "spacing 阶梯固定 9 档，不得新增；密度通过 sys.density.spacing 乘数调节",
           "radius 最大档位 ≤ 24px（pill / bubble 除外）",
-          "推荐 radius 映射：button→md, input→md, card→lg, dialog→xl, chip/badge→pill, chat-bubble→bubble",
+          "推荐 radius 映射：button→pill, input→md, card→lg, dialog→xl；标签使用 comp.tag.shape",
           "阴影档位固定 3 层；阴影服务于层级，不作为装饰",
           "优先 opacity 与轻位移；避免大范围 glow / 重 blur 扩散 / 弹跳感",
           "尊重 prefers-reduced-motion：保留状态变化，弱化位移",
@@ -638,7 +638,7 @@
           }
         }
       },
-      "body": "本节的 token 值见 frontmatter。以下是使用规则的文字说明。\n\n## Color 使用边界\n\n- `brand` 色只用于关键操作与当前位置指示；频率 ≤ 15%\n- `neutral` 承担界面 70%+ 面积，保证整体克制感\n- `feedback` 色（success/warning/danger/info）**只出现在状态反馈**，不作品牌色\n\n## Typography 使用边界\n\n- 字号 6 档：`display / headline / title / body / label / caption`\n- `body` 作为正文基准（15px），不得小于 14px\n- 中英混排优先使用 `Inter` + `PingFang SC` 组合\n\n## Spacing 与 Radius\n\n- Spacing 基数 `4px`，阶梯 9 档（0/4/8/12/16/24/32/40/48）\n- Radius 6 档 + pill + bubble；组件映射固定：`button→md`, `card→lg`, `dialog→xl`\n- 禁止自造非阶梯值",
+      "body": "本节的 token 值见 frontmatter。以下是使用规则的文字说明。\n\n## Color 使用边界\n\n- `brand` 色只用于关键操作与当前位置指示；频率 ≤ 15%\n- `neutral` 承担界面 70%+ 面积，保证整体克制感\n- `feedback` 色（success/warning/danger/info）**只出现在状态反馈**，不作品牌色\n\n## Typography 使用边界\n\n- 字号 6 档：`display / headline / title / body / label / caption`\n- `body` 作为正文基准（15px），不得小于 14px\n- 中英混排优先使用 `Inter` + `PingFang SC` 组合\n\n## Spacing 与 Radius\n\n- Spacing 基数 `4px`，阶梯 9 档（0/4/8/12/16/24/32/40/48）\n- Radius 6 档 + pill + bubble；组件映射为 button→pill, input→md, card→lg, dialog→xl\n- 禁止自造非阶梯值",
       "customized": true,
       "stabilityLevel": "stable"
     },
@@ -793,7 +793,7 @@
             "sm",
             "md"
           ],
-          "shape": "radius-md",
+          "shape": "radius-pill",
           "states": [
             "default",
             "hover",
@@ -3626,7 +3626,7 @@
     "stabilityLevel": "stable"
   },
   "governance": {
-    "lastValidatedAt": "2026-12-26T01:04:17.272Z",
+    "lastValidatedAt": "2026-12-26T01:17:27.254Z",
     "fallback": false,
     "violations": [],
     "wcagCheckPassed": true,

@@ -171,3 +171,18 @@ body .search-box input:focus-visible{outline:none!important}
   .toolbar button{min-width:36px;padding-inline:0}
   #hero-swatches button{min-width:36px}
 }
+
+/* 三个主题在窄屏单独一行，给站点的返回入口留位置。 */
+@media(max-width:1050px){.drops{display:none}.topbar nav{gap:0}}
+@media(max-width:930px){
+  .topbar{flex-wrap:wrap;gap:var(--ref-space-1);padding-block:var(--ref-space-2)}
+  .topbar nav,.topbar:has(#back:not([hidden])) nav{order:1;width:auto;border:none;padding:0}
+  .topbar #back{order:2;margin:0;padding:0}
+  .topbar .tools{order:3;width:100%;justify-content:space-between}
+  .topbar #palette-switcher{flex:1;justify-content:space-around}
+  .topbar .palette-btn{flex:1}
+}
+@media(max-width:480px){
+  .topbar nav a,.topbar #back{padding-inline:var(--ref-space-1);font-size:var(--ref-font-caption-size)}
+  .topbar .palette-btn{padding:0;font-size:var(--ref-font-caption-size)}
+}

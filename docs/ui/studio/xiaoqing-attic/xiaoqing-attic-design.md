@@ -1,6 +1,6 @@
 # xiaoqing-attic · 设计规范 (design.md)
 
-> 生成时间：2026-12-26T01:04:17.272Z
+> 生成时间：2026-12-26T01:17:27.254Z
 > 基于模板：xiaoqing-attic v2
 > StyleBrief：暖纸阁楼 / 个人与开发者 / 站点 / comfortable
 > 稳定性：stable
@@ -90,7 +90,7 @@
 ## Spacing 与 Radius
 
 - Spacing 基数 `4px`，阶梯 9 档（0/4/8/12/16/24/32/40/48）
-- Radius 6 档 + pill + bubble；组件映射固定：`button→md`, `card→lg`, `dialog→xl`
+- Radius 6 档 + pill + bubble；组件映射为 button→pill, input→md, card→lg, dialog→xl
 - 禁止自造非阶梯值
 
 ## 03. 交互状态矩阵
@@ -141,7 +141,7 @@
 - **sizes**: `xs` · `sm` · `md`
 - **用色** `comp.button.primaryBg / primaryText`
 - **交互** 主操作依次取 primaryBg、primaryBgHover、primaryBgPressed，危险操作用 destructive 系列。次操作用 secondary 系列，文字按钮用链接色。加载时锁定重复点击。
-- **shape**: `radius-md`
+- **shape**: `radius-pill`
 - **states**: `default` · `hover` · `pressed` · `focus-visible` · `disabled` · `loading`
 - **slots**: `leadingIcon` · `label*` · `trailingIcon`
 

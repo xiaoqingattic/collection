@@ -1,0 +1,144 @@
+#island-art,.postmark,.post-logo{display:none}
+:root[data-scene=island] {
+  --round:ui-rounded,"Hiragino Maru Gothic ProN","Yuanti SC",var(--font-family-sans);
+  --line-font:var(--ref-font-bold-weight) var(--ref-font-title-size)/var(--ref-font-title-line-height) var(--round);
+  --sky:var(--ref-color-brand-100);
+  --sand:var(--ref-color-warning-200);
+  --postage:var(--ref-color-danger-300);
+  --edge:var(--ref-border-thin) solid var(--sys-border-subtle);
+}
+:root[data-scene=island][data-theme=dark]{
+  --sky:var(--sys-color-brand-primary-soft);
+  --sand:var(--ref-color-warning-800);
+  --postage:var(--ref-color-danger-400);
+}
+[data-scene=island] body{
+  background-image:radial-gradient(color-mix(in srgb,var(--sys-border-subtle) 56%,transparent) var(--ref-border-hairline),transparent var(--ref-border-thin));
+  background-size:var(--ref-space-4) var(--ref-space-4);
+  font-family:var(--round);
+}
+[data-scene=island] :is(.topbar,main){max-width:74rem}
+[data-scene=island] .topbar{border:0}
+[data-scene=island] .bloom{display:none}
+[data-scene=island] .post-logo{display:block;transform:rotate(-10deg)}
+[data-scene=island] .brand{font-family:var(--round);font-weight:var(--ref-font-bold-weight)}
+[data-scene=island] :is(.topbar nav,.tools){
+  padding:var(--ref-space-1);gap:var(--ref-space-1);background:var(--sys-surface-raised);
+  border-radius:var(--ref-radius-pill);box-shadow:var(--sys-shadow-item)
+}
+[data-scene=island] .topbar nav a,[data-scene=island] .palette-btn,[data-scene=island] .toolbar button{
+  font-weight:var(--ref-font-semibold-weight);border-radius:var(--ref-radius-pill)
+}
+[data-scene=island] .topbar nav [aria-current=page],[data-scene=island] .toolbar [aria-pressed=true]{
+  background:var(--sys-color-brand-primary);color:var(--sys-text-on-brand);box-shadow:none
+}
+[data-scene=island] .palette-btn[aria-pressed=true]{background:var(--state-selected-bg);color:var(--sys-text-default);border-color:transparent}
+[data-scene=island] .drops i{border-radius:var(--ref-radius-pill);border:var(--ref-border-hairline) solid var(--sys-surface-raised)}
+[data-scene=island] #mode{color:var(--sys-text-default);background:var(--sand)}
+[data-scene=island] #mode:hover{background:var(--state-selected-bg)}
+/* 一封横放的航空信。齿孔只切信纸背景，以免截断复制提示和焦点。 */
+[data-scene=island] .intro{
+  position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:center;
+  padding:var(--ref-space-3) var(--ref-space-5) var(--ref-space-4) var(--ref-space-7);border:0
+}
+[data-scene=island] .intro::before{
+  content:'';position:absolute;z-index:-1;inset:0;
+  border-radius:var(--ref-radius-xl);
+  background:linear-gradient(110deg,var(--sys-surface-raised),var(--sky) 76%,color-mix(in srgb,var(--sys-surface-mist),var(--sky)));
+  mask:radial-gradient(circle at left,transparent var(--ref-space-1),black calc(var(--ref-space-1) + 1px)) left center/52% var(--ref-space-4) repeat-y,
+       radial-gradient(circle at right,transparent var(--ref-space-1),black calc(var(--ref-space-1) + 1px)) right center/52% var(--ref-space-4) repeat-y;
+}
+[data-scene=island] .intro::after{
+  content:'';position:absolute;bottom:0;inset-inline:var(--ref-space-5);height:var(--ref-space-2);
+  background:repeating-linear-gradient(-50deg,var(--postage) 0 var(--ref-space-3),transparent var(--ref-space-3) var(--ref-space-5),var(--ref-color-brand-400) var(--ref-space-5) calc(3 * var(--ref-space-3)),transparent calc(3 * var(--ref-space-3)) var(--ref-space-8))
+}
+[data-scene=island] #island-art{display:block;width:45%;height:auto}
+[data-scene=island][data-theme=dark] #island-art{filter:brightness(.9)}
+[data-scene=island] .intro-copy{padding-block:var(--ref-space-4);flex:1}
+[data-scene=island] .postmark{
+  display:flex;align-items:center;gap:var(--ref-space-2);color:var(--sys-text-link);
+  font-size:var(--ref-font-caption-size);letter-spacing:.15em;font-weight:var(--ref-font-bold-weight)
+}
+[data-scene=island] .postmark::before{content:'';border-top:var(--ref-border-emphasis) dotted;width:var(--ref-space-5)}
+[data-scene=island] .title-line{align-items:center;margin-top:var(--ref-space-2)}
+[data-scene=island] h1{
+  font:var(--ref-font-bold-weight) var(--ref-font-display-size)/var(--ref-font-display-line-height) var(--round);
+  letter-spacing:.04em;-webkit-text-stroke:var(--ref-border-hairline);position:relative
+}
+[data-scene=island] h1::after{
+  content:'';position:absolute;inset:auto 0 0;height:24%;background:var(--sand);
+  border-radius:var(--ref-radius-pill);transform:rotate(-2deg);z-index:-1
+}
+[data-scene=island] #current{
+  color:var(--sys-text-default);font-weight:var(--ref-font-semibold-weight);
+  background:var(--sys-surface-raised);border:var(--edge);padding:var(--ref-space-1) var(--ref-space-3);
+  border-radius:var(--ref-radius-pill);transform:rotate(5deg)
+}
+[data-scene=island] #hero-swatches{gap:var(--ref-space-4)}
+[data-scene=island] #hero-swatches i{
+  width:var(--ref-icon-lg);height:var(--ref-icon-lg);border-radius:var(--ref-radius-pill);
+  border:var(--ref-border-thick) solid var(--sys-surface-raised);box-shadow:var(--sys-shadow-item);position:relative
+}
+[data-scene=island] #hero-swatches i::before{
+  content:'';position:absolute;top:18%;left:25%;width:26%;height:18%;background:var(--sys-surface-raised);
+  opacity:.7;border-radius:var(--ref-radius-pill)
+}
+[data-scene=island] .toolbar{margin-block:var(--ref-space-5)}
+[data-scene=island] .search-box{border:var(--edge);border-radius:var(--ref-radius-pill);box-shadow:var(--sys-shadow-item)}
+[data-scene=island] .cx-page{gap:var(--ref-space-5);align-items:stretch}
+[data-scene=island] .cx-section{
+  border-radius:var(--ref-radius-lg);background:var(--sys-surface-raised);border:var(--edge);
+  box-shadow:var(--sys-shadow-panel);padding:var(--ref-space-4) var(--ref-space-5) var(--ref-space-5)
+}
+[data-scene=island] .cx-heading{margin-bottom:var(--ref-space-4);gap:var(--ref-space-2)}
+[data-scene=island] .cx-heading h2{color:var(--sys-text-default)}
+[data-scene=island] .cx-heading>span{border-top:var(--ref-border-thick) dotted var(--sys-border-subtle);margin-inline:var(--ref-space-2)}
+[data-scene=island] .cx-code{background:var(--sys-surface-sunken);font-weight:var(--ref-font-bold-weight);border-radius:var(--ref-radius-pill)}
+[data-scene=island] .cx-code:is(:hover,[aria-expanded=true]){color:var(--sys-text-link);background:var(--state-selected-bg)}
+[data-scene=island] .cx-stage{padding:0;background:none;gap:var(--ref-space-4)}
+[data-scene=island] .glyphs button{background:var(--sys-surface-raised);box-shadow:var(--sys-shadow-item)}
+[data-scene=island] .glyphs button:is(:hover,[aria-pressed=true]){background:var(--state-selected-bg)}
+@media(max-width:1180px){
+  [data-scene=island] #hero-swatches code{display:none}
+  [data-scene=island] .intro{padding-inline:var(--ref-space-5)}
+  [data-scene=island] .topbar nav i{display:none}
+}
+@media(max-width:960px){
+  [data-scene=island] .cx-section{padding:var(--ref-space-4)}
+  [data-scene=island] #hero-swatches{gap:var(--ref-space-2)}
+}
+@media(min-width:741px) and (max-width:830px){
+  [data-scene=island] #hero-swatches{gap:var(--ref-space-1)}
+  [data-scene=island] #hero-swatches button{gap:var(--ref-space-1)}
+}
+@media(max-width:740px){
+  [data-scene=island] .intro{display:grid;grid-template-columns:1fr 42%;padding:var(--ref-space-3) var(--ref-space-4) var(--ref-space-4)}
+  [data-scene=island] #island-art{width:100%;grid-area:1/2/3/3}
+  [data-scene=island] .intro-copy{display:contents}
+  [data-scene=island] .postmark{align-self:end;font-size:var(--ref-font-caption-size);letter-spacing:.06em}
+  [data-scene=island] .postmark::before{display:none}
+  [data-scene=island] h1{font-size:var(--ref-font-headline-size)}
+  [data-scene=island] .title-line{align-self:start;gap:var(--ref-space-1)}
+  [data-scene=island] #current{padding-inline:var(--ref-space-1);font-size:var(--ref-font-caption-size)}
+  [data-scene=island] .pigments{grid-column:1/-1}
+  [data-scene=island] .toolbar{margin-block:var(--ref-space-3)}
+  [data-scene=island] #hero-swatches{gap:0}
+  [data-scene=island] #hero-swatches button i{width:var(--ref-icon-sm);height:var(--ref-icon-sm)}
+  [data-scene=island] .cx-section{padding:var(--ref-space-3) var(--ref-space-3) var(--ref-space-4)}
+}
+@media(max-width:400px){
+  [data-scene=island] h1{font-size:var(--ref-font-title-size)}
+  [data-scene=island] .intro{padding-inline:var(--ref-space-3)}
+  [data-scene=island] .postmark{letter-spacing:0}
+  [data-scene=island] .topbar nav{gap:0}
+}
+[data-scene=island] .cx-stage .app-tag{border-color:transparent;border-radius:var(--ref-radius-xs) 0 0 var(--ref-radius-xs)}
+[data-scene=island] #swatch-toast:not(:empty){
+  display:flex;align-items:center;gap:var(--ref-space-2);border-radius:var(--ref-radius-pill);
+  border:var(--edge);font-weight:var(--ref-font-semibold-weight);animation:delivered var(--ref-duration-base) ease-out
+}
+[data-scene=island] #swatch-toast:not(:empty)::before{content:'✉';font-size:var(--ref-font-title-size);color:var(--sys-text-link)}
+@keyframes delivered{from{translate:0 var(--ref-space-5);rotate:-6deg;opacity:0}}
+@media(min-width:370px) and (max-width:400px){
+  [data-scene=island] h1{font-size:calc(var(--ref-font-title-size) + var(--ref-space-1))}
+}

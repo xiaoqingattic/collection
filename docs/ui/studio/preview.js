@@ -45,7 +45,7 @@ function themeAccents(entry) {
   return [c[0], c[1], c[2], c[4]];
 }
 
-// ── 右上角一键主题切换器（两套直接切换，无需多余下拉） ──
+// ── 右上角一键主题切换器 ──
 const switcher = $('#palette-switcher');
 function renderPaletteSwitcher() {
   switcher.innerHTML = entries.map(entry => {

@@ -1,6 +1,6 @@
 # xiaoqing-ui · 设计规范 (design.md)
 
-> 生成时间：2026-12-26T01:04:17.272Z
+> 生成时间：2026-12-26T01:17:27.254Z
 > 基于模板：xiaoqing-ui v2
 > StyleBrief：晴蓝水彩 / 个人与开发者 / 站点 / cozy
 > 稳定性：stable

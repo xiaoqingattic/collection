@@ -104,3 +104,45 @@ body:has(.xq-dialog[open]){overflow:hidden}
 .xq-dialog [role=gridcell][aria-selected=true]:enabled{background:var(--comp-choice-checked);color:var(--comp-choice-mark)}
 .xq-dialog [role=gridcell]:focus{outline:var(--state-focus-ring-width) solid var(--state-focus-ring);outline-offset:calc(-1 * var(--state-focus-ring-width))}
 .xq-dialog [role=gridcell][aria-selected=true]:focus{outline-color:var(--comp-choice-mark);outline-offset:-4px}
+
+/* 晴岛邮局的按压反馈由组件形态开关控制，原生控件和组件库共用。 */
+body[data-comp-button-shadow-style=hard-3d] :is(.app-button,.xq-button):enabled{
+  --bottom:var(--sys-border-subtle);
+  --depth:var(--ref-border-emphasis);
+  box-shadow:0 var(--depth) 0 var(--bottom);
+  transition:transform var(--ref-duration-fast),box-shadow var(--ref-duration-fast),background var(--ref-duration-fast)
+}
+body[data-comp-button-shadow-style=hard-3d] :is(.app-button--primary,.xq-button.primary):enabled{
+  --bottom:color-mix(in srgb,var(--comp-button-primary-bg) 55%,var(--ref-color-brand-900))
+}
+body[data-comp-button-shadow-style=hard-3d] :is(.app-button--destructive,.xq-button.destructive):enabled{
+  --bottom:color-mix(in srgb,var(--comp-button-destructive-bg) 56%,var(--ref-color-danger-900))
+}
+body[data-comp-button-shadow-style=hard-3d] :is(.app-button,.xq-button):hover:enabled{
+  transform:translateY(calc(-1 * var(--ref-border-hairline)));
+  box-shadow:0 calc(var(--depth) + var(--ref-border-hairline)) 0 var(--bottom)
+}
+body[data-comp-button-shadow-style=hard-3d] :is(.app-button,.xq-button):active:enabled{
+  box-shadow:0 var(--ref-border-hairline) 0 var(--bottom);
+  transform:translateY(calc(var(--depth) - var(--ref-border-hairline)))
+}
+body[data-comp-button-shadow-style=hard-3d] :is(.app-button--ghost,.xq-button.ghost):enabled:not([aria-pressed]){
+  box-shadow:none;transform:none
+}
+body[data-comp-button-shadow-style=hard-3d] .xq-button[aria-current=page]:enabled{
+  --bottom:var(--comp-collection-indicator);border-color:var(--comp-collection-indicator)
+}
+body[data-comp-input-shell-style=organic] :is(input.xq-input,.xq-select,.app-input):enabled{
+  padding:var(--comp-input-padding-y) var(--ref-space-4);border-width:var(--ref-border-thick);
+  box-shadow:inset 0 var(--ref-border-thick) 0 var(--sys-surface-sunken)
+}
+body[data-comp-input-shell-style=organic] .app-input:disabled{
+  background:var(--state-disabled-surface);color:var(--state-disabled-text);border-color:transparent;box-shadow:none
+}
+body[data-comp-input-shell-style=organic] .app-input.app-input--invalid:enabled:is(:hover,:active,:focus){
+  border-color:var(--comp-input-invalid)
+}
+body[data-comp-input-shell-style=organic] textarea.xq-input{border-radius:var(--ref-radius-md)}
+body[data-comp-focus-ring-style=glow] :is(.app-button,.xq-button,.app-input,.xq-input,.xq-select,.xq-check):focus-visible{
+  filter:drop-shadow(0 0 var(--ref-space-1) color-mix(in srgb,var(--state-focus-ring) 42%,transparent))
+}
